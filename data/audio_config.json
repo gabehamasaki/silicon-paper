@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "buses": [
+    { "bus": "Music", "setting_id": "music_volume" },
+    { "bus": "Sfx", "setting_id": "sfx_volume" },
+    { "bus": "Ambience", "setting_id": "ambience_volume" }
+  ],
+  "voices": 8,
+  "crossfade_seconds": 1.6,
+  "footstep_distance": 0.95,
+  "sounds": {
+    "click": { "path": "res://assets/audio/sfx/click.wav", "volume_db": -12.0, "pitch_jitter": 0.04, "min_interval_ms": 40 },
+    "door": { "path": "res://assets/audio/sfx/door.wav", "volume_db": -8.0, "pitch_jitter": 0.06, "min_interval_ms": 300 },
+    "elevator": { "path": "res://assets/audio/sfx/elevator.wav", "volume_db": -9.0, "pitch_jitter": 0.0, "min_interval_ms": 500 },
+    "travel": { "path": "res://assets/audio/sfx/travel.wav", "volume_db": -9.0, "pitch_jitter": 0.03, "min_interval_ms": 500 },
+    "footstep": { "path": "res://assets/audio/sfx/footstep.wav", "volume_db": -20.0, "pitch_jitter": 0.14, "min_interval_ms": 120 },
+    "cash": { "path": "res://assets/audio/sfx/cash.wav", "volume_db": -13.0, "pitch_jitter": 0.05, "min_interval_ms": 900 },
+    "info": { "path": "res://assets/audio/sfx/info.wav", "volume_db": -14.0, "pitch_jitter": 0.0, "min_interval_ms": 700 },
+    "success": { "path": "res://assets/audio/sfx/success.wav", "volume_db": -12.0, "pitch_jitter": 0.0, "min_interval_ms": 700 },
+    "warning": { "path": "res://assets/audio/sfx/warning.wav", "volume_db": -12.0, "pitch_jitter": 0.0, "min_interval_ms": 900 },
+    "danger": { "path": "res://assets/audio/sfx/danger.wav", "volume_db": -10.0, "pitch_jitter": 0.0, "min_interval_ms": 1200 },
+    "launch": { "path": "res://assets/audio/sfx/launch.wav", "volume_db": -8.0, "pitch_jitter": 0.0, "min_interval_ms": 2000 },
+    "award": { "path": "res://assets/audio/sfx/award.wav", "volume_db": -7.0, "pitch_jitter": 0.0, "min_interval_ms": 3000 }
+  },
+  "alert_sounds": { "info": "info", "success": "success", "warning": "warning", "danger": "danger" },
+  "silent_income_reasons": ["debug"],
+  "tracks": {
+    "calm": { "path": "res://assets/audio/music/calm.wav", "bus": "Music", "volume_db": -12.0 },
+    "busy": { "path": "res://assets/audio/music/busy.wav", "bus": "Music", "volume_db": -13.0 },
+    "street": { "path": "res://assets/audio/ambience/street.wav", "bus": "Ambience", "volume_db": -20.0 },
+    "room": { "path": "res://assets/audio/ambience/room.wav", "bus": "Ambience", "volume_db": -24.0 },
+    "cafe": { "path": "res://assets/audio/ambience/cafe.wav", "bus": "Ambience", "volume_db": -21.0 }
+  },
+  "menu_scene": { "music": "calm", "ambience": "street" },
+  "default_scene": { "music": "calm", "ambience": "room" },
+  "scenes": {
+    "district_street": { "music": "busy", "ambience": "street" },
+    "district_pixel_quarter": { "music": "busy", "ambience": "street" },
+    "interior_byte_and_brew": { "music": "calm", "ambience": "cafe" },
+    "interior_techware": { "music": "busy", "ambience": "room" },
+    "interior_awards_hall": { "music": "busy", "ambience": "cafe" },
+    "office_floor": { "music": "busy", "ambience": "room" }
+  },
+  "celebration": { "min_launch_score": 75.0, "pieces": 140, "seconds": 3.2 }
+}
