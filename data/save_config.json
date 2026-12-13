@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "save_version": 2,
+  "directory": "user://saves",
+  "extension": "save",
+  "autosave": { "slot_id": "autosave", "label": "Autosave", "description": "Written on the first day of every month." },
+  "manual_slots": [
+    { "slot_id": "slot_1", "label": "Slot 1" },
+    { "slot_id": "slot_2", "label": "Slot 2" },
+    { "slot_id": "slot_3", "label": "Slot 3" },
+    { "slot_id": "slot_4", "label": "Slot 4" },
+    { "slot_id": "slot_5", "label": "Slot 5" }
+  ],
+  "prepared": [
+    {
+      "slot_id": "prepared_group", "label": "Playtest: running group",
+      "description": "Five companies, a headquarters, patents and autopilot. Loading never changes it.",
+      "path": "res://prepared_saves/advanced_group.save"
+    },
+    {
+      "slot_id": "prepared_big_tech", "label": "Playtest: big tech",
+      "description": "A skyscraper, a studio with departments and a second one that is about to need them.",
+      "path": "res://prepared_saves/big_tech_group.save"
+    }
+  ]
+}
