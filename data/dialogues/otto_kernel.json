@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dialogue_id": "otto_kernel",
+  "npc_id": "npc_otto_kernel",
+  "entry_points": [
+    { "node": "hub", "requires_flag": "met_otto" },
+    { "node": "first_meeting" }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Hm. You walk like someone with a deadline. I had those. I retired them before they retired me.",
+      "choices": [
+        { "text": "Any advice for a beginner?", "next": "advice", "effects": { "trust": 5, "set_flag": "met_otto" } },
+        { "text": "I am moving too fast to stop and chat.", "next": "too_fast", "effects": { "trust": -2, "set_flag": "met_otto" } }
+      ]
+    },
+    "advice": {
+      "text": "Sleep. Every outage I ever caused, I caused after midnight. Write that down and then go to bed.",
+      "choices": [
+        { "text": "Noted. Literally, I wrote it down.", "next": "", "effects": { "trust": 2 } },
+        { "text": "Goodbye, Otto.", "next": "" }
+      ]
+    },
+    "too_fast": {
+      "text": "Yes. That is what the smoke said to the server.",
+      "choices": [ { "text": "...Right.", "next": "" } ]
+    },
+    "hub": {
+      "text": "Ah, the young one. Still standing. What is on your mind?",
+      "choices": [
+        { "text": "Teach me something.", "next": "lesson", "once_per_day": true, "effects": { "trust": 3, "xp": { "architecture": 18 } } },
+        { "text": "Why did your biggest system never fail?", "next": "war_story", "skill": "architecture", "min_skill": 20, "blocked_by_flag": "otto_war_story", "effects": { "trust": 15, "set_flag": "otto_war_story", "xp": { "architecture": 60 } } },
+        { "text": "Would you mentor me properly?", "next": "mentor", "min_trust": 35, "blocked_by_flag": "otto_mentor", "effects": { "set_flag": "otto_mentor", "perk_points": 1, "stress": -20 } },
+        { "text": "Nothing. Enjoy your coffee.", "next": "" }
+      ]
+    },
+    "lesson": {
+      "text": "Today: a queue is a promise you make to the future. Keep it short, or the future will call you at three in the morning.",
+      "choices": [ { "text": "I will think about that.", "next": "" } ]
+    },
+    "war_story": {
+      "text": "Never fail? It failed every single day. We designed it so nobody noticed. That is the entire profession. You asked the right question, so I will answer more of them.",
+      "choices": [ { "text": "Design for failure. Understood.", "next": "" } ]
+    },
+    "mentor": {
+      "text": "I was wondering when you would ask. First lesson: you are not your code. Second lesson: you are not your company either. Go home tonight and be a person.",
+      "choices": [ { "text": "Thank you, Otto.", "next": "" } ]
+    }
+  }
+}

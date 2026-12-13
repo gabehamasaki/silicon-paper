@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "backgrounds": [
+    {
+      "background_id": "garage_hacker",
+      "display_name": "Garage Hacker",
+      "starting_cash": 3500,
+      "starting_skills": {
+        "engineering": 30,
+        "architecture": 15,
+        "product_ux": 10,
+        "ai_data": 10,
+        "negotiation": 5,
+        "leadership": 5
+      },
+      "passive_effects": {
+        "solo_code_speed_mult": 1.2,
+        "prototype_cost_mult": 0.9
+      }
+    },
+    {
+      "background_id": "systems_architect",
+      "display_name": "Systems Architect",
+      "starting_cash": 6000,
+      "starting_skills": {
+        "engineering": 20,
+        "architecture": 30,
+        "product_ux": 10,
+        "ai_data": 15,
+        "negotiation": 10,
+        "leadership": 10
+      },
+      "passive_effects": {
+        "tech_debt_generation_mult": 0.65,
+        "server_stability_bonus": 0.15
+      }
+    },
+    {
+      "background_id": "product_founder",
+      "display_name": "Product & Growth Founder",
+      "starting_cash": 10000,
+      "starting_skills": {
+        "engineering": 8,
+        "architecture": 8,
+        "product_ux": 25,
+        "ai_data": 8,
+        "negotiation": 25,
+        "leadership": 20
+      },
+      "passive_effects": {
+        "contract_value_mult": 1.15,
+        "vc_dilution_mult": 0.8
+      }
+    },
+    {
+      "background_id": "ai_researcher",
+      "display_name": "Academic AI Researcher",
+      "starting_cash": 5000,
+      "starting_research_points": 500,
+      "starting_skills": {
+        "engineering": 15,
+        "architecture": 15,
+        "product_ux": 5,
+        "ai_data": 35,
+        "negotiation": 5,
+        "leadership": 10
+      },
+      "passive_effects": {
+        "research_speed_mult": 1.25
+      }
+    }
+  ]
+}

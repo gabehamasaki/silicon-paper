@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "dialogue_id": "roxy_stone",
+  "npc_id": "npc_roxy_stone",
+  "entry_points": [
+    { "node": "hub", "requires_flag": "met_roxy" },
+    { "node": "first_meeting" }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Roxy Stone, Rockstone Games. Our horses have more animation frames than your whole career. No offense.",
+      "choices": [
+        { "text": "None taken. How do you plan something that big?", "next": "planning", "effects": { "trust": 6, "set_flag": "met_roxy" } },
+        { "text": "We ship in the same month as you next time.", "next": "collision", "effects": { "trust": 3, "set_flag": "met_roxy" } },
+        { "text": "Your producers leave because of the crunch.", "next": "crunch", "skill": "leadership", "min_skill": 25, "effects": { "trust": 12, "set_flag": "met_roxy", "xp": { "leadership": 50 } } }
+      ]
+    },
+    "planning": {
+      "text": "With producers. Lots of them. One good producer keeps ten people from building eleven different things.",
+      "choices": [ { "text": "That explains some things.", "next": "", "effects": { "xp": { "leadership": 30 } } } ]
+    },
+    "collision": {
+      "text": "Cute. Read the release calendar, sweetheart. Launching next to a giant is how small studios become trivia.",
+      "choices": [ { "text": "Noted. With a small shiver.", "next": "" } ]
+    },
+    "crunch": {
+      "text": "... You are the first person tonight who did not talk about horses. You are right. Do not repeat that I said so.",
+      "choices": [ { "text": "Said what?", "next": "" } ]
+    },
+    "hub": {
+      "text": "Still here? Good. The after-party is where the real awards happen.",
+      "choices": [
+        { "text": "How do you keep so many people organized?", "next": "planning" },
+        { "text": "See you at the buffet.", "next": "" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dialogue_id": "victor_valvix",
+  "npc_id": "npc_victor_valvix",
+  "entry_points": [
+    { "node": "hub", "requires_flag": "met_victor" },
+    { "node": "first_meeting" }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Victor, Valvix Interactive. We are working on a third one of something. I am not allowed to say the number out loud.",
+      "choices": [
+        { "text": "I respect a long development cycle.", "next": "patience", "effects": { "trust": 8, "set_flag": "met_victor" } },
+        { "text": "Is the store cut negotiable?", "next": "cut", "effects": { "trust": 2, "set_flag": "met_victor" } }
+      ]
+    },
+    "patience": {
+      "text": "Finally, an adult. Here is my only advice: nobody remembers a late product, everybody remembers a bad one. Polish until it hurts.",
+      "choices": [ { "text": "Writing that on the whiteboard.", "next": "", "effects": { "xp": { "product_ux": 30 } } } ]
+    },
+    "cut": {
+      "text": "Thirty percent. It has been thirty since the hills were young. Enjoy the canapes.",
+      "choices": [ { "text": "They taste like thirty percent.", "next": "", "effects": { "trust": 4 } } ]
+    },
+    "hub": {
+      "text": "Ah, the small studio. Nervous? You should be. The chairs are terrible.",
+      "choices": [
+        { "text": "Any advice for tonight?", "next": "patience" },
+        { "text": "Good luck up there.", "next": "", "effects": { "trust": 1 } }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "shops": [
+    {
+      "shop_id": "byte_and_brew",
+      "name": "Byte & Brew",
+      "tagline": "Caffeine as a service.",
+      "consumable_ids": ["espresso", "flat_bit", "herbal_tea", "avocado_toast"],
+      "hardware_ids": []
+    },
+    {
+      "shop_id": "techware",
+      "name": "Techware",
+      "tagline": "If it blinks, we sell it.",
+      "consumable_ids": [],
+      "hardware_ids": [
+        "pc_brickpad_refurbished", "pc_pear_slab_pro",
+        "gpu_gvidia_fx4070", "gpu_gvidia_fx5080", "cpu_intellix_kora_u9", "cpu_amx_ryzon_9", "cpu_amx_threadking_pro"
+      ]
+    }
+  ],
+  "consumables": [
+    { "item_id": "espresso", "name": "Double Espresso", "description": "Tastes like a deadline.", "price": 4, "energy": 10, "focus": 12, "stress": 3 },
+    { "item_id": "flat_bit", "name": "Flat Bit", "description": "Smooth. Eight of them make a byte.", "price": 6, "energy": 8, "focus": 8, "stress": -2 },
+    { "item_id": "herbal_tea", "name": "Garbage Collector Tea", "description": "Frees what you no longer need.", "price": 5, "energy": 0, "focus": 4, "stress": -9 },
+    { "item_id": "avocado_toast", "name": "Avocado Toast", "description": "The reason you cannot afford an office.", "price": 14, "energy": 18, "focus": 5, "stress": -5 }
+  ]
+}

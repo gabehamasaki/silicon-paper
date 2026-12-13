@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "milestones": [
+    { "milestone_id": "first_contract", "label": "First Paying Client", "stat": "contracts_completed", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "five_contracts", "label": "Reliable Freelancer", "stat": "contracts_completed", "threshold": 5, "perk_points": 1 },
+    { "milestone_id": "fifteen_contracts", "label": "Hired Gun of Silicon Row", "stat": "contracts_completed", "threshold": 15, "perk_points": 2 },
+    { "milestone_id": "first_outstanding", "label": "Craftsmanship", "stat": "outstanding_contracts", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "earned_5k", "label": "Rent Is Covered", "stat": "freelance_income", "threshold": 5000, "perk_points": 1 },
+    { "milestone_id": "earned_25k", "label": "Runway Secured", "stat": "freelance_income", "threshold": 25000, "perk_points": 2 },
+    { "milestone_id": "first_hardware", "label": "New Rig Smell", "stat": "hardware_bought", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "first_company", "label": "Incorporated", "stat": "companies_founded", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "first_launch", "label": "Shipped It", "stat": "products_launched", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "first_hire", "label": "Someone Else Types Now", "stat": "people_hired", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "ten_hires", "label": "Needs a Bigger Table", "stat": "people_hired", "threshold": 10, "perk_points": 2 },
+    { "milestone_id": "great_reviews", "label": "Critical Darling", "stat": "great_launches", "threshold": 1, "perk_points": 2 },
+    { "milestone_id": "first_award", "label": "And the Winner Is", "stat": "awards_won", "threshold": 1, "perk_points": 2 },
+    { "milestone_id": "second_company", "label": "Two Logos", "stat": "companies_founded", "threshold": 2, "perk_points": 2 },
+    { "milestone_id": "five_launches", "label": "Release Train", "stat": "products_launched", "threshold": 5, "perk_points": 2 },
+    { "milestone_id": "first_company_tech", "label": "Whiteboard Victory", "stat": "company_techs", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "first_patent", "label": "Patent Pending No More", "stat": "patents_filed", "threshold": 1, "perk_points": 2 },
+    { "milestone_id": "holding", "label": "Letterhead Upgrade", "stat": "holdings_chartered", "threshold": 1, "perk_points": 2 },
+    { "milestone_id": "first_autopilot", "label": "Delegation", "stat": "autopilots_enabled", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "first_building", "label": "Landlord", "stat": "buildings_bought", "threshold": 1, "perk_points": 3 },
+    { "milestone_id": "first_round", "label": "Other People's Money", "stat": "funding_rounds", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "first_ipo", "label": "Ticker Tape", "stat": "ipos_done", "threshold": 1, "perk_points": 3 },
+    { "milestone_id": "first_acquisition", "label": "Bigger Fish", "stat": "rivals_acquired", "threshold": 1, "perk_points": 3 }
+  ]
+}

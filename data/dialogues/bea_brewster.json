@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "dialogue_id": "bea_brewster",
+  "npc_id": "npc_bea_brewster",
+  "entry_points": [
+    { "node": "hub", "requires_flag": "met_bea" },
+    { "node": "first_meeting" }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "New face! Let me guess: laptop sticker collection, big idea, no office. Welcome to Byte & Brew.",
+      "choices": [
+        { "text": "Guilty on all three counts.", "next": "welcome", "effects": { "trust": 5, "set_flag": "met_bea" } },
+        { "text": "I prefer 'pre-revenue visionary'.", "next": "welcome", "effects": { "trust": 3, "set_flag": "met_bea" } }
+      ]
+    },
+    "welcome": {
+      "text": "Good. Coffee is at the counter, the coworking desk is six an hour and it is calmer than whatever you have at home. People here talk, too. Talk back.",
+      "choices": [
+        { "text": "Who should I talk to?", "next": "who" },
+        { "text": "Thanks, Bea.", "next": "" }
+      ]
+    },
+    "hub": {
+      "text": "Back again. Your usual, or gossip?",
+      "choices": [
+        { "text": "Gossip, please.", "next": "who" },
+        { "text": "How is your day going?", "next": "her_day", "once_per_day": true, "effects": { "trust": 3 } },
+        { "text": "Your line moves too slowly. May I suggest a fix?", "next": "queue_fix", "skill": "product_ux", "min_skill": 15, "blocked_by_flag": "bea_queue_fixed", "effects": { "trust": 12, "set_flag": "bea_queue_fixed", "xp": { "product_ux": 30 } } },
+        { "text": "Any regulars who need a developer?", "next": "referral", "min_trust": 30, "blocked_by_flag": "bea_referral", "effects": { "set_flag": "bea_referral", "reputation": 6 } },
+        { "text": "Just passing through.", "next": "" }
+      ]
+    },
+    "who": {
+      "text": "Otto built half the systems this city runs on; he takes the window table after noon. Priya scouts for investors until five. And if Nia looks terrible, be kind. She ships at night.",
+      "choices": [
+        { "text": "Good to know.", "next": "" }
+      ]
+    },
+    "her_day": {
+      "text": "Someone paid with a coin of their own making. So: normal. Thanks for asking, most people only ask for oat milk.",
+      "choices": [
+        { "text": "Hang in there.", "next": "" }
+      ]
+    },
+    "queue_fix": {
+      "text": "Pick up on the left, order on the right... that is embarrassingly obvious. You are good at this. I will tell people.",
+      "choices": [
+        { "text": "Design is mostly moving tables.", "next": "" }
+      ]
+    },
+    "referral": {
+      "text": "I have been saying your name to everyone with a broken website. That is everyone. Check your contract board tomorrow.",
+      "choices": [
+        { "text": "You are a one-person sales team.", "next": "" }
+      ]
+    }
+  }
+}

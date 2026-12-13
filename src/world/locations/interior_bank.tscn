@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/locations/bank_interior.gd" id="1_bank"]
+[ext_resource type="Script" path="res://src/world/interaction/interactable_component.gd" id="2_inter"]
+
+[sub_resource type="Environment" id="Environment_bank"]
+background_mode = 1
+background_color = Color(0.043137256, 0.06666667, 0.1254902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.827451, 0.8509804, 0.9098039, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 1.5
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.03
+
+[node name="InteriorBank" type="Node3D"]
+script = ExtResource("1_bank")
+location_id = "interior_bank"
+camera_follow_size = 7.6
+camera_anchor_weight = 0.6
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_bank")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.95105654, -0.25313193, 0.17724487, 0, 0.57357645, 0.81915206, -0.309017, -0.77905995, 0.5455036, 0, 0, 0)
+light_color = Color(1, 0.94509804, 0.8627451, 1)
+light_energy = 0.6
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 60.0
+
+[node name="Ceiling" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0.5)
+light_energy = 0.9
+omni_range = 7.0
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="ExitDoor" type="Node3D" parent="Interactables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3)
+script = ExtResource("2_inter")
+interaction_type = "door"
+payload_id = "district_street/from_bank"
+prompt = "Go outside"
+radius = 1.2
+
+[node name="Desk" type="Node3D" parent="Interactables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -0.6)
+script = ExtResource("2_inter")
+interaction_type = "station"
+payload_id = "bank"
+prompt = "Do business at the desk"
+radius = 1.3
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="from_street" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2.3)
+
+[node name="NpcSpots" type="Node3D" parent="."]
+
+[node name="desk" type="Marker3D" parent="NpcSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -2.3)

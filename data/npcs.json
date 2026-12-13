@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "npcs": [
+    {
+      "npc_id": "npc_bea_brewster", "name": "Bea Brewster", "role": "Barista, Byte & Brew", "starting_trust": 10,
+      "dialogue_id": "bea_brewster", "resting_animation": "coffee",
+      "appearance": { "skin_tone": "skin_brown", "hair_style": "hair_long", "hair_color": "hair_copper", "top": "top_emerald_polo", "bottom": "bottom_charcoal", "prop": "prop_coffee_mug" },
+      "schedule": [ { "from_hour": 7, "to_hour": 23, "location_id": "interior_byte_and_brew", "spot_id": "counter" } ]
+    },
+    {
+      "npc_id": "npc_otto_kernel", "name": "Otto Kernel", "role": "Retired Systems Architect", "starting_trust": 5,
+      "dialogue_id": "otto_kernel", "resting_animation": "idle",
+      "appearance": { "skin_tone": "skin_light", "hair_style": "hair_short", "hair_color": "hair_silver", "glasses": "glasses_square", "top": "top_slate_hoodie", "bottom": "bottom_khaki", "shoes": "shoes_black" },
+      "schedule": [
+        { "from_hour": 8, "to_hour": 12, "location_id": "district_street", "spot_id": "bench" },
+        { "from_hour": 12, "to_hour": 19, "location_id": "interior_byte_and_brew", "spot_id": "window_table" }
+      ]
+    },
+    {
+      "npc_id": "npc_priya_pitchford", "name": "Priya Pitchford", "role": "Scout, Pitchford Ventures", "starting_trust": 0,
+      "dialogue_id": "priya_pitchford", "resting_animation": "talk",
+      "appearance": { "skin_tone": "skin_deep", "hair_style": "hair_long", "hair_color": "hair_black", "top": "top_coral_sweater", "bottom": "bottom_charcoal", "shoes": "shoes_black" },
+      "schedule": [
+        { "from_hour": 9, "to_hour": 13, "location_id": "interior_bank", "spot_id": "desk" },
+        { "from_hour": 13, "to_hour": 17, "location_id": "interior_byte_and_brew", "spot_id": "lounge" },
+        { "from_hour": 17, "to_hour": 21, "location_id": "district_street", "spot_id": "tower_plaza" }
+      ]
+    },
+    {
+      "npc_id": "npc_max_watts", "name": "Max Watts", "role": "Owner, Techware", "starting_trust": 10,
+      "dialogue_id": "max_watts", "resting_animation": "idle",
+      "appearance": { "skin_tone": "skin_warm", "hair_style": "hair_none", "glasses": "glasses_square", "top": "top_cyan_tee", "bottom": "bottom_denim" },
+      "schedule": [ { "from_hour": 9, "to_hour": 20, "location_id": "interior_techware", "spot_id": "counter" } ]
+    },
+    {
+      "npc_id": "npc_nia_null", "name": "Nia Null", "role": "Burned-out Night Coder", "starting_trust": 0,
+      "dialogue_id": "nia_null", "resting_animation": "burnout",
+      "appearance": { "skin_tone": "skin_light", "hair_style": "hair_long", "hair_color": "hair_black", "top": "top_slate_hoodie", "bottom": "bottom_denim" },
+      "schedule": [
+        { "from_hour": 13, "to_hour": 19, "location_id": "district_street", "spot_id": "lamp" },
+        { "from_hour": 19, "to_hour": 23, "location_id": "interior_byte_and_brew", "spot_id": "window_table" }
+      ]
+    },
+    {
+      "npc_id": "npc_victor_valvix", "name": "Victor Valvix", "role": "CEO, Valvix Interactive", "starting_trust": 0,
+      "dialogue_id": "victor_valvix", "resting_animation": "coffee",
+      "appearance": { "skin_tone": "skin_light", "hair_style": "hair_short", "hair_color": "hair_silver", "glasses": "glasses_square", "top": "top_slate_hoodie", "bottom": "bottom_charcoal", "shoes": "shoes_black", "prop": "prop_coffee_mug" },
+      "schedule": [ { "from_hour": 18, "to_hour": 23, "location_id": "interior_awards_hall", "spot_id": "carpet_left", "event_id": "the_pixel_awards" } ]
+    },
+    {
+      "npc_id": "npc_roxy_stone", "name": "Roxy Stone", "role": "CEO, Rockstone Games", "starting_trust": 0,
+      "dialogue_id": "roxy_stone", "resting_animation": "talk",
+      "appearance": { "skin_tone": "skin_deep", "hair_style": "hair_long", "hair_color": "hair_copper", "top": "top_coral_sweater", "bottom": "bottom_charcoal", "shoes": "shoes_black" },
+      "schedule": [ { "from_hour": 18, "to_hour": 23, "location_id": "interior_awards_hall", "spot_id": "carpet_right", "event_id": "the_pixel_awards" } ]
+    },
+    {
+      "npc_id": "npc_uma_hard", "name": "Uma Hard", "role": "CEO, UbiHard Entertainment", "starting_trust": 0,
+      "dialogue_id": "uma_hard", "resting_animation": "idle",
+      "appearance": { "skin_tone": "skin_warm", "hair_style": "hair_long", "hair_color": "hair_black", "top": "top_cyan_tee", "bottom": "bottom_khaki", "shoes": "shoes_white" },
+      "schedule": [ { "from_hour": 18, "to_hour": 23, "location_id": "interior_awards_hall", "spot_id": "buffet", "event_id": "the_pixel_awards" } ]
+    }
+  ]
+}

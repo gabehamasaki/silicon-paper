@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "start": { "location_id": "interior_apartment", "spawn_point_id": "start" },
+  "locations": [
+    { "location_id": "district_street", "name": "Silicon Row", "scene": "res://src/world/locations/district_street.tscn", "open_hour": 0, "close_hour": 24 },
+    { "location_id": "district_pixel_quarter", "name": "Pixel Quarter", "scene": "res://src/world/locations/district_pixel_quarter.tscn", "open_hour": 0, "close_hour": 24 },
+    { "location_id": "interior_apartment", "name": "Founder's Apartment", "scene": "res://src/world/locations/interior_apartment.tscn", "open_hour": 0, "close_hour": 24 },
+    { "location_id": "interior_byte_and_brew", "name": "Byte & Brew", "scene": "res://src/world/locations/interior_byte_and_brew.tscn", "open_hour": 7, "close_hour": 23 },
+    { "location_id": "interior_techware", "name": "Techware", "scene": "res://src/world/locations/interior_techware.tscn", "open_hour": 9, "close_hour": 20 },
+    { "location_id": "interior_bank", "name": "Ledger Tower", "scene": "res://src/world/locations/interior_bank.tscn", "open_hour": 9, "close_hour": 18 },
+    { "location_id": "building_lobby", "name": "Lobby", "scene": "res://src/world/locations/building_lobby.tscn", "open_hour": 0, "close_hour": 24 },
+    { "location_id": "office_floor", "name": "Office", "scene": "res://src/world/locations/office_floor.tscn", "open_hour": 0, "close_hour": 24 },
+    { "location_id": "interior_awards_hall", "name": "Pixel Hall", "scene": "res://src/world/locations/interior_awards_hall.tscn", "open_hour": 18, "close_hour": 23, "event_id": "the_pixel_awards" }
+  ],
+  "building_entrances": [
+    { "building_id": "bldg_starter_loft", "location_id": "district_street" },
+    { "building_id": "bldg_silicon_tower", "location_id": "district_street" },
+    { "building_id": "bldg_apex_monolith", "location_id": "district_street" },
+    { "building_id": "bldg_creative_studios", "location_id": "district_pixel_quarter" },
+    { "building_id": "bldg_grid_datacenter", "location_id": "district_pixel_quarter" }
+  ],
+  "workspaces": [
+    { "workspace_id": "home_desk", "name": "Home Desk", "speed_mult": 1.0, "stress_mult": 1.0, "cost_per_hour": 0, "uses_hardware": true, "requires_computer": true, "station_id": "computer" },
+    { "workspace_id": "cafe_desk", "name": "Byte & Brew Coworking", "speed_mult": 1.1, "stress_mult": 0.6, "cost_per_hour": 6, "uses_hardware": false, "station_id": "computer" },
+    { "workspace_id": "office_desk", "name": "Your Office Desk", "speed_mult": 1.2, "stress_mult": 0.75, "cost_per_hour": 0, "uses_hardware": false }
+  ],
+  "notices": [
+    { "notice_id": "university", "title": "University Campus", "text": "Enrollment opens later. The fountain is free, though." },
+    { "notice_id": "arcade", "title": "Pixel Arcade", "text": "Closed for a firmware update. It has been two years." }
+  ]
+}

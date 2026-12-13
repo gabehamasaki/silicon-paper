@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "board_size": 5,
+    "payout_variance": 0.15,
+    "speed_per_skill_point": 0.02,
+    "speed_min": 0.4,
+    "speed_max": 2.0,
+    "focus_speed_min": 0.45,
+    "quality_base": 55.0,
+    "quality_per_skill_point": 1.0,
+    "quality_per_focus_point": 0.3,
+    "quality_min": 10.0,
+    "quality_max": 100.0,
+    "xp_per_work_hour": 13.0,
+    "xp_difficulty_bonus": 0.02,
+    "payout_bonus_per_negotiation_point": 0.004,
+    "reputation_loss_on_failure": 6.0
+  },
+  "quality_bands": [
+    { "min_quality": 85.0, "label": "Outstanding", "payout_mult": 1.2, "reputation_mult": 1.5 },
+    { "min_quality": 60.0, "label": "Solid", "payout_mult": 1.0, "reputation_mult": 1.0 },
+    { "min_quality": 40.0, "label": "Passable", "payout_mult": 0.85, "reputation_mult": 0.4 },
+    { "min_quality": 0.0, "label": "Sloppy", "payout_mult": 0.6, "reputation_mult": 0.0 }
+  ],
+  "templates": [
+    {
+      "template_id": "bakery_landing_page", "title": "Landing page for a bakery", "client": "Knead for Speed",
+      "description": "They want the croissant to spin. They will not be talked out of it.",
+      "skill_id": "product_ux", "difficulty": 8, "effort_hours": 5, "payout": 320, "deadline_days": 3,
+      "reputation": 3, "min_reputation": 0, "speed_effects": ["single_thread_speed"]
+    },
+    {
+      "template_id": "spreadsheet_automation", "title": "Automate a cursed spreadsheet", "client": "Ledger & Sons",
+      "description": "41 tabs, no formulas explained, one tab named DO_NOT_TOUCH.",
+      "skill_id": "engineering", "difficulty": 10, "effort_hours": 6, "payout": 380, "deadline_days": 3,
+      "reputation": 3, "min_reputation": 0, "speed_effects": ["single_thread_speed", "debugging_speed"]
+    },
+    {
+      "template_id": "gym_bug_hunt", "title": "Fix a gym's check-in app", "client": "Byteceps Fitness",
+      "description": "Members are being charged per push-up. Legal is nervous.",
+      "skill_id": "engineering", "difficulty": 18, "effort_hours": 8, "payout": 590, "deadline_days": 4,
+      "reputation": 4, "min_reputation": 0, "speed_effects": ["debugging_speed", "compile_speed"]
+    },
+    {
+      "template_id": "api_diagram", "title": "Document a forgotten API", "client": "Parcelona Logistics",
+      "description": "The only person who understood it became a beekeeper.",
+      "skill_id": "architecture", "difficulty": 12, "effort_hours": 6, "payout": 430, "deadline_days": 4,
+      "reputation": 3, "min_reputation": 0, "speed_effects": ["backend_speed"]
+    },
+    {
+      "template_id": "photo_labeling", "title": "Label 9,000 pet photos", "client": "Pawsitive Vision",
+      "description": "Is it a cat, a dog or a loaf of bread? Science needs you.",
+      "skill_id": "ai_data", "difficulty": 8, "effort_hours": 7, "payout": 400, "deadline_days": 4,
+      "reputation": 3, "min_reputation": 0, "speed_effects": ["ai_training_speed"]
+    },
+    {
+      "template_id": "checkout_redesign", "title": "Redesign a checkout flow", "client": "Sock Exchange",
+      "description": "Currently eleven steps. Two of them ask for a fax number.",
+      "skill_id": "product_ux", "difficulty": 24, "effort_hours": 10, "payout": 980, "deadline_days": 5,
+      "reputation": 5, "min_reputation": 10, "speed_effects": ["single_thread_speed"]
+    },
+    {
+      "template_id": "warehouse_backend", "title": "Warehouse inventory backend", "client": "Parcelona Logistics",
+      "description": "Stock counts must stop going negative. Physically, it upsets people.",
+      "skill_id": "engineering", "difficulty": 30, "effort_hours": 14, "payout": 1650, "deadline_days": 6,
+      "reputation": 6, "min_reputation": 12, "speed_effects": ["backend_speed", "compile_speed"]
+    },
+    {
+      "template_id": "churn_model", "title": "Customer churn model", "client": "StreamBeam TV",
+      "description": "Predict who cancels. Hint: everybody, after the season finale.",
+      "skill_id": "ai_data", "difficulty": 28, "effort_hours": 12, "payout": 1500, "deadline_days": 6,
+      "reputation": 6, "min_reputation": 12, "speed_effects": ["ai_training_speed"]
+    },
+    {
+      "template_id": "legacy_migration", "title": "Migrate a 1998 payroll system", "client": "Municipal Archive",
+      "description": "The server has a name, a birthday and a small cactus.",
+      "skill_id": "architecture", "difficulty": 34, "effort_hours": 16, "payout": 2300, "deadline_days": 7,
+      "reputation": 8, "min_reputation": 20, "speed_effects": ["backend_speed", "compile_speed"]
+    },
+    {
+      "template_id": "pitchford_prototype", "title": "Investor demo prototype", "client": "Pitchford Ventures",
+      "description": "Priya needs something that works for exactly twelve minutes on stage.",
+      "skill_id": "engineering", "difficulty": 26, "effort_hours": 10, "payout": 2100, "deadline_days": 4,
+      "reputation": 9, "min_reputation": 0, "required_npc_id": "npc_priya_pitchford", "required_trust": 25,
+      "speed_effects": ["compile_speed", "engine_build_speed"]
+    },
+    {
+      "template_id": "indie_shader_pack", "title": "Shader pack for an indie game", "client": "Moth & Lantern Games",
+      "description": "The art director describes the target look as 'wet autumn, but hopeful'.",
+      "skill_id": "engineering", "difficulty": 36, "effort_hours": 14, "payout": 2450, "deadline_days": 6,
+      "reputation": 8, "min_reputation": 25, "speed_effects": ["game_graphics_speed"]
+    }
+  ]
+}

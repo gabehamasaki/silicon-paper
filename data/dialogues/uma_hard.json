@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "dialogue_id": "uma_hard",
+  "npc_id": "npc_uma_hard",
+  "entry_points": [
+    { "node": "hub", "requires_flag": "met_uma" },
+    { "node": "first_meeting" }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Uma Hard, UbiHard Entertainment! We released two games while I was parking. Have you climbed our towers?",
+      "choices": [
+        { "text": "All of them. My thumbs filed a complaint.", "next": "towers", "effects": { "trust": 7, "set_flag": "met_uma" } },
+        { "text": "Are you up for the Golden Bug again?", "next": "bug", "effects": { "trust": 4, "set_flag": "met_uma" } }
+      ]
+    },
+    "towers": {
+      "text": "Then you understand our vision! Between us: a patch in the first month saved more of our launches than any trailer did.",
+      "choices": [ { "text": "Ship, patch, repeat.", "next": "", "effects": { "xp": { "engineering": 30 } } } ]
+    },
+    "bug": {
+      "text": "We keep a shelf for it! People laugh, then they look the game up. There is no such thing as bad telemetry.",
+      "choices": [ { "text": "That is horrifying and useful.", "next": "", "effects": { "xp": { "negotiation": 25 } } } ]
+    },
+    "hub": {
+      "text": "My speech has three acts and a map with icons. Wish me luck!",
+      "choices": [
+        { "text": "Any lessons from all those launches?", "next": "towers" },
+        { "text": "Break a leg. Responsibly.", "next": "" }
+      ]
+    }
+  }
+}

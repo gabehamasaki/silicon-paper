@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/themes/company_os_theme.tres" id="1_8ap26"]
+[ext_resource type="Script" path="res://src/ui/shop/shop_panel.gd" id="2_6v4jm"]
+
+[node name="ShopPanel" type="Control" unique_id=1532733741]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_8ap26")
+script = ExtResource("2_6v4jm")
+title = "Shop"
+window_size = Vector2(820, 560)

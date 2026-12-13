@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/themes/company_os_theme.tres" id="1_aq63r"]
+[ext_resource type="Script" path="res://src/ui/dialogue/dialogue_overlay.gd" id="2_kqsvc"]
+
+[node name="DialogueOverlay" type="Control" unique_id=1183010041]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_aq63r")
+script = ExtResource("2_kqsvc")

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "dialogue_id": "nia_null",
+  "npc_id": "npc_nia_null",
+  "entry_points": [
+    { "node": "hub", "requires_flag": "met_nia" },
+    { "node": "first_meeting" }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Is it still today? I shipped a release. Then I shipped the fix. Then the fix for the fix.",
+      "choices": [
+        { "text": "When did you last sleep?", "next": "sleep", "effects": { "trust": 8, "set_flag": "met_nia" } },
+        { "text": "Respect the grind!", "next": "grind", "effects": { "trust": -3, "set_flag": "met_nia" } }
+      ]
+    },
+    "sleep": {
+      "text": "Tuesday? I hit the wall last month. Three days staring at a ceiling, could not write one line. Watch your stress, okay? When it tops out, it takes you with it.",
+      "choices": [ { "text": "Thanks for the warning. Go home, Nia.", "next": "", "effects": { "trust": 2 } } ]
+    },
+    "grind": {
+      "text": "The grind does not respect you back. Write that on a mug.",
+      "choices": [ { "text": "Ouch. Fair.", "next": "" } ]
+    },
+    "hub": {
+      "text": "Oh, hey. I slept five hours. I feel like a superhero. A tired one.",
+      "choices": [
+        { "text": "Show me what you are building.", "next": "project", "once_per_day": true, "effects": { "trust": 4, "xp": { "ai_data": 18 } } },
+        { "text": "Your model is learning the timestamps, not the data.", "next": "leak", "skill": "ai_data", "min_skill": 15, "blocked_by_flag": "nia_leak", "effects": { "trust": 20, "set_flag": "nia_leak", "xp": { "ai_data": 45 } } },
+        { "text": "If I ever start a company, would you join?", "next": "join", "min_trust": 30 },
+        { "text": "Take care of yourself.", "next": "" }
+      ]
+    },
+    "project": {
+      "text": "It predicts when the coffee machine breaks. Ninety-one percent accurate. The other nine percent is when I am the one who breaks it.",
+      "choices": [ { "text": "Ship it.", "next": "" } ]
+    },
+    "leak": {
+      "text": "It is... oh no. Oh no, you are right. Three weeks. I could hug you and also scream.",
+      "choices": [ { "text": "Scream first. Then sleep.", "next": "" } ]
+    },
+    "join": {
+      "text": "Does it have chairs? Actual chairs? Then yes. Come find me when there is a company to join.",
+      "choices": [ { "text": "I will budget for chairs.", "next": "" } ]
+    }
+  }
+}

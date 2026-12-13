@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "dialogue_id": "max_watts",
+  "npc_id": "npc_max_watts",
+  "entry_points": [
+    { "node": "hub", "requires_flag": "met_max" },
+    { "node": "first_meeting" }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "Welcome to Techware! Rule one: do not lick the thermal paste. Rule two exists because of rule one.",
+      "choices": [
+        { "text": "What should a freelancer buy first?", "next": "advice", "effects": { "trust": 4, "set_flag": "met_max" } },
+        { "text": "Why would anyone...", "next": "paste", "effects": { "trust": 2, "set_flag": "met_max" } }
+      ]
+    },
+    "advice": {
+      "text": "Depends on the job. Processors help with code and compiling, graphics cards help with AI and games. Anything you buy goes straight into your home desk. One of each kind, no stacking.",
+      "choices": [ { "text": "Makes sense. Let me look around.", "next": "" } ]
+    },
+    "paste": {
+      "text": "It looks like yogurt and people are tired. Anyway! Displays are by the wall.",
+      "choices": [ { "text": "I will stay hydrated.", "next": "" } ]
+    },
+    "hub": {
+      "text": "There you are. Buying, browsing or hiding from a client?",
+      "choices": [
+        { "text": "What should I buy?", "next": "advice" },
+        { "text": "Want to compare benchmark results?", "next": "benchmarks", "once_per_day": true, "effects": { "trust": 3, "xp": { "engineering": 14 } } },
+        { "text": "That display unit has a bad power rail.", "next": "repair", "skill": "engineering", "min_skill": 25, "blocked_by_flag": "max_repair", "effects": { "trust": 15, "set_flag": "max_repair", "cash": 150, "xp": { "engineering": 40 } } },
+        { "text": "Hiding. Definitely hiding.", "next": "" }
+      ]
+    },
+    "benchmarks": {
+      "text": "Eleven percent faster and it only sounds like a small aircraft. Beautiful.",
+      "choices": [ { "text": "Frames are temporary. Glory is forever.", "next": "" } ]
+    },
+    "repair": {
+      "text": "You heard that from across the room? Two engineers looked at it and saw nothing. Here, take this. I pay my consultants.",
+      "choices": [ { "text": "Pleasure doing business.", "next": "" } ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "dialogue_id": "priya_pitchford",
+  "npc_id": "npc_priya_pitchford",
+  "entry_points": [
+    { "node": "hub", "requires_flag": "met_priya" },
+    { "node": "first_meeting" }
+  ],
+  "nodes": {
+    "first_meeting": {
+      "text": "One second, I am on a call about a call. Okay. Priya Pitchford, I find founders before they are expensive. You have ten seconds.",
+      "choices": [
+        { "text": "I build software that people pay for twice.", "next": "impressed", "skill": "negotiation", "min_skill": 15, "effects": { "trust": 18, "set_flag": "met_priya", "xp": { "negotiation": 25 } } },
+        { "text": "I am a freelancer. I finish things.", "next": "fair", "effects": { "trust": 8, "set_flag": "met_priya" } },
+        { "text": "It is like a social network, but for lamps.", "next": "lamps", "effects": { "trust": 1, "set_flag": "met_priya" } }
+      ]
+    },
+    "impressed": {
+      "text": "Ha. Four seconds left over, too. Keep shipping and keep finding me.",
+      "choices": [ { "text": "Count on it.", "next": "" } ]
+    },
+    "fair": {
+      "text": "Finishing things is rarer than you think in this zip code. Do a few contracts, then come show me.",
+      "choices": [ { "text": "Will do.", "next": "" } ]
+    },
+    "lamps": {
+      "text": "I have heard three of those this week. One got funded. I hate it here. See you around.",
+      "choices": [ { "text": "Wait, which one?", "next": "" } ]
+    },
+    "hub": {
+      "text": "You again. Good, persistence is a metric. What have you got?",
+      "choices": [
+        { "text": "Give me feedback on my pitch.", "next": "pitch_practice", "once_per_day": true, "effects": { "trust": 4, "xp": { "negotiation": 18 } } },
+        { "text": "Walk through your roadmap like a leader.", "next": "roadmap", "skill": "leadership", "min_skill": 20, "blocked_by_flag": "priya_roadmap", "effects": { "trust": 15, "set_flag": "priya_roadmap", "xp": { "leadership": 40 } } },
+        { "text": "Do you have paid work for me?", "next": "work", "min_trust": 25 },
+        { "text": "Nothing yet. Back to work.", "next": "" }
+      ]
+    },
+    "pitch_practice": {
+      "text": "Less 'synergy', more numbers. And breathe, you sound like a modem. Better than yesterday, though.",
+      "choices": [ { "text": "I was not even here yesterday.", "next": "" } ]
+    },
+    "roadmap": {
+      "text": "Three goals, one owner each, and you said no to something. I could cry. Do you know how many decks have forty goals?",
+      "choices": [ { "text": "Focus is free.", "next": "" } ]
+    },
+    "work": {
+      "text": "My portfolio always needs demos that survive contact with a stage. I will put them on your contract board. Do not make me regret it.",
+      "choices": [ { "text": "Twelve minutes of uptime, guaranteed.", "next": "" } ]
+    }
+  }
+}
