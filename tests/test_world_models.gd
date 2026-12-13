@@ -24,8 +24,8 @@ func test_every_furniture_item_has_a_model() -> bool:
 	for structure: Dictionary in DataLoader.get_entries("furniture", "structures"):
 		if bool(structure.get("provisional", false)):
 			provisional.append(str(structure["item_id"]))
-		else:
-			check(ModelLibrary.has_model(str(structure["item_id"])), "%s has a model" % structure["item_id"])
+			continue
+		_check_structure(structure)
 	print("  Provisional shapes: %s" % (", ".join(provisional) if not provisional.is_empty() else "none"))
 	return true
 
@@ -91,12 +91,34 @@ func test_parts_move() -> bool:
 	for wheel: Node in wheels:
 		check(not (wheel as MeshInstance3D).basis.is_equal_approx(Basis.IDENTITY), "%s rolls" % wheel.name)
 	car.free()
+	var cooling_unit: Node3D = ModelLibrary.create("cooling_unit")
+	var fan: MeshInstance3D = cooling_unit.get_node("spinz1_solid") as MeshInstance3D
+	(cooling_unit.get_node("Animator") as ModelAnimator).advance(0.05)
+	check(fan.basis.z.is_equal_approx(Vector3.BACK) and not fan.basis.x.is_equal_approx(Vector3.RIGHT), "The fan turns around its own axis")
+	cooling_unit.free()
 	for model_id: String in ["street_tree", "park_tree", "gpu_rack", "pixel_hall", "byte_and_brew"]:
 		var moving: Node3D = ModelLibrary.create(model_id)
 		check(moving.has_node("Animator"), "%s has moving parts" % model_id)
 		moving.free()
 	check(ModelAnimator.get_motion("wheel12_solid") == "wheel" and ModelAnimator.get_motion("solid").is_empty(), "Part names are understood")
 	return true
+
+
+## A wall covers the whole edge of its cell. The leaf of a door hangs on one side and swings as a whole.
+func _check_structure(structure: Dictionary) -> void:
+	var item_id: String = structure["item_id"]
+	check(ModelLibrary.has_model(item_id), "%s has a model" % item_id)
+	var built: Node3D = FurnitureBuilder.build(structure, false)
+	check(built.has_node("%s/solid" % item_id), "%s shows its model" % item_id)
+	var size: Vector2 = _get_ground_size(built.get_node(item_id) as Node3D)
+	check(size.x >= 1.0 and size.x <= 1.2 and size.y <= 0.2, "%s fits its edge: %s" % [item_id, size])
+	var leaf: Node3D = FurnitureBuilder.find_leaf(built)
+	check_equal(leaf != null, structure["kind"] == "door", "%s has a leaf if it is a door" % item_id)
+	if leaf != null:
+		check(not leaf is MeshInstance3D, "%s turns around its hinge" % item_id)
+		check(absf(leaf.position.x + 0.41) < 0.01, "The hinge of %s is at its side" % item_id)
+		check(not leaf.find_children("*", "MeshInstance3D", true, false).is_empty(), "The leaf of %s is visible" % item_id)
+	built.free()
 
 
 func _check_rule(location: Node3D, location_id: String, rule: Dictionary) -> void:

@@ -15,7 +15,7 @@
   ],
   "structures": [
     {
-      "item_id": "wall_drywall", "name": "Drywall", "description": "Holds up posters and secrets.", "price": 60, "kind": "wall", "encloses": true, "provisional": true,
+      "item_id": "wall_drywall", "name": "Drywall", "description": "Holds up posters and secrets.", "price": 60, "kind": "wall", "encloses": true,
       "category": "walls",
       "parts": [
         { "size": [1.0, 1.0, 0.1], "position": [0, 0.5, 0], "color": "#E2E8F0" },
@@ -23,7 +23,7 @@
       ]
     },
     {
-      "item_id": "wall_brick", "name": "Brick Wall", "description": "Looks like money. Costs like it too.", "price": 110, "kind": "wall", "encloses": true, "provisional": true,
+      "item_id": "wall_brick", "name": "Brick Wall", "description": "Looks like money. Costs like it too.", "price": 110, "kind": "wall", "encloses": true,
       "category": "walls",
       "parts": [
         { "size": [1.0, 1.0, 0.14], "position": [0, 0.5, 0], "color": "#A0522D" },
@@ -31,7 +31,7 @@
       ]
     },
     {
-      "item_id": "wall_glass", "name": "Glass Wall", "description": "Full transparency. Management loves it.", "price": 150, "kind": "wall", "encloses": true, "provisional": true,
+      "item_id": "wall_glass", "name": "Glass Wall", "description": "Full transparency. Management loves it.", "price": 150, "kind": "wall", "encloses": true,
       "category": "walls",
       "parts": [
         { "size": [1.0, 0.12, 0.1], "position": [0, 0.06, 0], "color": "#334155" },
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "item_id": "wall_divider", "name": "Low Divider", "description": "Marks a border. Stops no noise at all.", "price": 35, "kind": "wall", "encloses": false, "provisional": true,
+      "item_id": "wall_divider", "name": "Low Divider", "description": "Marks a border. Stops no noise at all.", "price": 35, "kind": "wall", "encloses": false,
       "category": "walls",
       "parts": [
         { "size": [1.0, 0.7, 0.06], "position": [0, 0.35, 0], "color": "#38668F" },
@@ -48,7 +48,7 @@
       ]
     },
     {
-      "item_id": "door_wood", "name": "Wooden Door", "description": "Opens for everybody. Creaks for some.", "price": 220, "kind": "door", "encloses": true, "provisional": true,
+      "item_id": "door_wood", "name": "Wooden Door", "description": "Opens for everybody. Creaks for some.", "price": 220, "kind": "door", "encloses": true,
       "category": "doors",
       "parts": [
         { "size": [0.08, 1.15, 0.16], "position": [-0.46, 0.58, 0], "color": "#5B3A29" },
@@ -57,7 +57,7 @@
       ]
     },
     {
-      "item_id": "door_glass", "name": "Glass Door", "description": "Please push. No, the other way.", "price": 380, "kind": "door", "encloses": true, "provisional": true,
+      "item_id": "door_glass", "name": "Glass Door", "description": "Please push. No, the other way.", "price": 380, "kind": "door", "encloses": true,
       "category": "doors",
       "parts": [
         { "size": [0.08, 1.15, 0.14], "position": [-0.46, 0.58, 0], "color": "#334155" },
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "item_id": "beanbag", "name": "Beanbag", "description": "Easy to sit down on. Nobody has documented getting up.", "price": 140, "footprint": [1, 1], "provisional": true,
+      "item_id": "beanbag", "name": "Beanbag", "description": "Easy to sit down on. Nobody has documented getting up.", "price": 140, "footprint": [1, 1],
       "category": "break", "needs": { "energy": 36 }, "spots": 1, "workstations": 0, "comfort": 1, "productivity": 0.0,
       "parts": [
         { "shape": "sphere", "size": [0.85, 0.5, 0.85], "position": [0, 0.25, 0], "color": "#F97316" },
@@ -309,7 +309,7 @@
       ]
     },
     {
-      "item_id": "dart_board", "name": "Dart Board", "description": "Estimates are decided here.", "price": 160, "footprint": [1, 1], "provisional": true,
+      "item_id": "dart_board", "name": "Dart Board", "description": "Estimates are decided here.", "price": 160, "footprint": [1, 1],
       "category": "break", "needs": { "fun": 38 }, "spots": 1, "workstations": 0, "comfort": 1, "productivity": 0.0,
       "parts": [
         { "size": [0.08, 1.5, 0.08], "position": [0, 0.75, -0.2], "color": "#334155" },
@@ -319,7 +319,7 @@
       ]
     },
     {
-      "item_id": "drawing_board", "name": "Drawing Board", "description": "Everything goes back to it.", "price": 420, "footprint": [1, 1], "provisional": true,
+      "item_id": "drawing_board", "name": "Drawing Board", "description": "Everything goes back to it.", "price": 420, "footprint": [1, 1],
       "category": "equipment", "boosts": { "creative": 0.04 }, "workstations": 0, "comfort": 0.5, "productivity": 0.0,
       "parts": [
         { "size": [0.8, 0.9, 0.05], "position": [0, 1.15, 0], "color": "#F8FAFC" },
@@ -329,7 +329,7 @@
       ]
     },
     {
-      "item_id": "test_bench", "name": "Test Bench", "description": "Nine phones, one of them charged.", "price": 900, "footprint": [2, 1], "provisional": true,
+      "item_id": "test_bench", "name": "Test Bench", "description": "Nine phones, one of them charged.", "price": 900, "footprint": [2, 1],
       "category": "equipment", "boosts": { "testing": 0.04 }, "workstations": 0, "comfort": 0, "productivity": 0.0,
       "parts": [
         { "size": [1.7, 0.06, 0.7], "position": [0, 0.9, 0], "color": "#CBD5E1" },
@@ -342,7 +342,7 @@
       ]
     },
     {
-      "item_id": "research_bench", "name": "Research Bench", "description": "Please do not lean on the hypothesis.", "price": 1400, "footprint": [2, 1], "provisional": true,
+      "item_id": "research_bench", "name": "Research Bench", "description": "Please do not lean on the hypothesis.", "price": 1400, "footprint": [2, 1],
       "category": "equipment", "boosts": { "research": 0.05 }, "workstations": 0, "comfort": 0, "productivity": 0.0,
       "parts": [
         { "size": [1.8, 0.9, 0.7], "position": [0, 0.45, 0], "color": "#E2E8F0" },
@@ -353,7 +353,7 @@
       ]
     },
     {
-      "item_id": "campaign_board", "name": "Campaign Board", "description": "Red string included.", "price": 380, "footprint": [2, 1], "provisional": true,
+      "item_id": "campaign_board", "name": "Campaign Board", "description": "Red string included.", "price": 380, "footprint": [2, 1],
       "category": "equipment", "boosts": { "marketing": 0.04 }, "workstations": 0, "comfort": 0.5, "productivity": 0.0,
       "parts": [
         { "size": [1.7, 1.0, 0.06], "position": [0, 1.3, 0], "color": "#B4875B" },
@@ -365,7 +365,7 @@
       ]
     },
     {
-      "item_id": "cooling_unit", "name": "Cooling Unit", "description": "Keeps the racks calm. The rest of us wear sweaters.", "price": 3200, "footprint": [1, 1], "provisional": true,
+      "item_id": "cooling_unit", "name": "Cooling Unit", "description": "Keeps the racks calm. The rest of us wear sweaters.", "price": 3200, "footprint": [1, 1],
       "category": "servers", "boosts": { "servers": 0.06 }, "workstations": 0, "comfort": -0.5, "productivity": 0.0,
       "parts": [
         { "size": [0.8, 1.7, 0.7], "position": [0, 0.85, 0], "color": "#CBD5E1" },
@@ -393,7 +393,7 @@
       ]
     },
     {
-      "item_id": "aquarium", "name": "Aquarium", "description": "The only tank that never crashes.", "price": 1600, "footprint": [2, 1], "provisional": true,
+      "item_id": "aquarium", "name": "Aquarium", "description": "The only tank that never crashes.", "price": 1600, "footprint": [2, 1],
       "category": "decor", "workstations": 0, "comfort": 5, "productivity": 0.0,
       "parts": [
         { "size": [1.6, 0.7, 0.55], "position": [0, 0.35, 0], "color": "#334155" },
@@ -403,7 +403,7 @@
       ]
     },
     {
-      "item_id": "neon_sign", "name": "Neon Sign", "description": "It says HUSTLE. One letter is already resting.", "price": 520, "footprint": [2, 1], "provisional": true,
+      "item_id": "neon_sign", "name": "Neon Sign", "description": "It means nothing and costs a fortune. Very inspiring.", "price": 520, "footprint": [2, 1],
       "category": "decor", "workstations": 0, "comfort": 2.5, "productivity": 0.0,
       "parts": [
         { "size": [1.7, 0.7, 0.08], "position": [0, 1.35, 0], "color": "#0F172A" },

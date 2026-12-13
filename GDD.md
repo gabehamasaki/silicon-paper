@@ -285,7 +285,8 @@ Uma área é um conjunto de células pintadas. Paredes não são obrigatórias, 
 * **Mesas (novas):** `test_desk`, `art_desk`, `sound_desk`, `support_desk`, `manager_desk`.
 * **Equipamento (novos):** `design_board`, `projector_screen`, `office_printer`, `drawing_board`, `test_bench`, `research_bench`, `campaign_board`, `cooling_unit`.
 * **Decoração (nova):** `floor_lamp`, `bookshelf`, `aquarium`, `neon_sign`, `big_cactus`, `archive_cabinet`, `recycling_bins`, `duck_statue`.
-* Itens com `"provisional": true` usam as formas simples de `parts`. Quando a arte chegar (`assets/models/<id>.glb` e `assets/art/furniture/<id>.png`), basta remover essa marca. Os testes listam os provisórios e continuam exigindo arte de todos os outros.
+* **Arte:** todos os móveis, paredes e portas desta fase já têm modelo e imagem próprios. A folha das portas gira pelo nó `leaf`, e o ventilador de `cooling_unit` pelo movimento `spinz`.
+* Um item novo com `"provisional": true` usa as formas simples de `parts`. Quando a arte chegar (`assets/models/<id>.glb` e `assets/art/furniture/<id>.png`), basta remover essa marca. Os testes listam os provisórios e continuam exigindo arte de todos os outros.
 
 ### 12.5 Onde o jogador vê tudo
 * **No andar:** cada área mostra nome, situação e ícone de problema. Perto de uma pessoa aparecem o nome, a atividade e o que ela quer.

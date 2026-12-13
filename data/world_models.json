@@ -4,6 +4,7 @@
     "wheel": { "type": "roll", "axis": "z", "radius": 0.32 },
     "spinx": { "type": "spin", "axis": "x", "degrees_per_second": 420 },
     "spiny": { "type": "spin", "axis": "y", "degrees_per_second": 300 },
+    "spinz": { "type": "spin", "axis": "z", "degrees_per_second": 360 },
     "turn": { "type": "spin", "axis": "y", "degrees_per_second": 28 },
     "sway": { "type": "sway", "degrees": 1.8, "period": 4.2 },
     "hang": { "type": "sway", "degrees": 3.0, "period": 3.1 },
