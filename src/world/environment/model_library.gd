@@ -1,0 +1,19 @@
+class_name ModelLibrary
+extends RefCounted
+## Hands out the generated 3D models of assets/models. Every model has up to four meshes, named after what
+## they are made of: "solid", "glow", "glass" and "window".
+
+const MODEL_PATH: String = "res://assets/models/%s.glb"
+const WINDOW_MESH: String = "window"
+
+
+static func has_model(model_id: String) -> bool:
+	return ResourceLoader.exists(MODEL_PATH % model_id, "PackedScene")
+
+
+## Returns null when there is no such model. Copies share their meshes and materials.
+static func create(model_id: String) -> Node3D:
+	if not has_model(model_id):
+		return null
+	var scene: PackedScene = load(MODEL_PATH % model_id) as PackedScene
+	return scene.instantiate() as Node3D if scene != null else null

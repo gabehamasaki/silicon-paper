@@ -25,6 +25,7 @@ func _ready() -> void:
 
 func _dress() -> void:
 	SurfaceDresser.dress(self, location_id)
+	ModelDresser.dress(self, location_id)
 
 
 func get_spawn_position(spawn_point_id: String) -> Vector3:

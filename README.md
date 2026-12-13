@@ -22,7 +22,13 @@ Os textos do jogo estão em inglês. O projeto está em desenvolvimento.
 
 Todas as marcas do jogo são paródias.
 
-## Como rodar
+## Como jogar
+
+Baixe a versão mais recente na página de [releases](https://github.com/gabehamasaki/silicon-paper/releases), extraia o arquivo e abra o `SiliconPaper`. Há versões para Windows e Linux de 64 bits.
+
+O executável não tem assinatura digital, então o Windows pode mostrar um aviso na primeira vez que você abrir.
+
+## Como rodar pelo código
 
 Você precisa do [Godot 4.8](https://godotengine.org/download), a versão usada no desenvolvimento.
 
@@ -59,6 +65,18 @@ godot --headless --path . --script res://tests/run_headless_tests.gd
 ```
 
 O comando termina com código `0` quando tudo passa. A importação só é necessária na primeira vez ou depois de criar scripts novos.
+
+## Como lançar uma versão
+
+1. Escreva as mudanças no [CHANGELOG.md](CHANGELOG.md), numa seção com o número da versão, como `## [1.0.0]`, e envie para a `main`.
+2. Crie e envie a tag. Criar a release pelo site do GitHub, com uma tag nova, tem o mesmo efeito.
+
+   ```bash
+   git tag v1.0.0
+   git push origin v1.0.0
+   ```
+
+O GitHub testa o jogo, gera os executáveis e publica a release com o texto do changelog. Se algum teste falhar, os executáveis não são publicados. Sem uma seção no changelog, a descrição lista os commits desde a versão anterior.
 
 ## Organização
 

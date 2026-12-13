@@ -1,0 +1,79 @@
+extends HeadlessTestCase
+## Every model named by the data exists, and every rule of data/world_models.json replaces something.
+
+const SCENE_PATH: String = "res://src/world/locations/%s.tscn"
+const OFFICE_ID: String = "office_floor"
+const MESH_NAMES: Array[String] = ["solid", "glow", "glass", "window"]
+
+
+func test_every_furniture_item_has_a_model() -> bool:
+	for item: Dictionary in DataLoader.get_entries("furniture", "items"):
+		var item_id: String = str(item["item_id"])
+		check(ModelLibrary.has_model(item_id), "%s has a model" % item_id)
+		var furniture: Node3D = FurnitureBuilder.build(item, true)
+		check(furniture.has_node("%s/solid" % item_id), "%s shows its model" % item_id)
+		check(not furniture.find_children("*", "StaticBody3D", true, false).is_empty(), "%s still blocks the way" % item_id)
+		var size: Vector2 = _get_ground_size(furniture.get_node(item_id) as Node3D)
+		var cells: Array = item["footprint"]
+		check(size.x <= float(cells[0]) + 0.1 and size.y <= float(cells[1]) + 0.1, "%s fits its cells: %s" % [item_id, size])
+		furniture.free()
+	return true
+
+
+func test_every_rule_finds_its_boxes() -> bool:
+	var locations: Dictionary = DataLoader.get_section(ModelDresser.CATALOG_NAME, "locations")
+	for location_id: String in locations:
+		for rule: Dictionary in locations[location_id]:
+			check(ModelLibrary.has_model(str(rule["model"])), "%s exists" % rule["model"])
+		# The rooms of an office are built at runtime, see test_office_world.gd.
+		if location_id == OFFICE_ID:
+			continue
+		var location: WorldLocation = (load(SCENE_PATH % location_id) as PackedScene).instantiate() as WorldLocation
+		tree.root.add_child(location)
+		await tree.process_frame
+		await tree.process_frame
+		for rule: Dictionary in locations[location_id]:
+			_check_rule(location, location_id, rule)
+		location.free()
+	return true
+
+
+func test_windows_follow_the_time_of_day() -> bool:
+	var street: WorldLocation = (load(SCENE_PATH % "district_street") as PackedScene).instantiate() as WorldLocation
+	tree.root.add_child(street)
+	await tree.process_frame
+	await tree.process_frame
+	var cycle: DayNightCycle = street.find_children("*", "DayNightCycle", true, false)[0] as DayNightCycle
+	var panes: Array[Node3D] = ModelDresser.find_nodes(street, "Buildings/*/Model_*/window")
+	check(panes.size() == 7, "Every building of the street has windows")
+	for pane: Node3D in panes:
+		check((pane as MeshInstance3D).material_override == cycle.window_material, "%s glows at night" % pane.get_parent().name)
+	street.free()
+	return true
+
+
+func _check_rule(location: Node3D, location_id: String, rule: Dictionary) -> void:
+	var label: String = "%s: %s" % [location_id, rule["node"]]
+	var targets: Array[Node3D] = ModelDresser.find_nodes(location, str(rule["node"]))
+	check(not targets.is_empty(), "%s is found" % label)
+	for target: Node3D in targets:
+		var prefix: String = "%s%s_%s" % [ModelDresser.MODEL_PREFIX, rule["model"], target.name]
+		var parent: Node = target.get_parent() if target is GeometryInstance3D else target
+		var models: Array[Node] = parent.get_children().filter(
+			func(child: Node) -> bool: return str(child.name).begins_with(prefix)
+		)
+		check(not models.is_empty(), "%s shows %s" % [label, rule["model"]])
+		for model: Node in models:
+			for mesh: Node in model.get_children():
+				check(MESH_NAMES.has(str(mesh.name)), "%s has only known meshes" % rule["model"])
+	for kept: String in rule.get("keep", []):
+		check(targets[0].has_node(kept), "%s keeps %s" % [label, kept])
+	for pattern: String in rule.get("hide", []):
+		check(not ModelDresser.find_nodes(location, pattern).is_empty(), "%s hides %s" % [label, pattern])
+
+
+func _get_ground_size(model: Node3D) -> Vector2:
+	var bounds: AABB = AABB()
+	for mesh: Node in model.get_children():
+		bounds = bounds.merge((mesh as MeshInstance3D).get_aabb())
+	return Vector2(bounds.size.x, bounds.size.z)

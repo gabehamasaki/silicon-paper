@@ -1,0 +1,151 @@
+name: Release
+
+# A version tag such as v1.0.0 tests the game, builds it and publishes a release. Creating a release
+# on the website also creates its tag, so both ways end here. Changes to the pipeline itself and
+# manual runs only build, so mistakes show up before a version is at stake.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+", "v[0-9]+.[0-9]+.[0-9]+-*"]
+    branches: [main]
+    paths: [".github/workflows/release.yml", "export_presets.cfg", "tools/release_notes.sh"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.8-stable
+  GODOT_TEMPLATE_FOLDER: 4.8.stable
+  GODOT_SHA512: 3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b
+  TEMPLATES_SHA512: 1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Restore Godot
+        id: godot
+        uses: actions/cache@v6
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-windows-linux
+
+      - name: Download Godot
+        if: steps.godot.outputs.cache-hit != 'true'
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/$GODOT_VERSION"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o godot.zip "$base/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl -fsSL --retry 3 -o templates.tpz "$base/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          echo "$GODOT_SHA512  godot.zip" | sha512sum --check
+          echo "$TEMPLATES_SHA512  templates.tpz" | sha512sum --check
+          mkdir -p ~/godot/templates
+          unzip -q godot.zip -d ~/godot
+          mv ~/godot/Godot_v* ~/godot/godot
+          # The other platforms would only fill the cache.
+          unzip -q -j templates.tpz templates/version.txt templates/windows_release_x86_64.exe \
+            templates/linux_release.x86_64 -d ~/godot/templates
+          curl -fsSL --retry 3 -o ~/godot/LICENSE.txt \
+            "https://raw.githubusercontent.com/godotengine/godot/$GODOT_VERSION/LICENSE.txt"
+
+      - name: Set up Godot
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          ln -s ~/godot/templates ~/.local/share/godot/export_templates/"$GODOT_TEMPLATE_FOLDER"
+          echo "$HOME/godot" >> "$GITHUB_PATH"
+
+      - name: Import the project
+        run: godot --headless --path . --import
+
+      - name: Run the tests
+        run: godot --headless --path . --script res://tests/run_headless_tests.gd
+
+      - name: Stamp the version
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="0.0.0-dev"
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          # Windows only understands four numbers.
+          sed -i -E "s/^(application\/(file|product)_version)=.*/\1=\"${version%%-*}.0\"/" export_presets.cfg
+          grep _version export_presets.cfg
+
+      - name: Export
+        run: |
+          mkdir -p build/windows build/linux
+          # A failed export does not always fail the command, so the files are checked as well.
+          godot --headless --path . --export-release Windows build/windows/SiliconPaper.exe
+          godot --headless --path . --export-release Linux build/linux/SiliconPaper.x86_64
+          test -s build/windows/SiliconPaper.exe
+          test -s build/linux/SiliconPaper.x86_64
+          chmod +x build/linux/SiliconPaper.x86_64
+
+      - name: Start the exported game
+        run: |
+          timeout 120 build/linux/SiliconPaper.x86_64 --headless --quit-after 120 2>&1 | tee start.log
+          if grep -q "ERROR:" start.log; then
+            echo "::error::The exported game starts with errors"
+            exit 1
+          fi
+
+      - name: Package
+        run: |
+          mkdir dist
+          for platform in windows linux; do
+            mkdir "build/$platform/licenses"
+            cp ~/godot/LICENSE.txt "build/$platform/licenses/godot.txt"
+            cp addons/at-icons/LICENSE.txt "build/$platform/licenses/at-icons.txt"
+            cp CHANGELOG.md "build/$platform/"
+            (cd "build/$platform" && zip -qr "../../dist/SiliconPaper-v$VERSION-$platform-x86_64.zip" .)
+          done
+          ls -lh dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: builds
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish the release
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The notes may need every commit since the previous version.
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: builds
+          path: dist
+
+      - name: Publish
+        run: |
+          bash tools/release_notes.sh "$TAG" > notes.md
+          cat notes.md
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            prerelease=()
+            [[ "$TAG" == *-* ]] && prerelease=(--prerelease)
+            gh release create "$TAG" --verify-tag --title "Silicon Paper $TAG" --notes-file notes.md "${prerelease[@]}" dist/*.zip
+            exit 0
+          fi
+          # Made on the website: the builds are added, and a text written there stays.
+          gh release upload "$TAG" dist/*.zip --clobber
+          if [[ -z "$(gh release view "$TAG" --json body --jq .body)" ]]; then
+            gh release edit "$TAG" --notes-file notes.md
+          fi
