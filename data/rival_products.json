@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "announce_months_ahead": 3,
+    "score_noise": 7.0,
+    "score_min": 20.0,
+    "score_max": 98.0,
+    "announced_hype": 45.0,
+    "hype_noise": 20.0,
+    "valuation_for_full_sales": 1000000000,
+    "history_years": 2,
+    "player_revenue_for_full_sales": 5000000,
+    "nominees_announced_days_before": 10,
+    "broken_launch_max_score": 50
+  },
+  "names": {
+    "games": [
+      "Grand Commute Online", "Elder Receipts", "Dungeon Landlord", "Half-Finished 3", "Assassin's Paperwork",
+      "Dark Roast Souls", "Red Tape Redemption", "Call of Admin", "Tower of Babble", "Sekai Wo Debug",
+      "Far Cough", "Counter-Argument", "Portable Portal Potty", "Bloodbourbon", "The Witchier"
+    ],
+    "saas": [
+      "Officework 365.25", "Teamwork But Louder", "Outlookout", "Keynotebook", "Slidewinder", "Sheet Happens"
+    ],
+    "cloud": [
+      "Cumulus Maximus", "Serverless Servers", "Bucket of Buckets", "Elastic Invoice", "Region Roulette"
+    ],
+    "data": [
+      "Lake of Lakes", "Cookie Monsoon", "Adsorb", "Dashboard of Dashboards", "Consent Wizard"
+    ],
+    "ai": [
+      "Chatterbox 5", "Gemininny", "Copy Pilot", "Deep Guess", "Llamanade", "Hallucinator Pro"
+    ]
+  },
+  "indie_nominees": [
+    { "studio": "Two Bears Coding", "name": "Moss Simulator" },
+    { "studio": "Kettle & Pixel", "name": "Tea at the End of the World" },
+    { "studio": "Basement Opera", "name": "Elevator Pitch Black" },
+    { "studio": "Lone Semicolon", "name": "A Short Walk Off a Long Loop" },
+    { "studio": "Paper Moose", "name": "Cardboard Knight" },
+    { "studio": "Wobbly Table Games", "name": "Untitled Moose Game" }
+  ],
+  "indie_nominees_per_year": 3,
+  "indie_score_range": [58, 84]
+}

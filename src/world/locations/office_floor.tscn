@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/locations/office_floor.gd" id="1_33o8k"]
+[ext_resource type="Script" path="res://src/world/interaction/interactable_component.gd" id="2_4c42w"]
+
+[sub_resource type="Environment" id="Environment_ily5l"]
+background_mode = 1
+background_color = Color(0.043137256, 0.06666667, 0.1254902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.827451, 0.8509804, 0.9098039, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 1.5
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.03
+
+[node name="OfficeFloor" type="Node3D" unique_id=459730274]
+script = ExtResource("1_33o8k")
+location_id = "office_floor"
+camera_follow_size = 9.4
+camera_anchor_weight = 0.6
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=277270372]
+environment = SubResource("Environment_ily5l")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1417973733]
+transform = Transform3D(0.95105654, -0.24350871, 0.19024988, 0, 0.6156615, 0.7880107, -0.309017, -0.74944276, 0.5855289, 0, 0, 0)
+light_color = Color(1, 0.94509804, 0.8627451, 1)
+light_energy = 0.75
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_max_distance = 60.0
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1615620245]
+
+[node name="Elevator" type="Node3D" parent="Interactables" unique_id=1480843884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -4.5)
+script = ExtResource("2_4c42w")
+interaction_type = "elevator"
+prompt = "Call the elevator"
+radius = 1.3
+
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=154615085]
+
+[node name="from_elevator" type="Marker3D" parent="SpawnPoints" unique_id=36892000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -3.5)
+
+[node name="NpcSpots" type="Node3D" parent="." unique_id=999871874]

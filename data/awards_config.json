@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "event_id": "the_pixel_awards",
+  "display_name": "The Pixel Awards & Global Tech Honors",
+  "trigger_month": 12,
+  "trigger_day": 15,
+  "venue_scene_id": "interior_awards_hall",
+  "categories": [
+    {
+      "category_id": "game_of_the_year",
+      "label": "Game of the Year (GOTY)",
+      "eligible_verticals": [
+        "games"
+      ],
+      "weight_score": 0.65,
+      "weight_hype": 0.2,
+      "weight_sales": 0.15,
+      "winner_rewards": {
+        "sales_boost_mult": 2.5,
+        "sales_boost_days": 60,
+        "stock_boost_pct": 12.0,
+        "trophy_item_id": "trophy_goty_gold"
+      }
+    },
+    {
+      "category_id": "best_indie_game",
+      "label": "Best Independent Game",
+      "eligible_verticals": [
+        "games"
+      ],
+      "max_company_staff": 15,
+      "weight_score": 0.75,
+      "weight_hype": 0.15,
+      "weight_sales": 0.1,
+      "winner_rewards": {
+        "sales_boost_mult": 2.0,
+        "sales_boost_days": 45,
+        "reputation_bonus": 20,
+        "trophy_item_id": "trophy_indie_silver"
+      }
+    },
+    {
+      "category_id": "best_tech_and_graphics",
+      "label": "Best Tech & Visual Engineering",
+      "eligible_verticals": [
+        "games"
+      ],
+      "weight_score": 0.8,
+      "weight_hype": 0.1,
+      "weight_sales": 0.1,
+      "winner_rewards": {
+        "engine_license_demand_mult": 1.5,
+        "reputation_bonus": 15,
+        "trophy_item_id": "trophy_tech_prism"
+      }
+    },
+    {
+      "category_id": "tech_breakthrough",
+      "label": "Global Tech Breakthrough of the Year",
+      "eligible_verticals": [
+        "ai",
+        "cloud",
+        "data",
+        "saas"
+      ],
+      "weight_score": 0.7,
+      "weight_hype": 0.15,
+      "weight_sales": 0.15,
+      "winner_rewards": {
+        "reputation_bonus": 25,
+        "stock_boost_pct": 10.0,
+        "trophy_item_id": "trophy_tech_crystal"
+      }
+    },
+    {
+      "category_id": "golden_bug_award",
+      "label": "The Golden Bug Award (Most Broken Launch)",
+      "eligible_verticals": [
+        "games",
+        "saas",
+        "ai"
+      ],
+      "select_lowest_score": true,
+      "winner_rewards": {
+        "reputation_bonus": -15,
+        "meme_hype_bonus": 10,
+        "trophy_item_id": "trophy_golden_bug"
+      }
+    }
+  ]
+}

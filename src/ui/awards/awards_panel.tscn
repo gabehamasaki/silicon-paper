@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/themes/company_os_theme.tres" id="1_aaxrd"]
+[ext_resource type="Script" path="res://src/ui/awards/awards_panel.gd" id="2_v60dp"]
+
+[node name="AwardsPanel" type="Control" unique_id=950601901]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_aaxrd")
+script = ExtResource("2_v60dp")
+title = "Awards"
+window_size = Vector2(820, 600)

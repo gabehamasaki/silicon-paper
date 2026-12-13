@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "score_noise": 5.0,
+  "bands": [
+    {
+      "min_score": 85,
+      "quotes": [
+        "I missed two meals and one wedding.",
+        "It made me believe in version numbers again.",
+        "I tried to find a flaw and ended up recommending it to my dentist.",
+        "Every other team should be nervous."
+      ]
+    },
+    {
+      "min_score": 70,
+      "quotes": [
+        "Confident, clever, and it remembered my settings.",
+        "Good enough that I stopped taking notes.",
+        "A few rough corners, all of them charming.",
+        "I would pay for this with my own money, which I did."
+      ]
+    },
+    {
+      "min_score": 55,
+      "quotes": [
+        "There is something great in here, filing a ticket to get out.",
+        "Perfectly fine on a train with no signal.",
+        "It does what it says, slowly and with pride.",
+        "I liked it more than my editor did."
+      ]
+    },
+    {
+      "min_score": 40,
+      "quotes": [
+        "The loading screen was my favorite part.",
+        "Ambitious, in the way a three-wheeled car is ambitious.",
+        "It works best when you describe it to someone else.",
+        "I have seen finished things. This was near one."
+      ]
+    },
+    {
+      "min_score": 0,
+      "quotes": [
+        "It crashed during the credits, out of shame.",
+        "I asked for a refund of my afternoon.",
+        "Somebody shipped this on purpose.",
+        "The uninstaller is well made."
+      ]
+    }
+  ]
+}

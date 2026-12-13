@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/themes/company_os_theme.tres" id="1_vtc2v"]
+[ext_resource type="Script" path="res://src/ui/company_os/company_os.gd" id="2_5i1pi"]
+
+[node name="CompanyOs" type="Control" unique_id=1290384644]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_vtc2v")
+script = ExtResource("2_5i1pi")
+title = "Phone"
+window_size = Vector2(1240, 760)

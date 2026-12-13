@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "candidates_per_week": 6,
+    "candidates_per_extra_company": 3,
+    "refresh_every_days": 7,
+    "salary_base": 900.0,
+    "salary_per_skill_squared": 1.1,
+    "hiring_fee_salary_pct": 20.0,
+    "starting_morale": 70.0,
+    "morale_base": 52.0,
+    "morale_per_founder_leadership": 0.25,
+    "morale_unpaid_penalty": 45.0,
+    "morale_drift_per_day": 0.08,
+    "morale_quit_below": 18.0,
+    "productivity_at_zero_morale": 0.5,
+    "productivity_at_full_morale": 1.15,
+    "skill_gain_per_work_hour": 0.012,
+    "skill_max": 95,
+    "secondary_skill_ratio": [0.35, 0.65]
+  },
+  "tiers": [
+    { "tier_id": "junior", "label": "Junior", "skill_range": [20, 36], "min_reputation": 0, "weight": 5 },
+    { "tier_id": "mid", "label": "Mid-Level", "skill_range": [37, 56], "min_reputation": 0, "weight": 3 },
+    { "tier_id": "senior", "label": "Senior", "skill_range": [57, 74], "min_reputation": 20, "weight": 3 },
+    { "tier_id": "principal", "label": "Principal", "skill_range": [75, 90], "min_reputation": 50, "weight": 2 }
+  ],
+  "roles": [
+    { "role_id": "software_engineer", "label": "Software Engineer", "department_id": "engineering", "primary_skill": "engineering", "secondary_skills": ["architecture"], "weight": 4 },
+    { "role_id": "systems_architect", "label": "Systems Architect", "department_id": "engineering", "primary_skill": "architecture", "secondary_skills": ["engineering"], "weight": 2 },
+    { "role_id": "product_designer", "label": "Product Designer", "department_id": "design", "primary_skill": "product_ux", "secondary_skills": ["leadership"], "weight": 4 },
+    { "role_id": "data_scientist", "label": "Data Scientist", "department_id": "data", "primary_skill": "ai_data", "secondary_skills": ["engineering"], "weight": 2 },
+    { "role_id": "producer", "label": "Producer", "department_id": "production", "primary_skill": "leadership", "secondary_skills": ["product_ux", "negotiation"], "weight": 2 },
+    { "role_id": "researcher", "label": "Researcher", "department_id": "research", "primary_skill": "ai_data", "secondary_skills": ["architecture"], "weight": 2 }
+  ],
+  "first_names": ["Ada", "Bruno", "Chidi", "Dara", "Emre", "Farah", "Gus", "Hana", "Ivo", "Juno", "Kofi", "Lena", "Mika", "Noor", "Omar", "Petra", "Quinn", "Rosa", "Sven", "Tala", "Uri", "Vera", "Wes", "Xiu", "Yara", "Zeke"],
+  "last_names": ["Array", "Bitwell", "Cachet", "Debugson", "Enumson", "Forkman", "Gitsby", "Hashimoto", "Indexa", "Jason", "Kerning", "Lambda", "Mergewell", "Nullman", "Offbyone", "Pixelton", "Queue", "Regexis", "Stackhouse", "Tokenova", "Underscore", "Vectorini", "Wrapper", "Yamlov", "Zipfield"]
+}

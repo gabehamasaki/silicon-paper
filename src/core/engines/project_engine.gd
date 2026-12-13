@@ -1,0 +1,500 @@
+class_name ProjectEngine
+extends RefCounted
+## Builds, launches and operates the products of every vertical in data/project_rules.json.
+
+## Everything that changes during a game. See SaveCodec.
+const SAVED_FIELDS: Array[String] = ["_next_project_number"]
+
+const DAYS_PER_MONTH: float = 30.0
+
+var _rules: Dictionary
+var _verticals: Array[Dictionary] = []
+var _platforms: Array[Dictionary] = []
+var _engines: Array[Dictionary] = []
+var _next_project_number: int = 1
+
+
+func _init(
+	rules: Dictionary, verticals: Array[Dictionary], platforms: Array[Dictionary], engines: Array[Dictionary]
+) -> void:
+	_rules = rules
+	_verticals = verticals
+	_platforms = platforms
+	_engines = engines
+
+
+# --- Catalog lookups ---------------------------------------------------------------------------
+
+
+## Production rules of a vertical, or an empty dictionary when it cannot make products yet.
+func get_vertical_rules(vertical_id: String) -> Dictionary:
+	return _rules["verticals"].get(vertical_id, {})
+
+
+func get_scope(scope_id: String) -> Dictionary:
+	return _rules["scopes"][scope_id]
+
+
+func get_sub_type(sub_type_id: String) -> Dictionary:
+	return _rules["sub_types"][sub_type_id]
+
+
+func get_effort_hours(vertical_id: String, scope_id: String) -> float:
+	return float(get_scope(scope_id)["effort_hours"]) * float(get_vertical_rules(vertical_id).get("effort_mult", 1.0))
+
+
+## Price per copy, or per month for subscriptions.
+func get_price(vertical_id: String, scope_id: String) -> float:
+	return float(get_scope(scope_id)["price"]) * float(get_vertical_rules(vertical_id).get("price_mult", 1.0))
+
+
+## False while the kind of product still needs a technology the company has not researched.
+func is_sub_type_available(company: CompanyData, sub_type_id: String) -> bool:
+	var tech_id: String = str(get_sub_type(sub_type_id).get("requires_tech", ""))
+	return tech_id.is_empty() or company.unlocked_company_techs.has(tech_id)
+
+
+func get_themes() -> Array:
+	return _rules["themes"]
+
+
+func get_campaigns() -> Array:
+	return _rules["campaigns"]
+
+
+func get_platforms() -> Array[Dictionary]:
+	return _platforms
+
+
+func get_slider_ids(vertical_id: String) -> Array:
+	return _find(_verticals, "vertical_id", vertical_id)["sliders"]
+
+
+## Engine choices for games. The first one is writing everything in house.
+func get_engine_options() -> Array[Dictionary]:
+	var in_house: Dictionary = {
+		"engine_id": _rules["engines"]["in_house_id"], "name": _rules["engines"]["in_house_label"]
+	}
+	var options: Array[Dictionary] = [in_house]
+	options.append_array(_engines)
+	return options
+
+
+# --- Planning ----------------------------------------------------------------------------------
+
+
+## A valid starting point for the new project form.
+func create_draft(vertical_id: String) -> Dictionary:
+	var vertical: Dictionary = get_vertical_rules(vertical_id)
+	var sliders: Dictionary = {}
+	for slider_id: String in get_slider_ids(vertical_id):
+		sliders[slider_id] = 50.0
+	var uses_platforms: bool = vertical["uses_platforms"]
+	return {
+		"name": vertical["default_name"],
+		"sub_type": vertical["sub_type_ids"][0],
+		"scope": vertical["scope_ids"][0],
+		"theme_id": get_themes()[0]["theme_id"] if uses_platforms else "",
+		"engine_id": _rules["engines"]["in_house_id"] if uses_platforms else "",
+		"sliders": sliders,
+		"platform_ids": [_platforms[0]["platform_id"]] if uses_platforms else [],
+	}
+
+
+## Returns why the draft cannot be started, or an empty string when it can.
+func get_draft_blocker(company: CompanyData, draft: Dictionary, effects: EffectSet, training_mult: float) -> String:
+	var vertical: Dictionary = get_vertical_rules(company.vertical_id)
+	if vertical.is_empty():
+		return "This company cannot make products yet."
+	if not company.active_projects.is_empty():
+		return "The team is still busy with %s." % company.active_projects[0].project_name
+	if str(draft["name"]).strip_edges().is_empty():
+		return "Give the project a name."
+	if not is_sub_type_available(company, str(draft["sub_type"])):
+		return "%s needs more research first." % get_sub_type(str(draft["sub_type"]))["label"]
+	if vertical["uses_platforms"] and (draft["platform_ids"] as Array).is_empty():
+		return "Choose at least one platform."
+	if _sum(draft["sliders"]) <= 0.0:
+		return "Put some effort into something."
+	var min_staff: int = int(get_scope(str(draft["scope"]))["min_staff"])
+	if company.get_headcount() < min_staff:
+		return "%s needs a team of %d." % [get_scope(str(draft["scope"]))["label"], min_staff]
+	if company.cash < get_upfront_cost(company, draft, effects, training_mult):
+		return "The company cannot afford the upfront cost."
+	return ""
+
+
+## Development kits the company does not own yet, and the training run of AI models.
+func get_upfront_cost(company: CompanyData, draft: Dictionary, effects: EffectSet, training_mult: float) -> float:
+	var total: float = 0.0
+	for platform_id: String in draft["platform_ids"]:
+		if not company.owned_platform_ids.has(platform_id):
+			total += float(_find(_platforms, "platform_id", platform_id)["devkit_cost"])
+	total *= effects.get_multiplier(str(_rules["work"]["license_effect_id"]))
+	var training: Dictionary = get_vertical_rules(company.vertical_id).get("training_cost", {})
+	return roundf(total + float(training.get(draft["scope"], 0.0)) * training_mult)
+
+
+func start_project(company: CompanyData, draft: Dictionary) -> ProjectData:
+	var project: ProjectData = ProjectData.new()
+	project.project_id = "%s_project_%d" % [company.company_id, _next_project_number]
+	_next_project_number += 1
+	project.project_name = str(draft["name"]).strip_edges()
+	project.vertical_id = company.vertical_id
+	project.sub_type = draft["sub_type"]
+	project.scope = draft["scope"]
+	project.theme_id = draft["theme_id"]
+	project.engine_id = draft["engine_id"]
+	project.slider_values = (draft["sliders"] as Dictionary).duplicate()
+	project.platform_ids.assign(draft["platform_ids"])
+	project.effort_hours = get_effort_hours(project.vertical_id, project.scope)
+	project.price = get_price(project.vertical_id, project.scope)
+	for platform_id: String in project.platform_ids:
+		if not company.owned_platform_ids.has(platform_id):
+			company.owned_platform_ids.append(platform_id)
+	company.active_projects.append(project)
+	return project
+
+
+## Monthly license fee for engines that charge per seat.
+func get_monthly_license_cost(company: CompanyData) -> float:
+	var total: float = 0.0
+	for project: ProjectData in company.active_projects:
+		if project.stage == ProjectData.Stage.UPDATE:
+			continue
+		var engine: Dictionary = _find(_engines, "engine_id", project.engine_id)
+		total += float(engine.get("monthly_seat_cost", 0.0)) * (company.get_headcount() + 1)
+	return total
+
+
+# --- Work --------------------------------------------------------------------------------------
+
+
+## Share of each skill the project needs, adding up to 1.
+func get_skill_weights(project: ProjectData) -> Dictionary:
+	var weights: Dictionary = {}
+	var total: float = _sum(project.slider_values)
+	for slider_id: String in project.slider_values:
+		var share: float = float(project.slider_values[slider_id]) / total
+		var skill_shares: Dictionary = _rules["slider_skills"][slider_id]
+		for skill_id: String in skill_shares:
+			weights[skill_id] = float(weights.get(skill_id, 0.0)) + share * float(skill_shares[skill_id])
+	return weights
+
+
+## Level of one person on this particular mix of work. Missing skills are covered by the best one
+## at a discount, because specialists are handed the tasks they are good at.
+func get_contribution(project: ProjectData, skills: Dictionary) -> float:
+	var weights: Dictionary = get_skill_weights(project)
+	var weighted: float = 0.0
+	var specialist: float = 0.0
+	for skill_id: String in weights:
+		var level: float = float(skills.get(skill_id, 0.0))
+		weighted += level * float(weights[skill_id])
+		specialist = maxf(specialist, level * minf(float(weights[skill_id]) * 2.0, 1.0))
+	return maxf(weighted, specialist)
+
+
+## Applies work by one person and returns the project stage afterwards.
+func work(
+	project: ProjectData, skills: Dictionary, hours: float, speed_mult: float, bug_mult: float
+) -> ProjectData.Stage:
+	var config: Dictionary = _rules["work"]
+	var level: float = get_contribution(project, skills)
+	var output: float = hours * speed_mult * (float(config["base_speed"]) + level * float(config["speed_per_skill_point"]))
+	output *= _get_engine_speed(project)
+	var fixed_bugs: float = output * float(config["bug_fixes_per_hour"])
+	match project.stage:
+		ProjectData.Stage.DEVELOPMENT:
+			output = minf(output, project.effort_hours - project.done_hours)
+			project.done_hours += output
+			project.weighted_quality += output * level
+			var carelessness: float = maxf(1.0 - level / float(config["bug_skill_divisor"]), 0.1)
+			var new_bugs: float = output * float(config["bugs_per_hour"]) * carelessness
+			new_bugs *= bug_mult
+			project.set_bug_points(project.bug_points + new_bugs)
+			project.progress_pct = project.done_hours / project.effort_hours * 100.0
+			if project.done_hours >= project.effort_hours - 0.0001:
+				project.progress_pct = 100.0
+				project.stage = ProjectData.Stage.POLISH
+		ProjectData.Stage.POLISH:
+			project.polish_hours += output
+			project.set_bug_points(project.bug_points - fixed_bugs)
+		ProjectData.Stage.UPDATE:
+			project.update_done_hours = minf(project.update_done_hours + output, project.update_effort_hours)
+			project.set_bug_points(project.bug_points - fixed_bugs)
+			project.progress_pct = project.update_done_hours / project.update_effort_hours * 100.0
+	return project.stage
+
+
+func is_understaffed(company: CompanyData, project: ProjectData) -> bool:
+	return company.get_headcount() < int(get_scope(project.scope)["min_staff"])
+
+
+func get_understaffed_mult() -> float:
+	return float(_rules["work"]["understaffed_speed_mult"])
+
+
+func get_founder_focus_mult(focus: float) -> float:
+	return lerpf(float(_rules["work"]["focus_speed_min"]), 1.0, focus / 100.0)
+
+
+func get_founder_xp_per_hour() -> float:
+	return float(_rules["work"]["founder_xp_per_hour"])
+
+
+func get_solo_effect_id() -> String:
+	return _rules["work"]["solo_effect_id"]
+
+
+# --- Score -------------------------------------------------------------------------------------
+
+
+## How well the sliders match what the audience of this kind of product wants, from 0 to 1.
+func get_slider_fit(sub_type_id: String, sliders: Dictionary) -> float:
+	var ideal: Dictionary = get_sub_type(sub_type_id)["ideal"]
+	var total: float = _sum(sliders)
+	var ideal_total: float = _sum(ideal)
+	var distance: float = 0.0
+	for slider_id: String in ideal:
+		distance += absf(float(sliders.get(slider_id, 0.0)) / total - float(ideal[slider_id]) / ideal_total)
+	return 1.0 - distance / 2.0
+
+
+func get_theme_points(sub_type_id: String, theme_id: String) -> float:
+	var theme: Dictionary = _find(get_themes(), "theme_id", theme_id)
+	var points: Dictionary = _rules["theme_fit_points"]
+	if theme.is_empty():
+		return 0.0
+	if theme["great_with"].has(sub_type_id):
+		return float(points["great"])
+	return float(points["bad"]) if theme["bad_with"].has(sub_type_id) else float(points["neutral"])
+
+
+## Quality the critics would see if the product launched right now.
+func get_true_score(project: ProjectData, best_leadership: int, bonus_points: float = 0.0) -> float:
+	var config: Dictionary = _rules["quality"]
+	var scope: Dictionary = get_scope(project.scope)
+	# Small products have a lower ceiling, so a great team needs a bigger stage.
+	var skill_ratio: float = minf(
+		project.get_work_quality() / float(scope["target_skill"]),
+		float(scope.get("skill_ratio_max", config["skill_ratio_max"]))
+	)
+	var score: float = float(config["score_at_target_skill"]) * pow(skill_ratio, float(config["skill_ratio_exponent"]))
+	var fit: float = get_slider_fit(project.sub_type, project.slider_values)
+	score *= lerpf(float(config["slider_fit_floor"]), 1.0, fit)
+	score += get_theme_points(project.sub_type, project.theme_id)
+	score += minf(
+		best_leadership * float(config["producer_bonus_per_leadership_point"]), float(config["producer_bonus_max"])
+	)
+	score += minf(
+		project.polish_hours / project.effort_hours * float(config["polish_points_per_effort_share"]),
+		float(config["polish_points_max"])
+	)
+	score += bonus_points - get_bug_penalty(project)
+	return clampf(score, float(config["score_min"]), float(config["score_max"]))
+
+
+func get_bug_penalty(project: ProjectData) -> float:
+	var density: float = project.bug_points / (project.effort_hours / 100.0)
+	return minf(
+		density * float(_rules["quality"]["bug_penalty_per_density"]), float(_rules["quality"]["bug_penalty_max"])
+	)
+
+
+## Demand relative to a product with a score of 70.
+func get_demand(score: float) -> float:
+	var curve: Array = _rules["demand_curve"]
+	for index: int in range(1, curve.size()):
+		if score <= float(curve[index][0]):
+			var weight: float = inverse_lerp(float(curve[index - 1][0]), float(curve[index][0]), score)
+			return lerpf(float(curve[index - 1][1]), float(curve[index][1]), weight)
+	return float(curve.back()[1])
+
+
+# --- Marketing and launch ----------------------------------------------------------------------
+
+
+func get_campaign(campaign_id: String) -> Dictionary:
+	return _find(get_campaigns(), "campaign_id", campaign_id)
+
+
+func get_campaign_cost(project: ProjectData, campaign_id: String) -> float:
+	return float(get_campaign(campaign_id)["cost"]) * float(get_scope(project.scope)["marketing_cost_mult"])
+
+
+## The more people already talk about a product, the less another campaign adds.
+func apply_campaign(project: ProjectData, campaign_id: String) -> void:
+	var max_hype: float = float(_rules["hype"]["max"])
+	project.hype += float(get_campaign(campaign_id)["hype"]) * (1.0 - project.hype / max_hype)
+	if not project.campaigns_run.has(campaign_id):
+		project.campaigns_run.append(campaign_id)
+
+
+func get_crowding_mult(rival_count: int) -> float:
+	var config: Dictionary = _rules["crowding"]
+	return maxf(1.0 - rival_count * float(config["penalty_per_rival"]), float(config["demand_min"]))
+
+
+func is_overhyped(hype: float, score: float) -> bool:
+	var config: Dictionary = _rules["hype"]
+	return hype >= float(config["overhype_min_hype"]) and score <= float(config["overhype_max_score"])
+
+
+func get_overhype_reputation() -> float:
+	return float(_rules["hype"]["overhype_reputation"])
+
+
+func get_launch_reputation(score: float) -> float:
+	var config: Dictionary = _rules["reputation"]
+	return (score - float(config["neutral_score"])) * float(config["per_score_point"])
+
+
+## Moves the finished product to the market. The date fields are filled in by the caller.
+func launch(company: CompanyData, project: ProjectData, critic_score: float, rival_count: int) -> void:
+	project.stage = ProjectData.Stage.LIVE
+	project.is_launched = true
+	project.launch_score = critic_score
+	project.current_score = critic_score
+	project.launch_hype = project.hype
+	project.launch_staff = company.get_headcount()
+	var hype_config: Dictionary = _rules["hype"]
+	project.market_mult = lerpf(
+		float(hype_config["demand_at_zero"]), float(hype_config["demand_at_full"]),
+		project.hype / float(hype_config["max"])
+	)
+	project.market_mult *= 1.0 + company.reputation * float(_rules["reputation"]["demand_per_point"])
+	project.market_mult *= float(get_sub_type(project.sub_type)["demand_mult"]) * get_crowding_mult(rival_count)
+	if is_overhyped(project.hype, critic_score):
+		project.market_mult *= float(hype_config["overhype_demand_mult"])
+	if _is_sold_per_unit(project):
+		project.market_mult *= _get_audience_mult(project)
+		project.remaining_units = float(get_scope(project.scope)["base_units"]) * get_demand(critic_score) * project.market_mult
+	company.active_projects.erase(project)
+	company.launched_products.append(project)
+
+
+## Sends the team back to a live product. Fixes bugs and raises its score.
+func start_update(company: CompanyData, project: ProjectData) -> bool:
+	if project.stage != ProjectData.Stage.LIVE or not company.active_projects.is_empty():
+		return false
+	project.stage = ProjectData.Stage.UPDATE
+	project.progress_pct = 0.0
+	project.update_done_hours = 0.0
+	project.update_effort_hours = project.effort_hours * float(_rules["update"]["effort_share"])
+	company.active_projects.append(project)
+	return true
+
+
+func is_update_finished(project: ProjectData) -> bool:
+	return project.stage == ProjectData.Stage.UPDATE and project.update_done_hours >= project.update_effort_hours - 0.0001
+
+
+## Publishes the update. The closer a product is to perfect, the less it gains.
+func finish_update(company: CompanyData, project: ProjectData) -> void:
+	var gain: float = float(_rules["update"]["score_gain_max"]) * (1.0 - project.current_score / 100.0) * 2.0
+	project.current_score = minf(project.current_score + gain, float(_rules["quality"]["score_max"]))
+	project.set_bug_points(0.0)
+	project.stage = ProjectData.Stage.LIVE
+	project.progress_pct = 100.0
+	if _is_sold_per_unit(project):
+		project.remaining_units += project.units_sold * float(_rules["update"]["game_sales_revival_pct"]) / 100.0
+	company.active_projects.erase(project)
+
+
+# --- Daily operation ---------------------------------------------------------------------------
+
+
+func decay_hype(project: ProjectData) -> void:
+	project.hype *= 1.0 - float(_rules["hype"]["decay_per_day_pct"]) / 100.0
+
+
+## Simulates one day on the market and returns the money it made after store fees. Hosting is billed
+## to the company as a whole, because it can run its own servers.
+func tick_live_day(project: ProjectData, demand_mult: float = 1.0, revenue_mult: float = 1.0) -> float:
+	var boost: float = demand_mult
+	boost *= project.sales_boost_mult if project.sales_boost_days_left > 0 else 1.0
+	project.sales_boost_days_left = maxi(project.sales_boost_days_left - 1, 0)
+	var revenue: float = 0.0
+	if _is_sold_per_unit(project):
+		revenue = _tick_unit_sales(project, boost)
+	else:
+		revenue = _tick_subscriptions(project, boost)
+	revenue *= revenue_mult
+	project.revenue_total += revenue
+	project.last_day_revenue = revenue
+	return revenue
+
+
+func _tick_unit_sales(project: ProjectData, boost: float) -> float:
+	var vertical: Dictionary = get_vertical_rules(project.vertical_id)
+	var units: float = project.remaining_units * (1.0 - float(vertical["daily_sales_decay"]))
+	project.remaining_units -= units
+	# Award winners reach people who would never have bought the product otherwise.
+	units *= boost
+	project.units_sold += units
+	if units < float(vertical["retire_below_daily_units"]) and project.stage == ProjectData.Stage.LIVE:
+		project.stage = ProjectData.Stage.RETIRED
+	var royalty_pct: float = float(_find(_engines, "engine_id", project.engine_id).get("royalty_pct", 0.0))
+	return units * project.price * (1.0 - _get_platform_cut_pct(project) / 100.0) * (1.0 - royalty_pct / 100.0)
+
+
+func _tick_subscriptions(project: ProjectData, boost: float) -> float:
+	var vertical: Dictionary = get_vertical_rules(project.vertical_id)
+	var scope: Dictionary = get_scope(project.scope)
+	if project.stage == ProjectData.Stage.LIVE:
+		var aged_score: float = project.current_score - float(vertical["score_aging_per_month"]) / DAYS_PER_MONTH
+		project.current_score = maxf(aged_score, float(vertical["score_floor"]))
+	var target: float = float(scope["base_units"]) * float(vertical.get("units_mult", 1.0))
+	target *= get_demand(project.current_score) * project.market_mult * boost
+	project.subscribers = lerpf(project.subscribers, target, float(vertical["subscriber_growth_per_day"]))
+	return project.subscribers * project.price / DAYS_PER_MONTH
+
+
+## What renting the servers for all current customers costs per month at market prices.
+func get_hosting_cost(project: ProjectData) -> float:
+	if _is_sold_per_unit(project):
+		return 0.0
+	var per_unit: float = float(get_scope(project.scope).get("hosting_cost_per_unit", 0.0))
+	return project.subscribers * per_unit * float(get_vertical_rules(project.vertical_id).get("hosting_mult", 1.0))
+
+
+func _is_sold_per_unit(project: ProjectData) -> bool:
+	return get_vertical_rules(project.vertical_id)["uses_platforms"]
+
+
+## More platforms reach more people, with diminishing returns. The first catalog platform counts 1.0.
+func _get_audience_mult(project: ProjectData) -> float:
+	var audience: float = 0.0
+	for platform_id: String in project.platform_ids:
+		audience += float(_find(_platforms, "platform_id", platform_id)["active_audience_millions"])
+	return sqrt(audience / float(_platforms[0]["active_audience_millions"]))
+
+
+func _get_platform_cut_pct(project: ProjectData) -> float:
+	var total: float = 0.0
+	for platform_id: String in project.platform_ids:
+		total += float(_find(_platforms, "platform_id", platform_id)["revenue_cut_pct"])
+	return total / project.platform_ids.size()
+
+
+func _get_engine_speed(project: ProjectData) -> float:
+	if project.engine_id.is_empty():
+		return 1.0
+	var config: Dictionary = _rules["engines"]
+	var is_in_house: bool = project.engine_id == config["in_house_id"]
+	return float(config["in_house_speed_mult"] if is_in_house else config["licensed_speed_mult"])
+
+
+func _sum(values: Dictionary) -> float:
+	var total: float = 0.0
+	for value: float in values.values():
+		total += value
+	return total
+
+
+func _find(entries: Array, key: String, value: String) -> Dictionary:
+	for entry: Dictionary in entries:
+		if entry[key] == value:
+			return entry
+	return {}

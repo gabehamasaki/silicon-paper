@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "verticals": [
+    {
+      "vertical_id": "services",
+      "display_name": "Software Services & Consulting",
+      "revenue_model": "contract_milestone",
+      "valuation_multiple": 2.5,
+      "sliders": [
+        "backend",
+        "frontend",
+        "security",
+        "qa"
+      ],
+      "sub_types": [
+        "landing_page",
+        "rest_api",
+        "legacy_migration",
+        "security_audit",
+        "enterprise_integration"
+      ]
+    },
+    {
+      "vertical_id": "saas",
+      "display_name": "Software & SaaS Products",
+      "revenue_model": "mrr_subscription",
+      "valuation_multiple": 8.0,
+      "sliders": [
+        "backend",
+        "frontend",
+        "ux_design",
+        "ai_data",
+        "security"
+      ],
+      "sub_types": [
+        "crm",
+        "cloud_erp",
+        "dev_ide",
+        "social_network",
+        "desktop_os"
+      ]
+    },
+    {
+      "vertical_id": "games",
+      "display_name": "Game Development & Publishing",
+      "revenue_model": "unit_sales_and_liveops",
+      "valuation_multiple": 5.5,
+      "sliders": [
+        "gameplay",
+        "art_graphics",
+        "engine_tech",
+        "narrative",
+        "audio_polish"
+      ],
+      "scopes": [
+        "indie",
+        "aa",
+        "aaa",
+        "aaaa"
+      ],
+      "sub_types": [
+        "rpg",
+        "action",
+        "strategy",
+        "simulation",
+        "fps",
+        "cozy",
+        "horror",
+        "game_engine",
+        "digital_store",
+        "console_hardware"
+      ]
+    },
+    {
+      "vertical_id": "cloud",
+      "display_name": "Cloud Hosting & Infrastructure",
+      "revenue_model": "usage_pay_as_you_go",
+      "valuation_multiple": 9.5,
+      "sliders": [
+        "virtualization",
+        "networking",
+        "security",
+        "reliability_sla"
+      ],
+      "sub_types": [
+        "vps_hosting",
+        "managed_db",
+        "global_cdn",
+        "paas_containers",
+        "gpu_compute_cloud"
+      ]
+    },
+    {
+      "vertical_id": "data",
+      "display_name": "Big Data & Analytics",
+      "revenue_model": "cpm_and_dataset_license",
+      "valuation_multiple": 7.5,
+      "sliders": [
+        "ingestion",
+        "analytics",
+        "privacy_compliance",
+        "compression"
+      ],
+      "sub_types": [
+        "ad_network",
+        "bi_platform",
+        "telemetry_sdk",
+        "data_lakehouse",
+        "global_data_broker"
+      ]
+    },
+    {
+      "vertical_id": "ai",
+      "display_name": "Artificial Intelligence & Research",
+      "revenue_model": "token_api_and_enterprise_license",
+      "valuation_multiple": 14.0,
+      "sliders": [
+        "model_architecture",
+        "training_data",
+        "inference_opt",
+        "alignment_safety"
+      ],
+      "sub_types": [
+        "computer_vision",
+        "code_copilot",
+        "foundation_llm",
+        "autonomous_agents",
+        "agi_prototype"
+      ]
+    }
+  ],
+  "cross_company_synergies": [
+    {
+      "synergy_id": "internal_cloud_hosting",
+      "provider_vertical": "cloud",
+      "beneficiary_verticals": [
+        "saas",
+        "games",
+        "ai",
+        "data"
+      ],
+      "effect": {
+        "hosting_cost_multiplier": 0.4
+      },
+      "works_across_holding": true
+    },
+    {
+      "synergy_id": "user_telemetry_pipeline",
+      "provider_vertical": "saas",
+      "beneficiary_verticals": [
+        "data"
+      ],
+      "effect": {
+        "revenue_bonus_per_million_users_pct": 15.0,
+        "max_bonus_pct": 120.0
+      },
+      "works_across_holding": true
+    },
+    {
+      "synergy_id": "cloud_plus_data_ai_training",
+      "provider_verticals_all": [
+        "cloud",
+        "data"
+      ],
+      "beneficiary_verticals": [
+        "ai"
+      ],
+      "effect": {
+        "training_cost_multiplier": 0.5,
+        "quality_bonus_points": 18.0
+      },
+      "works_across_holding": true
+    },
+    {
+      "synergy_id": "internal_ai_copilot",
+      "provider_vertical": "ai",
+      "beneficiary_verticals": [
+        "services",
+        "saas",
+        "games",
+        "cloud",
+        "data"
+      ],
+      "effect": {
+        "sprint_speed_multiplier": 1.25,
+        "bug_rate_multiplier": 0.7
+      },
+      "works_across_holding": true
+    }
+  ]
+}

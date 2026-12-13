@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "founding": {
+    "registration_fee": 750,
+    "max_companies": 1,
+    "vertical_ids": ["games", "saas", "cloud", "data", "ai"],
+    "default_names": { "games": "Second Draft Games", "saas": "Plain Text Labs", "cloud": "Somebody Else's Computer", "data": "Probably Anonymous", "ai": "Confident Guess Labs" },
+    "starting_reputation": 5.0,
+    "capital_options": [2000, 5000, 20000, 100000, 500000],
+    "founder_holder_id": "founder"
+  },
+  "money": {
+    "dividend_tax_pct": 15.0,
+    "withdraw_options": [1000, 10000, 100000],
+    "bankruptcy_days": 30,
+    "reputation_max": 100.0
+  },
+  "real_estate": {
+    "resale_pct": 90.0,
+    "furniture_resale_pct": 50.0,
+    "elevator_clear_cells": 3
+  },
+  "office_hours": { "from_hour": 9, "to_hour": 17 },
+  "routine": {
+    "work_from_hour": 9,
+    "work_to_hour": 18,
+    "sleep_from_hour": 23,
+    "options_days": [1, 7, 30],
+    "minutes_per_real_second": 2880.0,
+    "workspace_id": "home_desk"
+  }
+}

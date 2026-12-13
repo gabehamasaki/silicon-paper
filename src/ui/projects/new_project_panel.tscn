@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/themes/company_os_theme.tres" id="1_pg1gf"]
+[ext_resource type="Script" path="res://src/ui/projects/new_project_panel.gd" id="2_nnvo8"]
+
+[node name="NewProjectPanel" type="Control" unique_id=1839964553]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_pg1gf")
+script = ExtResource("2_nnvo8")
+title = "New Project"
+window_size = Vector2(1060, 740)

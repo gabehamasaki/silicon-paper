@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "ownership_modes": [
+    "rent_floor",
+    "buy_floor",
+    "buy_whole_building",
+    "sublease_floor"
+  ],
+  "districts": [
+    {
+      "district_id": "tech_district",
+      "name": "Silicon Row (Tech District)",
+      "prestige_bonus": 1.15,
+      "rent_multiplier": 1.1
+    },
+    {
+      "district_id": "creative_quarter",
+      "name": "Pixel Quarter (Creative Hub)",
+      "prestige_bonus": 1.1,
+      "rent_multiplier": 0.95
+    },
+    {
+      "district_id": "industrial_grid",
+      "name": "PowerGrid Park (Data Center Zone)",
+      "prestige_bonus": 0.9,
+      "rent_multiplier": 0.7,
+      "power_cost_multiplier": 0.65
+    },
+    {
+      "district_id": "financial_core",
+      "name": "Apex Financial Core",
+      "prestige_bonus": 1.35,
+      "rent_multiplier": 1.5
+    }
+  ],
+  "buildings": [
+    {
+      "building_id": "bldg_starter_loft",
+      "name": "Byte Incubator Annex",
+      "district_id": "tech_district",
+      "total_floors": 2,
+      "grid_size_per_floor": [
+        10,
+        10
+      ],
+      "max_workstations_per_floor": 8,
+      "rent_per_floor_monthly": 2800,
+      "buy_floor_price": 240000,
+      "buy_whole_building_price": 440000,
+      "sublease_monthly_yield_per_floor": 2500,
+      "power_capacity_kw_per_floor": 25,
+      "allows_holding_hq": false
+    },
+    {
+      "building_id": "bldg_creative_studios",
+      "name": "PolyCraft Studio Lofts",
+      "district_id": "creative_quarter",
+      "total_floors": 4,
+      "grid_size_per_floor": [
+        16,
+        14
+      ],
+      "max_workstations_per_floor": 22,
+      "rent_per_floor_monthly": 11500,
+      "buy_floor_price": 950000,
+      "buy_whole_building_price": 3400000,
+      "sublease_monthly_yield_per_floor": 10200,
+      "power_capacity_kw_per_floor": 60,
+      "allows_holding_hq": true,
+      "bonus_vertical": "games"
+    },
+    {
+      "building_id": "bldg_grid_datacenter",
+      "name": "VoltVault Industrial Facility",
+      "district_id": "industrial_grid",
+      "total_floors": 3,
+      "grid_size_per_floor": [
+        24,
+        20
+      ],
+      "max_workstations_per_floor": 12,
+      "max_server_racks_per_floor": 48,
+      "rent_per_floor_monthly": 18000,
+      "buy_floor_price": 1600000,
+      "buy_whole_building_price": 4300000,
+      "sublease_monthly_yield_per_floor": 16000,
+      "power_capacity_kw_per_floor": 600,
+      "allows_holding_hq": false,
+      "bonus_vertical": "cloud"
+    },
+    {
+      "building_id": "bldg_silicon_tower",
+      "name": "Silicon Tower",
+      "district_id": "tech_district",
+      "total_floors": 6,
+      "grid_size_per_floor": [
+        20,
+        18
+      ],
+      "max_workstations_per_floor": 35,
+      "rent_per_floor_monthly": 32000,
+      "buy_floor_price": 2400000,
+      "buy_whole_building_price": 12800000,
+      "sublease_monthly_yield_per_floor": 29000,
+      "power_capacity_kw_per_floor": 180,
+      "allows_holding_hq": true
+    },
+    {
+      "building_id": "bldg_apex_monolith",
+      "name": "Apex Monolith Skyscraper",
+      "district_id": "financial_core",
+      "total_floors": 12,
+      "grid_size_per_floor": [
+        24,
+        24
+      ],
+      "max_workstations_per_floor": 50,
+      "rent_per_floor_monthly": 75000,
+      "buy_floor_price": 6200000,
+      "buy_whole_building_price": 64000000,
+      "sublease_monthly_yield_per_floor": 68000,
+      "power_capacity_kw_per_floor": 300,
+      "allows_holding_hq": true,
+      "hq_prestige_bonus": 25
+    }
+  ]
+}

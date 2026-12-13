@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/themes/company_os_theme.tres" id="1_2sxjc"]
+[ext_resource type="Script" path="res://src/ui/building/build_palette.gd" id="2_4v7qe"]
+
+[node name="BuildPalette" type="Control" unique_id=2025185118]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_2sxjc")
+script = ExtResource("2_4v7qe")
