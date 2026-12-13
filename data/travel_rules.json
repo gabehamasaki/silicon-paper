@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "modes": [
+    {
+      "mode_id": "metro", "label": "Metro", "description": "Cheap and full of elbows. Stops at stations only.",
+      "is_door_to_door": false, "base_cost": 3.0, "cost_per_zone": 0.0,
+      "base_minutes": 12, "minutes_per_zone": 10, "from_hour": 5, "to_hour": 24
+    },
+    {
+      "mode_id": "cab", "label": "Cab", "description": "Any door, any hour. The driver also has a startup idea.",
+      "is_door_to_door": true, "base_cost": 14.0, "cost_per_zone": 12.0,
+      "base_minutes": 4, "minutes_per_zone": 6, "from_hour": 0, "to_hour": 24
+    }
+  ],
+  "stations": [
+    { "location_id": "district_street", "spawn_point_id": "from_metro", "label": "Silicon Row Station" },
+    { "location_id": "district_pixel_quarter", "spawn_point_id": "from_metro", "label": "Pixel Quarter Station" }
+  ],
+  "places": [
+    { "location_id": "interior_apartment", "spawn_point_id": "from_street", "street_id": "district_street" },
+    { "location_id": "interior_byte_and_brew", "spawn_point_id": "from_street", "street_id": "district_street" },
+    { "location_id": "interior_techware", "spawn_point_id": "from_street", "street_id": "district_street" },
+    { "location_id": "interior_bank", "spawn_point_id": "from_street", "street_id": "district_street" },
+    { "location_id": "interior_awards_hall", "spawn_point_id": "from_street", "street_id": "district_pixel_quarter" }
+  ],
+  "office_location_id": "office_floor",
+  "office_spawn_point_id": "from_elevator"
+}
