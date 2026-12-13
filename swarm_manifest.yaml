@@ -1,0 +1,93 @@
+schema_version: 1
+project_name: silicon_paper
+engine: godot_4.3_plus
+language: gdscript_strict
+code_language_policy: english_only
+brand_policy: strict_parody_only
+
+validation_commands:
+  headless_tests: "godot --headless --path . --script res://tests/run_headless_tests.gd"
+  brand_audit: "godot --headless --path . --script res://tests/test_no_real_brands.gd"
+
+immutable_human_assets:
+  - "src/world/rig/character_rig_2d.tscn"
+
+shared_contracts_phase_0_only:
+  - "project.godot"
+  - "src/autoload/event_bus.gd"
+  - "src/autoload/game_state.gd"
+  - "src/autoload/data_loader.gd"
+  - "src/autoload/simulation_clock.gd"
+
+lanes:
+  lane_a_core_sim:
+    role: "Headless Simulation Engines & Models (Zero Node3D/Control dependencies)"
+    write_paths:
+      - "src/core/**"
+    read_paths:
+      - "GDD.md"
+      - "data/**"
+      - "src/autoload/**"
+    deliverables:
+      - "HoldingData -> Array[CompanyData] corporate model"
+      - "BuildingData -> FloorSlot real estate model (rent/buy floor/buy building/sublease)"
+      - "3-layer ResearchEngine (Player RPG, Company Vertical, Holding HQ)"
+      - "C-Level AutopilotEngine for subsidiaries"
+      - "ProjectEngine, SynergyEngine, InfraEngine, FinanceEngine, StockMarketEngine, RivalAIEngine, AwardsEngine, DialogueEngine"
+
+  lane_b_world_25d:
+    role: "2.5D Isometric World, Multi-Floor Buildings, Skeleton2D->Sprite3D Bridge & NPCs"
+    write_paths:
+      - "src/world/**"
+    forbidden_paths:
+      - "src/world/rig/character_rig_2d.tscn"
+    read_paths:
+      - "GDD.md"
+      - "data/**"
+      - "src/autoload/**"
+    deliverables:
+      - "CameraController3D (FOLLOW_PLAYER, BUILD_OVERVIEW, DIALOGUE_FOCUS)"
+      - "BaseActor3D SubViewport -> Sprite3D billboard pipeline + AppearanceApplier"
+      - "InteractableComponent & SceneManager (district street + multi-floor elevator transitions)"
+      - "BuildGrid3D per owned/rented floor"
+      - "Interior scenes including interior_awards_hall.tscn"
+
+  lane_c_ui_os:
+    role: "Dark-Slate Company OS Dashboards, Exploration HUD & RPG Dialogue Overlay"
+    write_paths:
+      - "src/ui/**"
+      - "assets/themes/**"
+    read_paths:
+      - "GDD.md"
+      - "data/**"
+      - "src/autoload/**"
+    deliverables:
+      - "ExplorationHUD (Energy, Focus, Cash, Clock, Minimap, Dock)"
+      - "DialogueOverlay (portraits, Trust bar, Skill Check choices)"
+      - "CompanyOS Shell (Projects, New Project Modal, Staff, 3-Layer Tech Tree, Cloud Map, Stock/IPO/M&A)"
+      - "Holding & Multi-Floor Building Manager UI (cutaway floor picker + C-Level autopilot toggles)"
+      - "The Pixel Awards & Press Reviews UI + Release Calendar"
+
+  lane_d_data_narrative:
+    role: "JSON Catalogs, Parody Bible, Dialogues & Economic Balance"
+    write_paths:
+      - "data/**"
+    read_paths:
+      - "GDD.md"
+    deliverables:
+      - "parody_registry.json, verticals.json, real_estate.json, research_trees.json, awards_config.json, rivals.json, backgrounds.json"
+      - "npcs.json, furniture.json, character_parts.json, market_events.json, dialogues/*.json"
+
+  lane_e_qa_headless:
+    role: "Automated Headless Test Suite & Invariant Guards"
+    write_paths:
+      - "tests/**"
+    read_paths:
+      - "src/core/**"
+      - "data/**"
+    deliverables:
+      - "run_headless_tests.gd"
+      - "test_no_real_brands.gd (scans data/** against forbidden_real_brands)"
+      - "test_holding_and_real_estate.gd (rent/buy floor/whole building/sublease + subsidiary isolation)"
+      - "test_three_layer_research.gd"
+      - "test_10_year_economy_soak.gd (zero crashes, zero NaNs)"

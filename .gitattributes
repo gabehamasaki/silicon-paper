@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+*.png binary
+*.wav binary
+# Saves keep exactly what the game wrote.
+*.save -text
