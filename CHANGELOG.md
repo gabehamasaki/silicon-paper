@@ -2,6 +2,25 @@
 
 Todas as mudanças importantes do Silicon Paper ficam aqui. As versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/). O texto de cada versão vira a descrição da release no GitHub.
 
+## [1.1.0]
+
+A cidade ganhou modelos 3D, e o celular e os computadores agora têm telas próprias.
+
+### Mundo
+
+- **Modelos 3D:** prédios, móveis, carros, árvores e objetos detalhados no lugar das caixas simples.
+- **Cidade mais viva:** rodas giram, copas balançam, luzes piscam e as janelas dos prédios acendem à noite.
+
+### Interface
+
+- **Celular:** `Tab` ergue um celular com um aplicativo para cada página, e a cidade continua visível ao lado. O cadeado marca as páginas só de leitura.
+- **Computadores:** sentar em uma mesa de trabalho abre uma área de trabalho com janelas. Os contratos viraram uma tabela com os detalhes da oferta ao lado.
+- **Painel do jogo:** os cards das empresas têm mais espaço para o nome e mostram valores grandes de forma curta, como $1.2M.
+
+### Saves
+
+- Os dois saves prontos agora mostram os gráficos de vendas. Os saves da versão 1.0.0 continuam funcionando.
+
 ## [1.0.0]
 
 Primeira versão do Silicon Paper.
