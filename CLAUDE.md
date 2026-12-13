@@ -23,12 +23,15 @@ Exit code MUST be `0`, including `test_no_real_brands.gd`.
 - Present a concise file-change plan before creating/modifying files when starting a new phase.
 - Keep `HoldingData -> Array[CompanyData]` and `BuildingData -> Array[FloorSlot]` in the data model from Phase 0 so multi-company and multi-floor features require zero refactoring later.
 
+## Pushing to GitHub
+NEVER push a commit or a tag before the user confirms it. Finish the plan you are executing first, then ask once, at the end, whether it can go up now or not yet. Say what would be pushed. If the answer is not yet, keep the commits local.
+
 ## Releasing a Version
 When the user asks for a release, ALWAYS follow these steps. Pushing a version tag publishes it publicly, so never push one the user did not ask for.
 1. **Changelog:** Add a `## [X.Y.Z]` section at the top of the versions in `CHANGELOG.md`, in Portuguese and written for players. It becomes the release description. Use semantic versioning.
 2. **Commit only finished work:** Other sessions may share this folder. Stage files by name, never with `git add -A`, and leave unfinished work out.
 3. **Verify:** The gate must pass on exactly what is committed, not on a folder with uncommitted files. A fresh clone needs `godot --headless --path . --import` first.
-4. **Push `main`, then the tag:**
+4. **Ask, then push `main` and the tag:** Show the version number and its changelog, and wait for the user to confirm.
    ```bash
    git push origin main
    git tag -a vX.Y.Z -m "Silicon Paper vX.Y.Z"
