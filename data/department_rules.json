@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "people_per_floor_limit": 35,
+  "hire_batches": [1, 5, 10, 25],
+  "layoff_batches": [1, 10, 25],
+  "agency_fee_mult": 1.25,
+  "attrition_pct_per_day": 3.0,
+  "unique_actors_per_floor": 12,
+  "fill_aisle_cells": 1
+}
