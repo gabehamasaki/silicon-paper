@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/themes/company_os_theme.tres" id="1_5ef2n"]
+[ext_resource type="Script" path="res://src/ui/debug/debug_panel.gd" id="2_focfs"]
+
+[node name="DebugPanel" type="Control" unique_id=1540621771]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_5ef2n")
+script = ExtResource("2_focfs")
+title = "Debug Menu"
+window_size = Vector2(1080, 720)

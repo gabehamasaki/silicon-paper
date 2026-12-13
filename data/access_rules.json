@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "computer": {
+    "hardware_category": "computer",
+    "missing_text": "You own no computer yet. Techware sells them, and Byte & Brew rents one by the hour.",
+    "part_blocker": "Buy a computer first. Parts need something to go into."
+  },
+  "default_station_id": "phone",
+  "stations": [
+    {
+      "station_id": "phone", "title": "Phone",
+      "intro": "Your phone shows everything and decides nothing. Go to the right place to act.",
+      "pages": ["Contracts", "Skills", "Perks", "Workstation", "Company", "Projects", "Staff", "Research", "Releases", "Group", "Executives", "Finance", "Market", "Travel"],
+      "free_pages": ["Skills", "Perks", "Releases", "Travel"],
+      "company_scope": "remote", "shows_companies": true, "tab_scope": "all"
+    },
+    {
+      "station_id": "computer", "title": "Computer",
+      "intro": "Freelance work, and the paperwork of any company that has no office yet.",
+      "pages": ["Contracts", "Workstation", "Company", "Projects", "Staff", "Research"],
+      "free_pages": [],
+      "company_scope": "without_office", "shows_companies": true, "tab_scope": "company"
+    },
+    {
+      "station_id": "office", "title": "Office Terminal",
+      "intro": "Everything about the company that works on this floor.",
+      "pages": ["Company", "Projects", "Staff", "Research"],
+      "free_pages": [],
+      "company_scope": "tenant", "shows_companies": false, "tab_scope": "company"
+    },
+    {
+      "station_id": "headquarters", "title": "Boardroom",
+      "intro": "The group is run from here: subsidiaries, executives, corporate research and takeovers.",
+      "pages": ["Group", "Executives", "Research", "Market"],
+      "free_pages": [],
+      "company_scope": "any", "shows_companies": true, "tab_scope": "holding"
+    },
+    {
+      "station_id": "bank", "title": "Ledger Tower",
+      "intro": "Investors, the exchange and the group charter are handled at this desk.",
+      "pages": ["Finance", "Group"],
+      "free_pages": [],
+      "company_scope": "any", "shows_companies": true, "tab_scope": "all"
+    }
+  ],
+  "pages": [
+    { "page_id": "Contracts", "scope": "personal" },
+    { "page_id": "Skills", "scope": "personal" },
+    { "page_id": "Perks", "scope": "personal" },
+    { "page_id": "Workstation", "scope": "personal" },
+    { "page_id": "Releases", "scope": "personal" },
+    { "page_id": "Travel", "scope": "personal" },
+    { "page_id": "Company", "scope": "company" },
+    { "page_id": "Projects", "scope": "company" },
+    { "page_id": "Staff", "scope": "company" },
+    { "page_id": "Research", "scope": "company" },
+    { "page_id": "Group", "scope": "holding" },
+    { "page_id": "Executives", "scope": "holding" },
+    { "page_id": "Finance", "scope": "holding" },
+    { "page_id": "Market", "scope": "holding" }
+  ],
+  "remote_access": [
+    { "role_id": "subsidiary_ceo", "per_company": true, "pages": ["Company", "Projects", "Staff", "Research"] },
+    { "role_id": "group_cfo", "per_company": false, "pages": ["Finance", "Group"] },
+    { "role_id": "chief_legal", "per_company": false, "pages": ["Market"] }
+  ],
+  "hints": {
+    "Contracts": "Read only. Use a computer to accept or drop contracts: yours at home, or a rented one at Byte & Brew.",
+    "Workstation": "Read only. Sit down at your home desk to manage your computer.",
+    "no_company": "Read only. Found a company at a computer: yours at home, or a rented one at Byte & Brew.",
+    "company_without_office": "Read only. %s has no office yet, so its paperwork is done at a computer: yours at home, or a rented one at Byte & Brew.",
+    "company_with_office": "Read only. Go to the office of %s and use the terminal by the elevator. A CEO for this company would take your calls instead.",
+    "Group": "Read only. The group is run from the boardroom terminal at headquarters, or at Ledger Tower. A Group CFO would take your calls instead.",
+    "Executives": "Read only. Executives are hired and directed at the boardroom terminal of your headquarters.",
+    "Finance": "Read only. Investors and the exchange are at Ledger Tower on Silicon Row. A Group CFO would take your calls instead.",
+    "Market": "Read only. Takeovers are decided at the boardroom terminal of your headquarters. A Chief Legal Officer would take your calls instead."
+  }
+}
