@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "strict_parody_policy": true,
+  "forbidden_real_brands": [
+    "Nvidia",
+    "AMD",
+    "Intel",
+    "Microsoft",
+    "Windows",
+    "Azure",
+    "Apple",
+    "iPhone",
+    "Google",
+    "Amazon",
+    "AWS",
+    "OpenAI",
+    "ChatGPT",
+    "Steam",
+    "Valve",
+    "Sony",
+    "PlayStation",
+    "Nintendo",
+    "Switch",
+    "Xbox",
+    "Rockstar",
+    "Ubisoft",
+    "Electronic Arts",
+    "FromSoftware",
+    "Unity",
+    "Unreal Engine",
+    "IGN",
+    "GameSpot",
+    "Metacritic",
+    "The Game Awards",
+    "E3",
+    "WWDC",
+    "CES"
+  ],
+  "hardware_items": [
+    {
+      "item_id": "pc_brickpad_refurbished",
+      "brand": "Techware",
+      "name": "Refurbished BrickPad T40",
+      "category": "computer",
+      "price": 950,
+      "effects": {},
+      "power_draw_w": 65
+    },
+    {
+      "item_id": "pc_pear_slab_pro",
+      "brand": "Pear Inc",
+      "name": "Pear Slab Pro 16",
+      "category": "computer",
+      "price": 3200,
+      "effects": {
+        "compile_speed": 1.1,
+        "single_thread_speed": 1.1
+      },
+      "power_draw_w": 95
+    },
+    {
+      "item_id": "gpu_gvidia_fx4070",
+      "brand": "Gvidia",
+      "name": "Gvidia ForceX 4070",
+      "category": "gpu",
+      "price": 750,
+      "effects": {
+        "game_graphics_speed": 1.08,
+        "ai_training_speed": 1.1
+      },
+      "power_draw_w": 220
+    },
+    {
+      "item_id": "gpu_gvidia_fx5080",
+      "brand": "Gvidia",
+      "name": "Gvidia ForceX 5080",
+      "category": "gpu",
+      "price": 1850,
+      "effects": {
+        "game_graphics_speed": 1.18,
+        "ai_training_speed": 1.25
+      },
+      "power_draw_w": 420
+    },
+    {
+      "item_id": "gpu_gvidia_t200_rack",
+      "brand": "Gvidia",
+      "name": "Gvidia TensorCore T200 Cluster Node",
+      "category": "server_gpu",
+      "price": 38000,
+      "effects": {
+        "compute_capacity": 500,
+        "ai_training_speed": 2.2
+      },
+      "power_draw_w": 3200,
+      "heat_units": 45
+    },
+    {
+      "item_id": "cpu_amx_ryzon_9",
+      "brand": "AMX",
+      "name": "AMX Ryzon 9 9950X",
+      "category": "cpu",
+      "price": 790,
+      "effects": {
+        "compile_speed": 1.2,
+        "backend_speed": 1.15
+      },
+      "power_draw_w": 170
+    },
+    {
+      "item_id": "cpu_amx_threadking_pro",
+      "brand": "AMX",
+      "name": "AMX Ryzon ThreadKing 96-Core",
+      "category": "workstation_cpu",
+      "price": 4900,
+      "effects": {
+        "compile_speed": 1.45,
+        "engine_build_speed": 1.35
+      },
+      "power_draw_w": 350
+    },
+    {
+      "item_id": "cpu_intellix_kora_u9",
+      "brand": "Intellix",
+      "name": "Intellix Kora Ultra 9",
+      "category": "cpu",
+      "price": 720,
+      "effects": {
+        "single_thread_speed": 1.18,
+        "debugging_speed": 1.12
+      },
+      "power_draw_w": 165
+    }
+  ],
+  "platforms": [
+    {
+      "platform_id": "store_vapor",
+      "owner": "Valvix",
+      "name": "Vapor Store",
+      "type": "pc_store",
+      "revenue_cut_pct": 30.0,
+      "devkit_cost": 100,
+      "active_audience_millions": 135.0
+    },
+    {
+      "platform_id": "console_playsphere_5",
+      "owner": "Somy",
+      "name": "PlaySphere 5",
+      "type": "console",
+      "revenue_cut_pct": 30.0,
+      "devkit_cost": 15000,
+      "active_audience_millions": 68.0
+    },
+    {
+      "platform_id": "console_nintoad_swich",
+      "owner": "Nintoad",
+      "name": "Nintoad Swich 2",
+      "type": "console",
+      "revenue_cut_pct": 30.0,
+      "devkit_cost": 12000,
+      "active_audience_millions": 92.0
+    },
+    {
+      "platform_id": "console_gbox_x",
+      "owner": "Macrohard",
+      "name": "G-Box Series Z",
+      "type": "console",
+      "revenue_cut_pct": 30.0,
+      "devkit_cost": 10000,
+      "active_audience_millions": 42.0
+    },
+    {
+      "platform_id": "mobile_pear_store",
+      "owner": "Pear Inc.",
+      "name": "Pear AppVault",
+      "type": "mobile_store",
+      "revenue_cut_pct": 30.0,
+      "devkit_cost": 500,
+      "active_audience_millions": 420.0
+    }
+  ],
+  "press_outlets": [
+    {
+      "outlet_id": "ignite",
+      "name": "IGNite",
+      "scale": 10
+    },
+    {
+      "outlet_id": "pixelspot",
+      "name": "PixelSpot",
+      "scale": 10
+    },
+    {
+      "outlet_id": "metascore",
+      "name": "MetaScore",
+      "scale": 100
+    },
+    {
+      "outlet_id": "hardcoredev",
+      "name": "HardcoreDev Weekly",
+      "scale": 100
+    }
+  ],
+  "third_party_engines": [
+    {
+      "engine_id": "unreally_5",
+      "owner": "EpikSoft",
+      "name": "Unreally Engine 5",
+      "royalty_pct": 5.0
+    },
+    {
+      "engine_id": "unitix_pro",
+      "owner": "Unitix Corp",
+      "name": "Unitix Pro",
+      "monthly_seat_cost": 185
+    }
+  ]
+}

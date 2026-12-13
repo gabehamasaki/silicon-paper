@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "default_appearance": {
+    "skin_tone": "skin_warm",
+    "hair_style": "hair_short",
+    "hair_color": "hair_dark_brown",
+    "glasses": "glasses_none",
+    "top": "top_slate_hoodie",
+    "bottom": "bottom_charcoal",
+    "shoes": "shoes_white",
+    "prop": "prop_none"
+  },
+  "slots": {
+    "skin_tone": [
+      { "part_id": "skin_light", "color": "#F2C9AC" },
+      { "part_id": "skin_warm", "color": "#D9A07A" },
+      { "part_id": "skin_brown", "color": "#A66E4A" },
+      { "part_id": "skin_deep", "color": "#6B432E" }
+    ],
+    "hair_style": [
+      { "part_id": "hair_short", "texture": "res://assets/art/character/hair_short.png", "texture_scale": 0.5 },
+      { "part_id": "hair_long", "texture": "res://assets/art/character/hair_long.png", "texture_scale": 0.5 },
+      { "part_id": "hair_curly", "texture": "res://assets/art/character/hair_curly.png", "texture_scale": 0.5 },
+      { "part_id": "hair_bun", "texture": "res://assets/art/character/hair_bun.png", "texture_scale": 0.5 },
+      { "part_id": "hair_buzz", "texture": "res://assets/art/character/hair_buzz.png", "texture_scale": 0.5 },
+      { "part_id": "hair_none", "texture": "" }
+    ],
+    "hair_color": [
+      { "part_id": "hair_black", "color": "#24202A" },
+      { "part_id": "hair_dark_brown", "color": "#4A3128" },
+      { "part_id": "hair_copper", "color": "#B5562B" },
+      { "part_id": "hair_silver", "color": "#C3C8D1" }
+    ],
+    "glasses": [
+      { "part_id": "glasses_none", "texture": "" },
+      { "part_id": "glasses_square", "texture": "res://assets/art/character/glasses_square.png", "texture_scale": 0.5 },
+      { "part_id": "glasses_round", "texture": "res://assets/art/character/glasses_round.png", "texture_scale": 0.5 }
+    ],
+    "top": [
+      { "part_id": "top_slate_hoodie", "color": "#475569" },
+      { "part_id": "top_cyan_tee", "color": "#38BDF8" },
+      { "part_id": "top_emerald_polo", "color": "#10B981" },
+      { "part_id": "top_coral_sweater", "color": "#F43F5E" }
+    ],
+    "bottom": [
+      { "part_id": "bottom_charcoal", "color": "#1F2937" },
+      { "part_id": "bottom_denim", "color": "#34507A" },
+      { "part_id": "bottom_khaki", "color": "#A08B62" }
+    ],
+    "shoes": [
+      { "part_id": "shoes_white", "color": "#E5E7EB" },
+      { "part_id": "shoes_black", "color": "#111827" }
+    ],
+    "prop": [
+      { "part_id": "prop_none", "texture": "" },
+      { "part_id": "prop_coffee_mug", "texture": "res://assets/art/character/prop_coffee_mug.png", "texture_scale": 0.5 },
+      { "part_id": "prop_phone", "texture": "res://assets/art/character/prop_phone.png", "texture_scale": 0.5 }
+    ]
+  }
+}

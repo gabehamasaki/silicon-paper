@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "clock": {
+    "minutes_per_hour": 60,
+    "hours_per_day": 24,
+    "days_per_month": 30,
+    "months_per_year": 12,
+    "months_per_quarter": 3,
+    "real_seconds_per_game_minute": 0.5,
+    "max_minutes_per_frame": 240,
+    "speed_multipliers": [0.0, 1.0, 2.0, 4.0, 10.0],
+    "default_speed_multiplier": 1.0,
+    "activity_minutes_per_real_second": 60.0,
+    "start": { "minute": 0, "hour": 8, "day": 1, "month": 1, "year": 2026 }
+  },
+  "founder": {
+    "default_name": "Alex Founder",
+    "default_background_id": "garage_hacker",
+    "skill_ids": ["engineering", "architecture", "product_ux", "ai_data", "negotiation", "leadership"],
+    "skill_labels": {
+      "engineering": "Engineering",
+      "architecture": "Architecture",
+      "product_ux": "Product & UX",
+      "ai_data": "AI & Data",
+      "negotiation": "Negotiation",
+      "leadership": "Leadership"
+    },
+    "skill_min": 0,
+    "skill_max": 100,
+    "skill_xp_base": 20.0,
+    "skill_xp_per_level": 2.0,
+    "skill_levels_per_perk_point": 4,
+    "vital_min": 0.0,
+    "vital_max": 100.0,
+    "starting_vitals": { "energy": 100.0, "focus": 100.0, "stress": 0.0 },
+    "starting_perk_points": 0,
+    "trust_min": 0,
+    "trust_max": 100,
+    "reputation_max": 100.0,
+    "vital_rates_per_hour": {
+      "awake": { "energy": -3.5, "focus": 3.0, "stress": -1.0 },
+      "work": { "energy": -5.0, "focus": -9.0, "stress": 5.0 },
+      "sleep": { "energy": 12.5, "focus": 14.0, "stress": -6.0 },
+      "relax": { "energy": 1.0, "focus": 10.0, "stress": -10.0 }
+    },
+    "exhaustion_stress_per_hour": 6.0,
+    "min_energy_to_work": 10.0,
+    "min_focus_to_work": 5.0,
+    "burnout": { "duration_days": 3, "stress_after": 35.0, "move_speed_mult": 0.55 },
+    "daily_living_cost": 45.0,
+    "debt_daily_stress": 12.0,
+    "wake_hour": 8,
+    "min_sleep_minutes": 60,
+    "nap_minutes": 120,
+    "relax_minutes": 60,
+    "work_session_minutes": [60, 120, 240]
+  }
+}
