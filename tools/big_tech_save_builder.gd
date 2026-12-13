@@ -27,7 +27,8 @@ func build() -> bool:
 	_operations = GameSession.current.operations
 	_limit = _operations.departments.get_floor_limit()
 	GameState.holding.cash = maxf(GameState.holding.cash, HOLDING_CASH)
-	var games: CompanyData = _move_into_skyscraper("games", 0)
+	var designer: PreparedOfficeDesigner = PreparedOfficeDesigner.new(_operations)
+	var games: CompanyData = _move_into_skyscraper("games", 0, designer)
 	var saas: CompanyData = _move_into_skyscraper("saas", 1)
 	_hire_by_name(games, _limit + 1)
 	if not games.is_departmental:
@@ -36,6 +37,8 @@ func build() -> bool:
 		_expect(_operations.hire_batch(role_id, int(AGENCY_ORDERS[role_id]), games), "agency sends %s" % role_id)
 	# One more person here and the crew no longer fits by name, or the player reorganizes first.
 	_hire_by_name(saas, _limit + 1)
+	# The whole design department sits together.
+	games.get_department("product_designer").area_type_id = "creative"
 	_expect(not saas.is_departmental and _operations.can_reorganize(saas), "saas is about to reorganize")
 	# An empty floor for the player to furnish.
 	_expect(_operations.rent_floor(SKYSCRAPER, 2, games), "spare floor")
@@ -47,15 +50,22 @@ func build() -> bool:
 	GameState.founder.personal_cash = FOUNDER_CASH
 	DebugCommands.new().restore_vitals()
 	_operations.manage_company(games.company_id)
+	problems.append_array(designer.problems)
 	return problems.is_empty()
 
 
-func _move_into_skyscraper(vertical_id: String, floor_index: int) -> CompanyData:
+## Without a designer the floor is nothing but desks, and the CEO has to think of breaks.
+func _move_into_skyscraper(vertical_id: String, floor_index: int, designer: PreparedOfficeDesigner = null) -> CompanyData:
 	for company: CompanyData in GameState.holding.companies:
 		if company.vertical_id == vertical_id:
 			company.cash = maxf(company.cash, COMPANY_CASH)
 			_expect(_operations.rent_floor(SKYSCRAPER, floor_index, company), "floor for %s" % vertical_id)
-			_expect(_operations.fill_floor(SKYSCRAPER, floor_index, DESK) > _limit, "desks for %s" % vertical_id)
+			if designer != null:
+				designer.furnish(SKYSCRAPER, floor_index, PreparedOfficeDesigner.SKYSCRAPER_OFFICE)
+			else:
+				_operations.fill_floor(SKYSCRAPER, floor_index, DESK)
+			var slot: FloorSlot = GameState.real_estate.get_floor(SKYSCRAPER, floor_index)
+			_expect(_operations.layout.count_workstations(slot) > _limit, "desks for %s" % vertical_id)
 			return company
 	return null
 

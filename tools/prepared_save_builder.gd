@@ -10,6 +10,16 @@ const DATACENTER: String = "bldg_grid_datacenter"
 const TOWER: String = "bldg_silicon_tower"
 const HQ_FLOOR: int = 3
 const MINUTES_PER_DAY: int = 1440
+## Who every company starts with. The areas of its office are made for these people.
+const TEAMS: Dictionary = {
+	"games": ["software_engineer", "software_engineer", "systems_architect", "software_engineer", "product_designer", "product_designer", "producer", "producer"],
+	"saas": ["software_engineer", "software_engineer", "systems_architect", "product_designer", "product_designer", "data_scientist", "researcher"],
+	"cloud": ["systems_architect", "systems_architect", "software_engineer", "software_engineer", "software_engineer"],
+	"data": ["data_scientist", "data_scientist", "software_engineer", "product_designer"],
+	"ai": ["data_scientist", "data_scientist", "software_engineer", "software_engineer", "product_designer"],
+}
+## Simple offices: a row of desks and a break area, which the player finds gone.
+const PLAIN_OFFICES: Dictionary = {"data": LOFT, "ai": TOWER}
 const RANDOM_SEED: int = 2025
 
 var problems: Array[String] = []
@@ -17,6 +27,7 @@ var problems: Array[String] = []
 var _session: GameSession
 var _ops: CompanyOperations
 var _group: GroupOperations
+var _designer: PreparedOfficeDesigner
 
 
 func build() -> bool:
@@ -24,6 +35,7 @@ func build() -> bool:
 	_session = GameSession.start_new("Alex Paper", "garage_hacker", {}, RANDOM_SEED)
 	_ops = _session.operations
 	_group = _ops.group
+	_designer = PreparedOfficeDesigner.new(_ops)
 	_session.founder.personal_cash = 40000000.0
 	DebugCommands.new().unlock_all_perks()
 	_found_group()
@@ -31,6 +43,7 @@ func build() -> bool:
 	_research()
 	_play()
 	_prepare_playtest()
+	problems.append_array(_designer.problems)
 	return problems.is_empty()
 
 
@@ -51,36 +64,38 @@ func _found_group() -> void:
 	_expect(_ops.rent_floor(DATACENTER, 0, _company("cloud")), "floor for cloud")
 	_expect(_ops.rent_floor(LOFT, 0, _company("data")), "floor for data")
 	_expect(_ops.rent_floor(TOWER, 0, _company("ai")), "floor for ai")
-	for x: int in [0, 4]:
-		_expect(_ops.place_item(STUDIOS, HQ_FLOOR, "rnd_lab", Vector2i(x, 6), 0), "lab")
+	_designer.furnish(STUDIOS, HQ_FLOOR, PreparedOfficeDesigner.HEADQUARTERS)
 	_group.set_rnd_budget(100000.0)
-	_staff_up("games", STUDIOS, 0, 8)
-	_staff_up("saas", STUDIOS, 1, 6)
-	_staff_up("cloud", DATACENTER, 0, 5)
-	_staff_up("data", LOFT, 0, 4)
-	_staff_up("ai", TOWER, 0, 5)
-	for x: int in 2:
-		_expect(_ops.place_item(DATACENTER, 0, "server_rack_large", Vector2i(x, 9), 0), "rack")
+	for vertical_id: String in TEAMS:
+		_group.inject_capital(_company(vertical_id), 500000.0)
+	_designer.furnish(STUDIOS, 0, PreparedOfficeDesigner.GAMES_STUDIO)
+	_designer.furnish(STUDIOS, 1, PreparedOfficeDesigner.SAAS_STUDIO)
+	_designer.furnish(DATACENTER, 0, PreparedOfficeDesigner.DATACENTER_OFFICE)
+	for vertical_id: String in PLAIN_OFFICES:
+		for index: int in (TEAMS[vertical_id] as Array).size():
+			@warning_ignore("integer_division")
+			var cell: Vector2i = Vector2i(index % 4 * 2, 3 + index / 4 * 3)
+			_expect(_ops.place_item(PLAIN_OFFICES[vertical_id], 0, "desk_basic", cell, 0), "desk in %s" % vertical_id)
+		_expect(_ops.offices.build_break_area(PLAIN_OFFICES[vertical_id], 0), "break area in %s" % vertical_id)
+	for vertical_id: String in TEAMS:
+		for role_id: String in TEAMS[vertical_id]:
+			_hire(_company(vertical_id), role_id)
 
 
-func _staff_up(vertical_id: String, building_id: String, floor_index: int, count: int) -> void:
-	var company: CompanyData = _company(vertical_id)
-	_group.inject_capital(company, 500000.0)
-	for index: int in count:
-		@warning_ignore("integer_division")
-		var cell: Vector2i = Vector2i(index % 4 * 2, 3 + index / 4 * 3)
-		_expect(_ops.place_item(building_id, floor_index, "desk_basic", cell, 0), "desk in %s" % vertical_id)
+## The best of a few rounds of applicants for the job.
+func _hire(company: CompanyData, role_id: String) -> void:
+	var skill_id: String = _ops.staff.get_role(role_id)["primary_skill"]
+	for _round: int in 40:
 		var best: EmployeeData = null
-		var best_skill: float = -1.0
 		for candidate: EmployeeData in _ops.staff.candidates:
-			var skill: float = 0.0
-			for level: float in candidate.skills.values():
-				skill = maxf(skill, level)
-			if candidate.role_id != "researcher" and skill > best_skill:
+			if candidate.role_id == role_id and (best == null or float(candidate.skills[skill_id]) > float(best.skills[skill_id])):
 				best = candidate
-				best_skill = skill
-		_expect(best != null and _ops.hire(best.employee_id, company), "hire for %s" % vertical_id)
+		if best != null:
+			_expect(_ops.hire(best.employee_id, company), "hire a %s for %s" % [role_id, company.vertical_id])
+			_ops.refresh_applicants()
+			return
 		_ops.refresh_applicants()
+	_expect(false, "find a %s" % role_id)
 
 
 ## Games and SaaS run themselves. The chair of the lawyer stays free for the player to fill.
@@ -161,6 +176,9 @@ func _prepare_playtest() -> void:
 	while GameState.world_clock.hour != 10:
 		SimulationClock.advance_minutes(60)
 	_ops.refresh_applicants()
+	# Two floors are left for the player: one to design, one to see people wear out.
+	for vertical_id: String in PLAIN_OFFICES:
+		_designer.remove_break_area(PLAIN_OFFICES[vertical_id], 0)
 	_find_executive(ExecutiveEngine.ROLE_LEGAL)
 	_ops.manage_company(cloud.company_id)
 

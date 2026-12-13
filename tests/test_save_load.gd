@@ -123,13 +123,36 @@ func test_prepared_save_is_complete_and_read_only() -> bool:
 	for company: CompanyData in holding.companies:
 		autopilots += 1 if company.autopilot_enabled else 0
 		var project: ProjectData = operations.get_active_project(company)
-		waiting_products += 1 if project != null and project.stage == ProjectData.Stage.POLISH else 0
+		# CEOs launch their own products.
+		if not company.autopilot_enabled and project != null and project.stage == ProjectData.Stage.POLISH:
+			waiting_products += 1
 		check(not company.employees.is_empty() and company.cash > 0.0, "%s runs" % company.company_name)
 		check(not company.launched_products.is_empty(), "%s has sold something" % company.company_name)
 	check_equal(autopilots, 2, "Two companies run themselves")
 	# The founder wakes up in the games studio, so the waiting product belongs to another company.
 	check_equal(waiting_products, 1, "A product waits for its launch")
 	check(GameState.real_estate.get_building("bldg_creative_studios").is_wholly_owned(), "An own building")
+	return true
+
+
+func test_the_playtest_saves_show_living_offices() -> bool:
+	for slot_id: String in ["prepared_group", "prepared_big_tech"]:
+		SaveManager.apply(SaveManager.read_slot(slot_id))
+		var offices: OfficeOperations = GameSession.current.operations.offices
+		var area_types: Dictionary = {}
+		var unfinished: Array[String] = []
+		for company: CompanyData in GameState.holding.companies:
+			for office: FloorOffice in offices.get_company_offices(company):
+				for report: AreaReport in office.reports:
+					area_types[report.area.type_id] = true
+					check(report.is_complete(), "%s: %s is complete" % [slot_id, offices.get_area_label(office.slot, report.area)])
+				check(office.plan.get_sealed_rooms().is_empty(), "%s: every room has a door" % slot_id)
+				if office.people > 0 and not office.has_complete_rest_area():
+					unfinished.append(office.building.building_id)
+					check(offices.has_grace(office.slot), "%s: there is time to build a break area" % slot_id)
+		check_equal(area_types.size(), offices.areas.get_types().size(), "%s shows every kind of area" % slot_id)
+		unfinished.sort()
+		check_equal(unfinished, ["bldg_silicon_tower", "bldg_starter_loft"] as Array[String], "%s leaves two offices to the player" % slot_id)
 	return true
 
 

@@ -7,7 +7,7 @@ signal toggled(company_id: String)
 const ICON_SIZE: float = 26.0
 const ARROW_SIZE: float = 9.0
 const ARROW_COLOR: Color = Color("#94A3B8")
-const FOLDED_CHART_SIZE: Vector2 = Vector2(56.0, 22.0)
+const FOLDED_CHART_SIZE: Vector2 = Vector2(50.0, 22.0)
 const IDLE_TEXT: String = "No project in production"
 const AUTOPILOT_HINT: String = "Run by its CEO"
 

@@ -4,18 +4,20 @@ Tempo: uns 20 minutos. Anote o número do passo quando algo sair diferente do es
 
 **Teclas:** `WASD` anda, `E` interage, `B` abre e fecha a construção, `R` gira o móvel, `Tab` abre o celular, `F1` abre o menu de testes (ele só existe ao rodar pelo editor), `Esc` fecha ou pausa.
 
-## A. Um save antigo continua funcionando
+## A. Escritórios prontos para visitar
 
-1. No menu inicial, carregue **Playtest: running group**. É um save feito antes desta fase.
-   **Esperado:** abre normalmente, com 5 empresas e os projetos em andamento.
-2. Aperte `F1` e, em **Go to**, escolha **VoltVault Industrial Facility**. No saguão, use o elevador com `E` e vá ao **Floor 1**.
-   **Esperado:** é o escritório da Cirrus Basement, com 5 pessoas trabalhando.
-3. Use o terminal ao lado do elevador com `E` e abra a página **Offices**.
-   **Esperado:** aviso de que falta a área de descanso, com os 14 dias de prazo. Cada pessoa mostra o que está fazendo e suas necessidades.
+1. No menu inicial, carregue **Playtest: running group**.
+   **Esperado:** você aparece no **Fine House**, Floor 1, com 8 pessoas. Há uma sala de vidro para desenvolvimento, um estúdio de criação fechado, testes, marketing e uma área de descanso.
+2. Use o terminal ao lado do elevador com `E` e abra a página **Offices**.
+   **Esperado:** nenhuma área com problema. Cada pessoa mostra o que está fazendo e suas necessidades.
+3. Aperte `F1` e, em **Go to**, escolha **VoltVault Industrial Facility**. No saguão, use o elevador com `E` e vá ao **Floor 1**.
+   **Esperado:** a sala de servidores é fechada por paredes de tijolo, e uma das 5 pessoas cuida dela.
 
 ## B. Paredes, portas e móveis
 
-4. Feche o terminal e aperte `B`. Em **Walls**, escolha **Drywall** e arraste na diagonal para cercar um espaço vazio.
+Com `F1`, vá ao **Silicon Tower**, **Floor 1**. Este andar só tem 5 mesas, e montar o resto é com você. O terminal avisa que falta a área de descanso, com 14 dias de prazo.
+
+4. Aperte `B`. Em **Walls**, escolha **Drywall** e arraste na diagonal para cercar um espaço vazio.
    **Esperado:** aparece uma prévia com o preço e, ao soltar, uma sala inteira.
 5. Olhe o texto amarelo no alto da barra.
    **Esperado:** se houver mesas dentro da sala, ele avisa que não há como entrar.
@@ -52,7 +54,7 @@ Tempo: uns 20 minutos. Anote o número do passo quando algo sair diferente do es
 
 ## E. O que acontece sem descanso
 
-18. Com `F1`, vá ao **Silicon Tower**, **Floor 1**. Abra o terminal, para que esta passe a ser a empresa controlada, e feche.
+18. Com `F1`, vá ao **Byte Incubator Annex**, **Floor 1**. Ele também não tem área de descanso. Abra o terminal, para que esta passe a ser a empresa controlada, e feche.
 19. Aperte `F1`, clique em **End adaptation time** e depois em **+7 days**.
     **Esperado:** há um alerta de que as pessoas não têm onde descansar. Em **Offices**, o desgaste (**Strain**) subiu para perto de 30%.
 20. Pule mais **+30 days**.
@@ -63,7 +65,7 @@ Tempo: uns 20 minutos. Anote o número do passo quando algo sair diferente do es
 ## F. Escritório cheio e salvar
 
 22. Carregue **Playtest: big tech** e vá ao **Apex Monolith Skyscraper**, **Floor 1**.
-    **Esperado:** 38 pessoas no andar, sem travadas. Esta empresa tem CEO automático, que monta o descanso sozinho quando um dia passa.
+    **Esperado:** 36 pessoas no andar, sem travadas, em salas e áreas de desenvolvimento, criação, testes, marketing e descanso. No **Floor 2** há só mesas e o descanso que o CEO automático montou sozinho. O **Floor 3** está vazio.
 23. Salve, volte ao menu e carregue.
     **Esperado:** paredes, portas, áreas e vínculos continuam iguais.
 
@@ -76,3 +78,5 @@ Tempo: uns 20 minutos. Anote o número do passo quando algo sair diferente do es
 | Wear staff out | Desgaste alto de uma vez |
 | Refresh staff | Necessidades cheias e desgaste zero |
 | End adaptation time | Acaba o prazo sem punição |
+
+Os saves de teste já estão no formato novo. A abertura de saves antigos, com 14 dias de prazo, é conferida pelos testes automáticos.

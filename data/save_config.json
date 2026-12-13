@@ -14,12 +14,12 @@
   "prepared": [
     {
       "slot_id": "prepared_group", "label": "Playtest: running group",
-      "description": "Five companies, a headquarters, patents and autopilot. Loading never changes it.",
+      "description": "Five companies, three finished offices and two that need you. Loading never changes it.",
       "path": "res://prepared_saves/advanced_group.save"
     },
     {
       "slot_id": "prepared_big_tech", "label": "Playtest: big tech",
-      "description": "A skyscraper, a studio with departments and a second one that is about to need them.",
+      "description": "A skyscraper with a full floor of departments, and a second studio about to need them.",
       "path": "res://prepared_saves/big_tech_group.save"
     }
   ]
