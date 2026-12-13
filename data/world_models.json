@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "motions": {
+    "wheel": { "type": "roll", "axis": "z", "radius": 0.32 },
+    "spinx": { "type": "spin", "axis": "x", "degrees_per_second": 420 },
+    "spiny": { "type": "spin", "axis": "y", "degrees_per_second": 300 },
+    "turn": { "type": "spin", "axis": "y", "degrees_per_second": 28 },
+    "sway": { "type": "sway", "degrees": 1.8, "period": 4.2 },
+    "hang": { "type": "sway", "degrees": 3.0, "period": 3.1 },
+    "wobble": { "type": "sway", "degrees": 13.0, "period": 2.6 },
+    "hover": { "type": "hover", "axis": "y", "distance": 0.05, "period": 2.4 },
+    "rise": { "type": "rise", "stretch": 0.22, "period": 2.2 },
+    "blink": { "type": "blink", "period": 1.1 },
+    "blinkb": { "type": "blink", "period": 1.1, "shift": 0.5 }
+  },
+  "locations": {
+    "district_street": [
+      { "node": "Buildings/ApartmentBlock", "model": "apartment_block" },
+      { "node": "Buildings/ByteAndBrew", "model": "byte_and_brew", "colliders": [{ "size": [2.2, 1.0, 0.5], "center": [-2.45, 0.5, 0.25] }, { "size": [2.2, 1.0, 0.5], "center": [2.45, 0.5, 0.25] }] },
+      { "node": "Buildings/Techware", "model": "techware_store" },
+      { "node": "Buildings/University", "model": "university" },
+      { "node": "Buildings/FinancialTower", "model": "financial_tower" },
+      { "node": "Buildings/ByteIncubator", "model": "byte_incubator" },
+      { "node": "Buildings/SiliconTower", "model": "silicon_tower" },
+      {
+        "node": "BankEntrance", "model": "bank_entrance", "shift": [-0.2, 0.0, 0.5],
+        "colliders": [{ "size": [2.5, 3.0, 0.9], "center": [0.0, 1.5, -0.28] }]
+      },
+      { "node": "Props/MetroStation", "model": "metro_station", "keep": ["Map"] },
+      { "node": "Props/Lamp*", "model": "street_lamp" },
+      { "node": "Props/Tree*", "model": "street_tree" },
+      { "node": "Props/ParkTree*", "model": "park_tree" },
+      { "node": "Props/Bench*", "model": "park_bench" },
+      { "node": "Props/CafeTable*", "model": "cafe_parasol_table" },
+      { "node": "Traffic/CarCoral", "model": "car_coral" },
+      { "node": "Traffic/CarWhite", "model": "car_white" },
+      { "node": "Traffic/CarCyan", "model": "car_cyan", "yaw": 180 },
+      { "node": "Traffic/CarAmber", "model": "car_amber", "yaw": 180 }
+    ],
+    "district_pixel_quarter": [
+      { "node": "Buildings/CreativeStudios", "model": "creative_studios" },
+      { "node": "Buildings/Arcade", "model": "pixel_arcade" },
+      { "node": "Buildings/PixelHall", "model": "pixel_hall", "keep": ["CarpetRun"] },
+      { "node": "Buildings/PixelHall/Post*", "model": "rope_post", "offset": [0.0, -0.48, 0.0] },
+      { "node": "Buildings/PixelHall/Rope*", "model": "velvet_rope", "offset": [0.0, -0.82, -0.75] },
+      { "node": "Buildings/PixelHall/Rope*", "model": "velvet_rope", "offset": [0.0, -0.82, 0.75] },
+      { "node": "Buildings/GridDatacenter", "model": "grid_datacenter" },
+      { "node": "Props/MetroStation", "model": "metro_station", "keep": ["Map"] },
+      { "node": "Props/Lamp*", "model": "street_lamp" },
+      { "node": "Props/Tree*", "model": "street_tree" },
+      { "node": "Props/ParkTree*", "model": "park_tree" },
+      { "node": "Traffic/CarViolet", "model": "car_violet" },
+      { "node": "Traffic/CarWhite", "model": "car_white" },
+      { "node": "Traffic/CarMint", "model": "car_mint", "yaw": 180 },
+      { "node": "Props/Pixel1", "model": "pixel_sculpture", "offset": [0.3, -0.3, 0.0], "hide": ["Props/Pixel*"] }
+    ],
+    "interior_apartment": [
+      { "node": "Room/ExitDoor", "model": "exit_door_apartment", "keep": ["Mat"] },
+      { "node": "Room/WindowFrame", "model": "wall_window", "hide": ["Room/WindowBar"] },
+      { "node": "Room/Bed", "model": "bed" },
+      { "node": "Room/HomeDesk", "model": "home_desk" },
+      { "node": "Room/Sofa", "model": "lounge_sofa" },
+      { "node": "Room/BoxStack", "model": "cardboard_boxes" },
+      { "node": "Room/Plant", "model": "potted_plant" }
+    ],
+    "interior_byte_and_brew": [
+      { "node": "Room/ExitDoor", "model": "exit_door_cafe", "keep": ["Mat"] },
+      { "node": "Room/WindowAFrame", "model": "wall_window", "hide": ["Room/WindowABar"] },
+      { "node": "Room/Counter", "model": "cafe_counter" },
+      { "node": "Room/Table*", "model": "cafe_table" },
+      { "node": "Room/CoworkingDesk*", "model": "coworking_desk" },
+      { "node": "Room/PendantShade*", "model": "pendant_lamp", "hide": ["Room/PendantCord*"] },
+      { "node": "Room/PlantA", "model": "potted_plant", "offset": [0.0, 0.0, 0.2] },
+      { "node": "Room/PlantB", "model": "potted_plant" }
+    ],
+    "interior_techware": [
+      { "node": "Room/ExitDoor", "model": "exit_door_tech", "keep": ["Mat"] },
+      { "node": "Room/Shelf*", "model": "shop_shelf" },
+      { "node": "Room/Display*", "model": "gpu_display" },
+      { "node": "Room/Counter", "model": "shop_counter" },
+      { "node": "Room/PcCase", "model": "pc_showcase", "offset": [0.0, -0.45, 0.0], "hide": ["Room/PcGlow"] }
+    ],
+    "interior_bank": [
+      { "node": "Interactables/ExitDoor", "model": "exit_door_lobby", "offset": [0.0, 0.0, -0.48] },
+      { "node": "Room/DeskBase", "model": "bank_desk", "offset": [0.0, -0.5, 0.0] }
+    ],
+    "interior_awards_hall": [
+      { "node": "Room/ExitDoor", "model": "exit_door_hall", "keep": ["Mat"] },
+      { "node": "Room/Stage", "model": "stage_dressing", "keep": ["Deck", "Screen", "Podium", "Trophy1", "Trophy2", "Trophy3", "Trophy4"] },
+      { "node": "Room/Stage/Podium", "model": "stage_podium", "offset": [0.0, -0.5, 0.0] },
+      { "node": "Room/Stage/Trophy*", "model": "award_statuette", "offset": [0.0, -0.22, 0.0] },
+      { "node": "Room/Seat*", "model": "theater_seat" },
+      { "node": "Room/Buffet", "model": "buffet_table" }
+    ],
+    "building_lobby": [
+      { "node": "Room/ExitDoor", "model": "exit_door_lobby", "keep": ["Mat"] },
+      { "node": "Room/Elevator", "model": "elevator_door" },
+      { "node": "Room/Reception", "model": "reception_desk" },
+      { "node": "Room/Sofa*", "model": "lobby_sofa" },
+      { "node": "Room/Plant*", "model": "potted_plant" }
+    ],
+    "office_floor": [
+      { "node": "Interactables/Elevator", "model": "elevator_door", "offset": [0.0, 0.0, -0.5] },
+      { "node": "Room/PaneBack*", "model": "office_window", "keep_visible": true },
+      { "node": "Room/PaneLeft*", "model": "office_window", "yaw": 90, "keep_visible": true },
+      { "node": "TerminalModel/Screen", "model": "office_terminal", "keep_visible": true }
+    ]
+  }
+}
