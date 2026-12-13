@@ -39,6 +39,7 @@
   },
   "reputation": { "neutral_score": 50.0, "per_score_point": 0.16, "demand_per_point": 0.006 },
   "crowding": { "penalty_per_rival": 0.15, "demand_min": 0.55 },
+  "sales_chart": { "days_per_period": 7, "periods_kept": 26 },
   "update": { "effort_share": 0.2, "score_gain_max": 5.0, "game_sales_revival_pct": 15.0 },
   "verticals": {
     "games": {

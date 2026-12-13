@@ -57,12 +57,22 @@ var units_sold: float = 0.0
 var subscribers: float = 0.0
 var revenue_total: float = 0.0
 var last_day_revenue: float = 0.0
+## What it cost so far: setup, campaigns, the company while it worked on it, and hosting.
+var spent_total: float = 0.0
+## Income per period of "sales_chart" in data/project_rules.json, oldest first. The last period is still running.
+var sales_history: Array[float] = []
+## Days already counted in the running period.
+var sales_period_days: int = 0
 var sales_boost_mult: float = 1.0
 var sales_boost_days_left: int = 0
 
 
 func is_in_production() -> bool:
 	return stage in [Stage.DEVELOPMENT, Stage.POLISH, Stage.UPDATE]
+
+
+func get_profit() -> float:
+	return revenue_total - spent_total
 
 
 func set_bug_points(amount: float) -> void:

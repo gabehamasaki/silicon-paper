@@ -674,6 +674,7 @@ func start_project(draft: Dictionary, target: CompanyData = company) -> bool:
 	var project: ProjectData = projects.start_project(target, draft)
 	if cost > 0.0:
 		move_cash(target.company_id, -cost, "project_setup")
+		project.spent_total += cost
 	EventBus.project_started.emit(target.company_id, project.project_id)
 	_notify(target, GameSession.SEVERITY_INFO, "Project started", project.project_name)
 	return true
@@ -713,6 +714,7 @@ func run_campaign(project_id: String, campaign_id: String, target: CompanyData =
 	if not can_company_afford(cost, target):
 		return false
 	move_cash(target.company_id, -cost, "marketing")
+	project.spent_total += cost
 	projects.apply_campaign(project, campaign_id)
 	return true
 
@@ -854,6 +856,7 @@ func _on_day_passed(day: int, month: int, year: int) -> void:
 
 
 func _tick_company_day(target: CompanyData) -> void:
+	_book_team_costs(target)
 	_tick_products(target)
 	for quitter: EmployeeData in staff.tick_day(target, get_morale_target(target)):
 		_notify(target, GameSession.SEVERITY_WARNING, "Resignation", "%s could not take it anymore." % quitter.employee_name)
@@ -914,6 +917,24 @@ func _tick_calendar(day: int, month: int, year: int) -> void:
 		_session.post_alert(GameSession.SEVERITY_INFO, "Nominees announced", "The Pixel Awards are on day %d." % awards.get_day())
 
 
+## The running costs of a company belong to whatever it is working on.
+func _book_team_costs(target: CompanyData) -> void:
+	var project: ProjectData = get_active_project(target)
+	if project != null:
+		project.spent_total += get_monthly_costs(target) / _days_per_month
+
+
+## Own servers lower the bill, so every product carries its share of what is left.
+func _book_hosting(target: CompanyData, bill: float) -> void:
+	var full_cost: float = 0.0
+	for project: ProjectData in target.launched_products:
+		full_cost += projects.get_hosting_cost(project)
+	if full_cost <= 0.0:
+		return
+	for project: ProjectData in target.launched_products:
+		project.spent_total += bill * projects.get_hosting_cost(project) / full_cost
+
+
 func _tick_products(target: CompanyData) -> void:
 	for project: ProjectData in target.active_projects:
 		if not project.is_launched:
@@ -932,6 +953,7 @@ func _tick_products(target: CompanyData) -> void:
 		move_cash(target.company_id, total, "product_income")
 	if hosting > 0.0:
 		move_cash(target.company_id, -hosting, "cloud_hosting")
+		_book_hosting(target, hosting)
 
 
 ## Researchers earn research points. Everybody else builds, and learns a little on the way.

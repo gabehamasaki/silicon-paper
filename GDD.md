@@ -36,7 +36,7 @@ Consulte `swarm_manifest.yaml` para os caminhos exatos:
 ### 2.1 Estética & UI Dark-Slate
 * **Mundo 2.5D:** Cenário 3D isométrico limpo e estilizado-realista (pisos de madeira/concreto, divisórias de vidro, salas de servidores com LEDs, rua do distrito com tráfego e calçadas).
 * **UI (`Company OS`):** Dark-slate corporativo com `StyleBoxFlat` (`#0B1120`, `#111827`, `#1E293B`, borda `#334155`, acentos `#38BDF8` ciano, `#10B981` esmeralda, `#F59E0B` âmbar, `#F43F5E` coral).
-* **HUD do mundo (`src/ui/hud`):** faixa fina no topo (retrato, vitais, lugar, dinheiro, relógio, velocidade), cartões do contrato e do projeto à esquerda, notícias à direita, aviso `[E]` sobre a cabeça do jogador e o celular (`[Tab]`) espiando no canto inferior direito. O visual de "computador" fica só para os computadores do jogo.
+* **HUD do mundo (`src/ui/hud`):** faixa fina no topo (retrato, vitais, lugar, dinheiro, relógio, velocidade), cartões à direita agrupados por empresa (progresso do que está em produção; gráfico semanal de vendas e lucro do que está à venda), notícias à esquerda, aviso `[E]` sobre a cabeça do jogador e o celular (`[Tab]`) espiando no canto inferior direito. O visual de "computador" fica só para os computadores do jogo.
 * **Modos da Câmera (`CameraController3D`):** `FOLLOW_PLAYER` (exploração), `BUILD_OVERVIEW` (tecla `B` no imóvel), `DIALOGUE_FOCUS` (enquadra jogador + NPC).
 
 ### 2.2 Por que Runtime `Skeleton2D` + `Polygon2D` (e NÃO Sprite-a-Sprite)

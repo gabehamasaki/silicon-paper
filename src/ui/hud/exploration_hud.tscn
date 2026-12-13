@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/themes/company_os_theme.tres" id="1_tqo1s"]
+[ext_resource type="Script" path="res://src/ui/hud/exploration_hud.gd" id="2_b7xfu"]
+
+[node name="ExplorationHud" type="Control" unique_id=1053365015]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_tqo1s")
+script = ExtResource("2_b7xfu")

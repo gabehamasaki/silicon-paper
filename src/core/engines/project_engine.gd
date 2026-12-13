@@ -423,7 +423,19 @@ func tick_live_day(project: ProjectData, demand_mult: float = 1.0, revenue_mult:
 	revenue *= revenue_mult
 	project.revenue_total += revenue
 	project.last_day_revenue = revenue
+	_record_sales(project, revenue)
 	return revenue
+
+
+func _record_sales(project: ProjectData, revenue: float) -> void:
+	var chart: Dictionary = _rules["sales_chart"]
+	if project.sales_history.is_empty() or project.sales_period_days >= int(chart["days_per_period"]):
+		project.sales_history.append(0.0)
+		project.sales_period_days = 0
+		if project.sales_history.size() > int(chart["periods_kept"]):
+			project.sales_history.pop_front()
+	project.sales_history[-1] += revenue
+	project.sales_period_days += 1
 
 
 func _tick_unit_sales(project: ProjectData, boost: float) -> float:

@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/main/game_root.gd" id="1_5c7mf"]
+[ext_resource type="Script" path="res://src/world/main/scene_manager.gd" id="2_7stwu"]
+[ext_resource type="PackedScene" path="res://src/world/actors/player_actor_3d.tscn" id="3_0of20"]
+[ext_resource type="Script" path="res://src/world/actors/player_actor_3d.gd" id="4_0rftb"]
+[ext_resource type="PackedScene" path="res://src/world/rig/placeholder_rig_2d.tscn" id="5_1ynqd"]
+[ext_resource type="PackedScene" path="res://src/world/camera/camera_controller_3d.tscn" id="6_balyl"]
+[ext_resource type="Script" path="res://src/world/camera/camera_controller_3d.gd" id="7_f41aq"]
+[ext_resource type="PackedScene" path="res://src/ui/hud/exploration_hud.tscn" id="8_62wqw"]
+[ext_resource type="Theme" path="res://assets/themes/company_os_theme.tres" id="9_8cfwa"]
+[ext_resource type="Script" path="res://src/ui/hud/exploration_hud.gd" id="10_j62od"]
+[ext_resource type="PackedScene" path="res://src/ui/building/build_palette.tscn" id="11_7p8i3"]
+[ext_resource type="Script" path="res://src/ui/building/build_palette.gd" id="12_cunsb"]
+[ext_resource type="PackedScene" path="res://src/ui/dialogue/dialogue_overlay.tscn" id="13_pypij"]
+[ext_resource type="Script" path="res://src/ui/dialogue/dialogue_overlay.gd" id="14_6ucsd"]
+[ext_resource type="PackedScene" path="res://src/ui/company_os/company_os.tscn" id="15_5p727"]
+[ext_resource type="Script" path="res://src/ui/company_os/company_os.gd" id="16_tv1sw"]
+[ext_resource type="PackedScene" path="res://src/ui/shop/shop_panel.tscn" id="17_gji75"]
+[ext_resource type="Script" path="res://src/ui/shop/shop_panel.gd" id="18_cpywm"]
+[ext_resource type="PackedScene" path="res://src/ui/activity/activity_menu.tscn" id="19_cnfj1"]
+[ext_resource type="Script" path="res://src/ui/activity/activity_menu.gd" id="20_e5lmf"]
+[ext_resource type="PackedScene" path="res://src/ui/building/building_panel.tscn" id="21_a4x1c"]
+[ext_resource type="Script" path="res://src/ui/building/building_panel.gd" id="22_5uf84"]
+[ext_resource type="PackedScene" path="res://src/ui/projects/new_project_panel.tscn" id="23_qrjsj"]
+[ext_resource type="Script" path="res://src/ui/projects/new_project_panel.gd" id="24_bmapo"]
+[ext_resource type="PackedScene" path="res://src/ui/projects/review_panel.tscn" id="25_wlj7l"]
+[ext_resource type="Script" path="res://src/ui/projects/review_panel.gd" id="26_5dg1o"]
+[ext_resource type="PackedScene" path="res://src/ui/awards/awards_panel.tscn" id="27_67tws"]
+[ext_resource type="Script" path="res://src/ui/awards/awards_panel.gd" id="28_3k2vk"]
+[ext_resource type="PackedScene" path="res://src/ui/debug/debug_panel.tscn" id="29_614b8"]
+[ext_resource type="Script" path="res://src/ui/debug/debug_panel.gd" id="30_ekoup"]
+[ext_resource type="PackedScene" path="res://src/ui/founder_creator/founder_creator.tscn" id="31_1yfyv"]
+[ext_resource type="Script" path="res://src/ui/founder_creator/founder_creator.gd" id="32_tqt55"]
+[ext_resource type="PackedScene" path="res://src/ui/menu/main_menu.tscn" id="33_main"]
+[ext_resource type="PackedScene" path="res://src/ui/menu/pause_menu.tscn" id="34_pause"]
+[ext_resource type="PackedScene" path="res://src/ui/menu/loading_screen.tscn" id="35_loading"]
+
+[node name="GameRoot" type="Node3D" unique_id=1110540819]
+script = ExtResource("1_5c7mf")
+
+[node name="SceneManager" type="Node3D" parent="." unique_id=215658666]
+script = ExtResource("2_7stwu")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=2057947004 instance=ExtResource("3_0of20")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("4_0rftb")
+rig_scene = ExtResource("5_1ynqd")
+move_speed = 3.8
+
+[node name="CameraController3D" type="Node3D" parent="." unique_id=1491752003 instance=ExtResource("6_balyl")]
+script = ExtResource("7_f41aq")
+
+[node name="Ui" type="CanvasLayer" parent="." unique_id=662176310]
+
+[node name="SleepShade" type="ColorRect" parent="Ui" unique_id=488364136]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043137256, 0.06666667, 0.1254902, 0)
+
+[node name="ExplorationHud" type="Control" parent="Ui" unique_id=1053365015 instance=ExtResource("8_62wqw")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("9_8cfwa")
+script = ExtResource("10_j62od")
+
+[node name="BuildPalette" type="Control" parent="Ui" unique_id=2025185118 instance=ExtResource("11_7p8i3")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("9_8cfwa")
+script = ExtResource("12_cunsb")
+
+[node name="DialogueOverlay" type="Control" parent="Ui" unique_id=1183010041 instance=ExtResource("13_pypij")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("9_8cfwa")
+script = ExtResource("14_6ucsd")
+
+[node name="CompanyOs" type="Control" parent="Ui" unique_id=1290384644 instance=ExtResource("15_5p727")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("9_8cfwa")
+script = ExtResource("16_tv1sw")
+title = "Phone"
+window_size = Vector2(1240, 760)
+
+[node name="ShopPanel" type="Control" parent="Ui" unique_id=1532733741 instance=ExtResource("17_gji75")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("9_8cfwa")
+script = ExtResource("18_cpywm")
+title = "Shop"
+window_size = Vector2(820, 560)
+
+[node name="ActivityMenu" type="Control" parent="Ui" unique_id=1095892141 instance=ExtResource("19_cnfj1")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("9_8cfwa")
+script = ExtResource("20_e5lmf")
+title = "Activity"
+window_size = Vector2(600, 260)
+
+[node name="BuildingPanel" type="Control" parent="Ui" unique_id=1344125298 instance=ExtResource("21_a4x1c")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("9_8cfwa")
+script = ExtResource("22_5uf84")
+title = "Building"
+window_size = Vector2(1040, 680)
+
+[node name="NewProjectPanel" type="Control" parent="Ui" unique_id=1839964553 instance=ExtResource("23_qrjsj")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("9_8cfwa")
+script = ExtResource("24_bmapo")
+title = "New Project"
+window_size = Vector2(1060, 740)
+
+[node name="ReviewPanel" type="Control" parent="Ui" unique_id=1001878738 instance=ExtResource("25_wlj7l")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("9_8cfwa")
+script = ExtResource("26_5dg1o")
+title = "Reviews"
+window_size = Vector2(760, 600)
+
+[node name="AwardsPanel" type="Control" parent="Ui" unique_id=950601901 instance=ExtResource("27_67tws")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("9_8cfwa")
+script = ExtResource("28_3k2vk")
+title = "Awards"
+window_size = Vector2(820, 600)
+
+[node name="DebugPanel" type="Control" parent="Ui" unique_id=1540621771 instance=ExtResource("29_614b8")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("9_8cfwa")
+script = ExtResource("30_ekoup")
+title = "Debug Menu"
+window_size = Vector2(1080, 720)
+
+[node name="Fade" type="ColorRect" parent="Ui" unique_id=1377547650]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043137256, 0.06666667, 0.1254902, 0)
+
+[node name="FounderCreator" type="Control" parent="Ui" unique_id=2015247948 instance=ExtResource("31_1yfyv")]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("9_8cfwa")
+script = ExtResource("32_tqt55")
+
+[node name="MainMenu" parent="Ui" instance=ExtResource("33_main")]
+unique_name_in_owner = true
+
+[node name="PauseMenu" parent="Ui" instance=ExtResource("34_pause")]
+unique_name_in_owner = true
+
+[node name="LoadingScreen" parent="Ui" instance=ExtResource("35_loading")]
+unique_name_in_owner = true

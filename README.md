@@ -10,8 +10,6 @@ Silicon Paper é um RPG de negócios e simulador de vida no mundo da tecnologia,
 
 Os textos do jogo estão em inglês. O projeto está em desenvolvimento.
 
-> **Estado atual:** a interface principal está sendo refeita e ainda falta neste repositório, junto com a cena inicial. Até ela chegar, o projeto abre no editor, mas o jogo não inicia.
-
 ## O que dá para fazer
 
 - **Viver como fundador:** cuide de energia, foco e estresse, evolua habilidades, converse com os moradores e aceite contratos.

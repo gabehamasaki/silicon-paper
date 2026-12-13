@@ -1,0 +1,271 @@
+class_name ExplorationHud
+extends Control
+## Always-visible overlay of the world: the strip on top, running jobs, prompts, news and the phone.
+
+signal company_os_requested
+signal travel_requested
+
+const TOAST_SECONDS: float = 4.5
+const MAX_TOASTS: int = 4
+const TOAST_WIDTH: float = 320.0
+## A full stack of news has to end above the phone.
+const TOAST_TITLE_LINES: int = 2
+const TOAST_TEXT_LINES: int = 4
+const MARGIN: float = 18.0
+const ACTIVITY_WIDTH: float = 440.0
+const HINT_OUTLINE: int = 6
+const HINT_OUTLINE_COLOR: Color = Color("#0B1120")
+const CONTRACT_COLOR: Color = Color("#10B981")
+const JOB_GAP: int = 8
+const SEVERITY_COLORS: Dictionary = {
+	GameSession.SEVERITY_INFO: "#38BDF8",
+	GameSession.SEVERITY_SUCCESS: "#10B981",
+	GameSession.SEVERITY_WARNING: "#F59E0B",
+	GameSession.SEVERITY_DANGER: "#F43F5E",
+}
+const ACTIVITY_LABELS: Dictionary = {
+	ActivityData.WORK: "Working",
+	ActivityData.SLEEP: "Sleeping",
+	ActivityData.RELAX: "Relaxing",
+	ActivityData.ROUTINE: "Living your routine",
+}
+
+## Returns the screen position the prompt points at, usually right above the founder.
+var get_prompt_anchor: Callable
+
+var _top_bar: HudTopBar
+var _contract_tracker: HudTracker
+var _company_list: HudCompanyList
+var _prompt: HudPrompt
+var _activity_panel: PanelContainer
+var _activity_label: Label
+var _activity_bar: ProgressBar
+var _toasts: BoxContainer
+var _travel_dock: BoxContainer
+var _phone_dock: PhoneDock
+## Something changed since the last frame. Fast simulation changes things hundreds of times per frame.
+var _is_outdated: bool = false
+## The game whose news is on screen.
+var _session_id: int = 0
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_top_bar = HudTopBar.new()
+	add_child(_top_bar)
+	_top_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_build_trackers()
+	_build_toasts()
+	_build_docks()
+	_build_activity()
+	_prompt = HudPrompt.new()
+	add_child(_prompt)
+	resized.connect(_fit_jobs)
+	EventBus.minute_passed.connect(_on_minute_passed)
+	EventBus.cash_changed.connect(_on_cash_changed)
+	EventBus.founder_vitals_changed.connect(_on_vitals_changed)
+	EventBus.simulation_speed_changed.connect(_top_bar.show_speed)
+	EventBus.market_alert_posted.connect(_show_toast)
+
+
+func _process(_delta: float) -> void:
+	if _is_outdated:
+		refresh()
+	if _prompt.visible:
+		_place_prompt()
+
+
+func refresh() -> void:
+	_is_outdated = false
+	var session: GameSession = GameSession.current
+	if session == null:
+		return
+	_forget_old_game()
+	_top_bar.show_founder(session.founder)
+	_top_bar.show_time(GameState.world_clock)
+	_top_bar.show_speed(SimulationClock.speed_multiplier)
+	_refresh_contract(session)
+	_refresh_companies(session.operations)
+	_refresh_activity(session)
+
+
+func set_location_name(location_name: String) -> void:
+	_top_bar.show_location(location_name)
+
+
+func set_dock_visible(is_dock_visible: bool) -> void:
+	_travel_dock.visible = is_dock_visible
+	_phone_dock.visible = is_dock_visible
+
+
+## An empty text hides the prompt.
+func set_prompt(text: String) -> void:
+	_prompt.show_text(text)
+	if _prompt.visible:
+		_place_prompt()
+
+
+func _place_prompt() -> void:
+	var anchor: Vector2 = size * 0.5
+	if get_prompt_anchor.is_valid():
+		anchor = get_prompt_anchor.call()
+	_prompt.point_at(anchor, Rect2(0.0, HudTopBar.HEIGHT, size.x, size.y - HudTopBar.HEIGHT))
+
+
+func _build_trackers() -> void:
+	var column: BoxContainer = UiFactory.box(true, JOB_GAP)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_contract_tracker = HudTracker.new("briefcase", CONTRACT_COLOR, &"HudEnergyBar")
+	_contract_tracker.hide()
+	column.add_child(_contract_tracker)
+	_company_list = HudCompanyList.new()
+	_company_list.hide()
+	column.add_child(_company_list)
+	_place(column, Control.PRESET_TOP_RIGHT, HudTopBar.HEIGHT)
+
+
+func _build_toasts() -> void:
+	_toasts = UiFactory.box(true, 8)
+	_toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_toasts.custom_minimum_size = Vector2(TOAST_WIDTH, 0.0)
+	_place(_toasts, Control.PRESET_TOP_LEFT, HudTopBar.HEIGHT)
+
+
+func _build_docks() -> void:
+	_travel_dock = UiFactory.box(false, 14)
+	_travel_dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var travel: HudKeyButton = HudKeyButton.new("M", "Travel")
+	travel.pressed.connect(travel_requested.emit)
+	_travel_dock.add_child(travel)
+	var hint: Label = UiFactory.label("WASD or click to walk")
+	# It lies right on the world, which can be bright.
+	hint.add_theme_constant_override("outline_size", HINT_OUTLINE)
+	hint.add_theme_color_override("font_outline_color", HINT_OUTLINE_COLOR)
+	_travel_dock.add_child(hint)
+	_place(_travel_dock, Control.PRESET_BOTTOM_LEFT)
+	_phone_dock = PhoneDock.new()
+	_phone_dock.pressed.connect(company_os_requested.emit)
+	_place(_phone_dock, Control.PRESET_BOTTOM_RIGHT, 0.0)
+	_phone_dock.offset_top += MARGIN
+	_phone_dock.offset_bottom += MARGIN
+
+
+func _build_activity() -> void:
+	_activity_panel = PanelContainer.new()
+	_activity_panel.theme_type_variation = &"HudCard"
+	_activity_panel.custom_minimum_size = Vector2(ACTIVITY_WIDTH, 0.0)
+	var row: BoxContainer = UiFactory.box(false, 12)
+	_activity_panel.add_child(row)
+	_activity_label = UiFactory.label("", &"StrongLabel")
+	row.add_child(_activity_label)
+	_activity_bar = UiFactory.progress_bar(&"HudFocusBar")
+	_activity_bar.max_value = 1.0
+	row.add_child(_activity_bar)
+	row.add_child(UiFactory.button("Stop", _on_stop_pressed))
+	_activity_panel.hide()
+	_place(_activity_panel, Control.PRESET_CENTER_BOTTOM)
+
+
+## Pins the control to a corner or edge. The inset keeps it clear of the strip on top.
+func _place(control: Control, preset: Control.LayoutPreset, top_inset: float = 0.0) -> void:
+	add_child(control)
+	control.set_anchors_and_offsets_preset(preset, Control.PRESET_MODE_MINSIZE, int(MARGIN))
+	control.offset_top += top_inset
+	control.offset_bottom += top_inset
+	control.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	if preset in [Control.PRESET_TOP_LEFT, Control.PRESET_BOTTOM_LEFT]:
+		control.grow_horizontal = Control.GROW_DIRECTION_END
+	elif preset in [Control.PRESET_TOP_RIGHT, Control.PRESET_BOTTOM_RIGHT]:
+		control.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	if preset in [Control.PRESET_BOTTOM_LEFT, Control.PRESET_BOTTOM_RIGHT, Control.PRESET_CENTER_BOTTOM]:
+		control.grow_vertical = Control.GROW_DIRECTION_BEGIN
+
+
+func _refresh_contract(session: GameSession) -> void:
+	var contract: FreelanceContract = session.freelance.active_contract
+	_contract_tracker.visible = contract != null
+	if contract != null:
+		_contract_tracker.show_job(contract.title, contract.get_progress_pct(), "%d%%, %dh left" % [
+			floori(contract.get_progress_pct()), floori(session.get_hours_until_deadline())
+		])
+
+
+func _refresh_companies(operations: CompanyOperations) -> void:
+	_company_list.show_companies(GameState.holding.companies, operations.company)
+	_fit_jobs()
+
+
+## The list of companies ends above the phone, whether the phone is out or not.
+func _fit_jobs() -> void:
+	var height: float = size.y - HudTopBar.HEIGHT - MARGIN * 2.0 - PhoneDock.DOCK_SIZE.y
+	if _contract_tracker.visible:
+		height -= _contract_tracker.get_combined_minimum_size().y + JOB_GAP
+	_company_list.available_height = height
+
+
+func _refresh_activity(session: GameSession) -> void:
+	_activity_panel.visible = session.activity != null
+	if session.activity != null:
+		_activity_label.text = ACTIVITY_LABELS[session.activity.kind]
+		_activity_bar.value = session.activity.get_progress()
+
+
+func _show_toast(severity: String, title: String, description: String) -> void:
+	_forget_old_game()
+	while _toasts.get_child_count() >= MAX_TOASTS:
+		var oldest: Node = _toasts.get_child(0)
+		_toasts.remove_child(oldest)
+		oldest.queue_free()
+	var color: Color = Color(str(SEVERITY_COLORS.get(severity, "#FFFFFF")))
+	_phone_dock.show_news(title, color)
+	var toast: PanelContainer = PanelContainer.new()
+	toast.theme_type_variation = &"HudCard"
+	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var column: BoxContainer = UiFactory.box(true, 2)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toast.add_child(column)
+	var title_label: Label = UiFactory.label(title, UiFactory.HEADING, true)
+	title_label.add_theme_color_override("font_color", color)
+	title_label.max_lines_visible = TOAST_TITLE_LINES
+	title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	column.add_child(title_label)
+	var description_label: Label = UiFactory.label(description, UiFactory.MUTED, true)
+	description_label.max_lines_visible = TOAST_TEXT_LINES
+	description_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	column.add_child(description_label)
+	_toasts.add_child(toast)
+	var tween: Tween = toast.create_tween()
+	tween.tween_interval(TOAST_SECONDS)
+	tween.tween_property(toast, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(toast.queue_free)
+
+
+func _on_stop_pressed() -> void:
+	GameSession.current.stop_activity()
+	refresh()
+
+
+## News of one game has no place in the next one.
+func _forget_old_game() -> void:
+	var session_id: int = GameSession.current.get_instance_id() if GameSession.current != null else 0
+	if session_id == _session_id:
+		return
+	_session_id = session_id
+	UiFactory.clear(_toasts)
+	_company_list.clear()
+	_phone_dock.clear_news()
+
+
+func _on_minute_passed(_total_minutes: int) -> void:
+	_is_outdated = true
+
+
+func _on_vitals_changed(_energy: float, _focus: float, _stress: float) -> void:
+	_is_outdated = true
+
+
+func _on_cash_changed(entity_id: String, _new_cash: float, delta: float, _reason: String) -> void:
+	_is_outdated = true
+	if entity_id == GameSession.FOUNDER_ENTITY_ID and is_visible_in_tree():
+		_top_bar.flash_cash(delta > 0.0)

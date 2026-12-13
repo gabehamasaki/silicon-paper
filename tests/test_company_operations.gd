@@ -84,3 +84,50 @@ func test_bankruptcy_spares_the_founder() -> bool:
 	check(_session.founder.personal_cash > 100000.0, "Personal money is untouched")
 	check_equal(GameState.real_estate.get_floor(LOFT, 0).ownership, FloorSlot.Ownership.VACANT, "Floor is free again")
 	return true
+
+
+func test_projects_remember_their_sales_and_costs() -> bool:
+	_ops.found_company("Studio", "games", 100000.0)
+	_ops.rent_floor(LOFT, 0)
+	var draft: Dictionary = _ops.projects.create_draft("games")
+	var setup_cost: float = _ops.get_upfront_cost(draft)
+	_ops.start_project(draft)
+	var project: ProjectData = _ops.get_active_project()
+	check_equal(project.spent_total, setup_cost, "The setup is booked")
+	SimulationClock.advance_minutes(1440)
+	check(is_equal_approx(project.spent_total - setup_cost, _ops.get_monthly_costs() / 30.0), "A day of rent belongs to the project in production")
+	var campaign_id: String = _ops.projects.get_campaigns()[0]["campaign_id"]
+	var spent_before: float = project.spent_total
+	check(_ops.run_campaign(project.project_id, campaign_id), "A campaign runs")
+	check(is_equal_approx(project.spent_total - spent_before, _ops.projects.get_campaign_cost(project, campaign_id)), "And is booked")
+	_ops.projects.launch(_ops.company, project, 80.0, 0)
+	var spent_at_launch: float = project.spent_total
+	SimulationClock.advance_minutes(10 * 1440)
+	var chart: Dictionary = DataLoader.get_section("project_rules", "sales_chart")
+	check_equal(project.sales_history.size(), 2, "Ten days are a full week and a running one")
+	check_equal(project.sales_period_days, 10 - int(chart["days_per_period"]), "Days of the running week")
+	check(is_equal_approx(project.sales_history[0] + project.sales_history[1], project.revenue_total), "The chart adds up to the income")
+	check_equal(project.spent_total, spent_at_launch, "A finished game costs nothing more")
+	var copy: ProjectData = ProjectData.new()
+	SaveCodec.restore(copy, SaveCodec.capture(project))
+	check_equal(copy.sales_history, project.sales_history, "A save keeps the chart")
+	check_equal(copy.get_profit(), project.get_profit(), "And the profit")
+	for _day: int in int(chart["days_per_period"]) * (int(chart["periods_kept"]) + 2):
+		_ops.projects.tick_live_day(project)
+	check_equal(project.sales_history.size(), int(chart["periods_kept"]), "Old weeks leave the chart")
+	return true
+
+
+func test_products_share_the_hosting_bill() -> bool:
+	var company: CompanyData = CompanyData.create("cloudy", "Cloudy", "saas", 0.0)
+	for subscribers: float in [1000.0, 3000.0]:
+		var project: ProjectData = ProjectData.new()
+		project.vertical_id = "saas"
+		project.scope = "mvp"
+		project.subscribers = subscribers
+		company.launched_products.append(project)
+	var products: Array[ProjectData] = company.launched_products
+	_ops._book_hosting(company, 400.0)
+	check_equal(products[0].spent_total, 100.0, "The small one pays a quarter")
+	check_equal(products[1].spent_total, 300.0, "The big one pays the rest")
+	return true
