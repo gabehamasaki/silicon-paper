@@ -41,6 +41,9 @@ var build_grid: BuildGrid3D
 
 var _grid_size: Vector2i = Vector2i(10, 10)
 var _staff_root: Node3D = Node3D.new()
+var _crew: OfficeCrew = OfficeCrew.new()
+var _area_view: AreaView3D = AreaView3D.new()
+var _was_open: bool = false
 var _tenant_sign: Label3D = Label3D.new()
 ## Describes who sits where, so actors are only rebuilt when something changed.
 var _seating_key: String = ""
@@ -82,12 +85,20 @@ func _ready() -> void:
 	build_grid.name = "BuildGrid3D"
 	add_child(build_grid)
 	build_grid.setup(building_id, floor_index)
-	build_grid.layout_changed.connect(refresh_staff)
+	build_grid.layout_changed.connect(_on_layout_changed)
+	build_grid.active_changed.connect(_area_view.set_building)
+	_area_view.name = "Areas"
+	add_child(_area_view)
 	_staff_root.name = "Staff"
 	add_child(_staff_root)
+	_crew.name = "Crew"
+	add_child(_crew)
+	_crew.setup(building_id, floor_index, build_grid.get_walls())
+	_was_open = GameSession.current.operations.is_office_hour(GameState.world_clock.hour)
+	GameSession.current.operations.offices.routine_stepped.connect(_area_view.refresh_status)
 	EventBus.project_started.connect(_on_project_started)
 	EventBus.real_estate_changed.connect(_on_real_estate_changed)
-	refresh_staff()
+	_on_layout_changed()
 	_build_tenant_sign()
 	_build_terminal()
 
@@ -105,10 +116,18 @@ func refresh_staff() -> void:
 	var operations: CompanyOperations = GameSession.current.operations
 	var is_open: bool = operations.is_office_hour(GameState.world_clock.hour)
 	var seating: Array[Dictionary] = operations.get_seating(building_id, floor_index)
-	var key: String = _describe_seating(seating, is_open, operations.get_active_project() != null)
+	var tenant: CompanyData = GameState.holding.get_company(operations.get_floor_tenant(building_id, floor_index))
+	var is_busy: bool = tenant != null and operations.get_active_project(tenant) != null
+	var key: String = _describe_seating(seating, is_open, is_busy)
 	if key == _seating_key:
 		return
 	_seating_key = key
+	# People only walk in and out when somebody watches them do it.
+	var is_arriving: bool = is_open and not _was_open
+	if _was_open and not is_open:
+		_crew.send_home()
+	_was_open = is_open
+	_crew.clear()
 	_crowd_count = 0
 	for child: Node in _staff_root.get_children():
 		_staff_root.remove_child(child)
@@ -123,10 +142,13 @@ func refresh_staff() -> void:
 		if seat["employee"] == null:
 			_add_free_desk(position_seated, is_facing_left)
 		elif is_open and faces.size() < face_limit:
-			faces.append(_add_employee(seat["employee"], position_seated, is_facing_left, operations.get_active_project() != null))
+			var actor: BaseActor3D = _add_employee(seat["employee"], position_seated, is_facing_left, is_busy)
+			faces.append(actor)
+			_crew.add_person(actor, seat["post"], position_seated, is_facing_left, is_arriving)
 		elif is_open:
 			_crowd_count += 1
-			_add_double(faces[_crowd_count % faces.size()], position_seated, is_facing_left)
+			var double: Sprite3D = _add_double(faces[_crowd_count % faces.size()], position_seated, is_facing_left)
+			_crew.add_person(double, seat["post"], position_seated, is_facing_left, is_arriving)
 
 
 ## Everybody has a face of their own until the floor is run by departments.
@@ -139,7 +161,8 @@ func _get_face_limit(seating: Array[Dictionary]) -> int:
 
 
 func _describe_seating(seating: Array[Dictionary], is_open: bool, is_busy: bool) -> String:
-	var parts: PackedStringArray = [str(is_open), str(is_busy)]
+	var revision: int = GameState.real_estate.get_floor(building_id, floor_index).get_revision()
+	var parts: PackedStringArray = [str(is_open), str(is_busy), str(revision)]
 	for seat: Dictionary in seating:
 		var employee: EmployeeData = seat["employee"]
 		parts.append("%s %s" % [seat["item"], employee.employee_id if employee != null else ""])
@@ -166,16 +189,20 @@ func _add_employee(employee: EmployeeData, seat_position: Vector3, is_facing_lef
 	actor.appearance = employee.appearance
 	actor.resting_animation = &"typing" if is_busy else &"idle"
 	actor.position = seat_position
+	actor.collision_layer = 0
 	_staff_root.add_child(actor)
+	# They follow the paths of the floor plan, see OfficeCrew.
+	actor.set_physics_process(false)
 	actor.set_facing_left(is_facing_left)
 	return actor
 
 
-func _add_double(original: BaseActor3D, seat_position: Vector3, is_facing_left: bool) -> void:
+func _add_double(original: BaseActor3D, seat_position: Vector3, is_facing_left: bool) -> Sprite3D:
 	var double: Sprite3D = original.create_double()
 	double.flip_h = is_facing_left
 	double.position = seat_position
 	_staff_root.add_child(double)
+	return double
 
 
 func _build_room() -> void:
@@ -299,6 +326,25 @@ func _on_hour_passed(hour: int, day: int) -> void:
 		refresh_staff()
 
 
+## Walls, areas or furniture are different now.
+func _on_layout_changed() -> void:
+	refresh_staff()
+	_area_view.rebuild(GameSession.current.operations.offices.get_office(building_id, floor_index))
+	_crew.rebuild_rest_spots()
+
+
+## The founder, who gets to read what the person next to them is doing.
+func set_visitor(visitor: Node3D) -> void:
+	_crew.visitor = visitor
+
+
+## True when furniture or walls leave no way from the position to the elevator.
+func is_stuck_at(world_position: Vector3) -> bool:
+	var local: Vector3 = to_local(world_position) + Vector3(_grid_size.x, 0.0, _grid_size.y) * 0.5
+	var plan: FloorPlan = GameSession.current.operations.offices.get_office(building_id, floor_index).plan
+	return not plan.is_clear(Vector2i(floori(local.x), floori(local.z)))
+
+
 func _on_project_started(_company_id: String, _project_id: String) -> void:
 	refresh_staff()
 
@@ -309,5 +355,5 @@ func _on_real_estate_changed(changed_building_id: String, changed_floor_index: i
 		_update_tenant_sign()
 		_update_terminal()
 		build_grid.refresh()
-		refresh_staff()
+		_on_layout_changed()
 

@@ -82,11 +82,13 @@ func get_salary_due(department: DepartmentData, days_elapsed: int, day_number: i
 	return maxf(roundf(total / _days_per_month), 0.0)
 
 
-## Moves the mood of every department for one day and returns how many people left.
-func tick_day(company: CompanyData, morale_target: float, day_number: int) -> int:
+## Moves the mood of every department for one day and returns how many people left. morale_losses maps
+## a role id to what strain takes from the target.
+func tick_day(company: CompanyData, morale_target: float, day_number: int, morale_losses: Dictionary = {}) -> int:
 	var left: int = 0
 	for department: DepartmentData in company.departments.duplicate():
-		department.morale = _staff.drift_morale(department.morale, morale_target)
+		var own_target: float = maxf(morale_target - float(morale_losses.get(department.role_id, 0.0)), 0.0)
+		department.morale = _staff.drift_morale(department.morale, own_target)
 		for joined_day: int in department.recent_joins.keys():
 			if day_number - joined_day > _days_per_month:
 				department.recent_joins.erase(joined_day)

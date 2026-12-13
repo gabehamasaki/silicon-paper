@@ -2,10 +2,74 @@
   "schema_version": 1,
   "max_office_comfort": 35.0,
   "max_productivity_bonus": 0.3,
+  "categories": [
+    { "category_id": "walls", "label": "Walls" },
+    { "category_id": "doors", "label": "Doors" },
+    { "category_id": "areas", "label": "Areas" },
+    { "category_id": "desks", "label": "Desks" },
+    { "category_id": "break", "label": "Break" },
+    { "category_id": "equipment", "label": "Equipment" },
+    { "category_id": "servers", "label": "Servers" },
+    { "category_id": "decor", "label": "Decor" },
+    { "category_id": "trophies", "label": "Trophies" }
+  ],
+  "structures": [
+    {
+      "item_id": "wall_drywall", "name": "Drywall", "description": "Holds up posters and secrets.", "price": 60, "kind": "wall", "encloses": true, "provisional": true,
+      "category": "walls",
+      "parts": [
+        { "size": [1.0, 1.0, 0.1], "position": [0, 0.5, 0], "color": "#E2E8F0" },
+        { "size": [1.0, 0.06, 0.14], "position": [0, 1.03, 0], "color": "#94A3B8" }
+      ]
+    },
+    {
+      "item_id": "wall_brick", "name": "Brick Wall", "description": "Looks like money. Costs like it too.", "price": 110, "kind": "wall", "encloses": true, "provisional": true,
+      "category": "walls",
+      "parts": [
+        { "size": [1.0, 1.0, 0.14], "position": [0, 0.5, 0], "color": "#A0522D" },
+        { "size": [1.0, 0.06, 0.18], "position": [0, 1.03, 0], "color": "#E2C9A1" }
+      ]
+    },
+    {
+      "item_id": "wall_glass", "name": "Glass Wall", "description": "Full transparency. Management loves it.", "price": 150, "kind": "wall", "encloses": true, "provisional": true,
+      "category": "walls",
+      "parts": [
+        { "size": [1.0, 0.12, 0.1], "position": [0, 0.06, 0], "color": "#334155" },
+        { "size": [1.0, 0.82, 0.04], "position": [0, 0.55, 0], "color": "#A5D8F5" },
+        { "size": [1.0, 0.06, 0.1], "position": [0, 1.0, 0], "color": "#334155" }
+      ]
+    },
+    {
+      "item_id": "wall_divider", "name": "Low Divider", "description": "Marks a border. Stops no noise at all.", "price": 35, "kind": "wall", "encloses": false, "provisional": true,
+      "category": "walls",
+      "parts": [
+        { "size": [1.0, 0.7, 0.06], "position": [0, 0.35, 0], "color": "#38668F" },
+        { "size": [1.0, 0.04, 0.1], "position": [0, 0.72, 0], "color": "#94A3B8" }
+      ]
+    },
+    {
+      "item_id": "door_wood", "name": "Wooden Door", "description": "Opens for everybody. Creaks for some.", "price": 220, "kind": "door", "encloses": true, "provisional": true,
+      "category": "doors",
+      "parts": [
+        { "size": [0.08, 1.15, 0.16], "position": [-0.46, 0.58, 0], "color": "#5B3A29" },
+        { "size": [0.08, 1.15, 0.16], "position": [0.46, 0.58, 0], "color": "#5B3A29" },
+        { "size": [0.82, 1.05, 0.06], "position": [0, 0.53, 0], "color": "#B4875B", "is_leaf": true }
+      ]
+    },
+    {
+      "item_id": "door_glass", "name": "Glass Door", "description": "Please push. No, the other way.", "price": 380, "kind": "door", "encloses": true, "provisional": true,
+      "category": "doors",
+      "parts": [
+        { "size": [0.08, 1.15, 0.14], "position": [-0.46, 0.58, 0], "color": "#334155" },
+        { "size": [0.08, 1.15, 0.14], "position": [0.46, 0.58, 0], "color": "#334155" },
+        { "size": [0.82, 1.05, 0.04], "position": [0, 0.53, 0], "color": "#A5D8F5", "is_leaf": true }
+      ]
+    }
+  ],
   "items": [
     {
       "item_id": "desk_basic", "name": "Flatpack Workstation", "description": "One seat. Two screws left over.", "price": 450, "footprint": [2, 2],
-      "workstations": 1, "comfort": 0, "productivity": 0.0,
+      "category": "desks", "workstations": 1, "comfort": 0, "productivity": 0.0,
       "parts": [
         { "size": [0.8, 0.06, 1.7], "position": [0.45, 0.95, 0], "color": "#E2C9A1" },
         { "size": [0.7, 0.92, 0.06], "position": [0.45, 0.46, -0.78], "color": "#334155" },
@@ -17,7 +81,7 @@
     },
     {
       "item_id": "desk_pro", "name": "Standing Desk Pro", "description": "Goes up. Nobody has seen it come down.", "price": 1900, "footprint": [2, 2],
-      "workstations": 1, "comfort": 1.5, "productivity": 0.02,
+      "category": "desks", "workstations": 1, "comfort": 1.5, "productivity": 0.02,
       "parts": [
         { "size": [0.85, 0.06, 1.8], "position": [0.45, 1.0, 0], "color": "#F8FAFC" },
         { "size": [0.12, 0.98, 0.12], "position": [0.5, 0.49, -0.6], "color": "#64748B" },
@@ -30,7 +94,7 @@
     },
     {
       "item_id": "plant_fern", "name": "Very Real Fern", "description": "Photosynthesizes morale.", "price": 90, "footprint": [1, 1],
-      "workstations": 0, "comfort": 1.5, "productivity": 0.0,
+      "category": "decor", "workstations": 0, "comfort": 1.5, "productivity": 0.0,
       "parts": [
         { "size": [0.42, 0.4, 0.42], "position": [0, 0.2, 0], "color": "#E2E8F0" },
         { "shape": "sphere", "size": [0.75, 0.75, 0.75], "position": [0, 0.75, 0], "color": "#2F7D4F" },
@@ -39,7 +103,7 @@
     },
     {
       "item_id": "coffee_station", "name": "Coffee Station", "description": "Converts beans into commits.", "price": 1200, "footprint": [2, 1],
-      "workstations": 0, "comfort": 4, "productivity": 0.04,
+      "category": "break", "needs": { "food": 45 }, "spots": 2, "workstations": 0, "comfort": 4, "productivity": 0.04,
       "parts": [
         { "size": [1.8, 0.9, 0.7], "position": [0, 0.45, 0], "color": "#5B3A29" },
         { "size": [1.9, 0.06, 0.8], "position": [0, 0.93, 0], "color": "#F2E4D0" },
@@ -51,7 +115,7 @@
     },
     {
       "item_id": "lounge_sofa", "name": "Lounge Sofa", "description": "For alignment. And naps.", "price": 800, "footprint": [2, 1],
-      "workstations": 0, "comfort": 5, "productivity": 0.0,
+      "category": "break", "needs": { "energy": 48 }, "spots": 2, "workstations": 0, "comfort": 5, "productivity": 0.0,
       "parts": [
         { "size": [1.8, 0.42, 0.8], "position": [0, 0.24, 0], "color": "#C2566B" },
         { "size": [1.8, 0.55, 0.2], "position": [0, 0.7, -0.3], "color": "#A94459" },
@@ -61,7 +125,7 @@
     },
     {
       "item_id": "whiteboard", "name": "Whiteboard", "description": "DO NOT ERASE, since 2019.", "price": 260, "footprint": [2, 1],
-      "workstations": 0, "comfort": 0, "productivity": 0.03,
+      "category": "equipment", "boosts": { "development": 0.03, "research": 0.03 }, "workstations": 0, "comfort": 0, "productivity": 0.03,
       "parts": [
         { "size": [1.8, 1.1, 0.06], "position": [0, 1.35, 0], "color": "#F8FAFC" },
         { "size": [1.9, 0.05, 0.1], "position": [0, 0.78, 0.02], "color": "#94A3B8" },
@@ -74,7 +138,7 @@
     },
     {
       "item_id": "meeting_table", "name": "Meeting Table", "description": "This could have been a smaller table.", "price": 1500, "footprint": [3, 2],
-      "workstations": 0, "comfort": 1, "productivity": 0.05,
+      "category": "equipment", "boosts": { "development": 0.04, "creative": 0.04, "marketing": 0.04 }, "workstations": 0, "comfort": 1, "productivity": 0.05,
       "parts": [
         { "size": [2.3, 0.08, 1.1], "position": [0, 0.8, 0], "color": "#8A6142" },
         { "size": [0.12, 0.78, 0.8], "position": [-0.8, 0.39, 0], "color": "#334155" },
@@ -87,7 +151,7 @@
     },
     {
       "item_id": "arcade_cabinet", "name": "Arcade Cabinet", "description": "Market research.", "price": 2400, "footprint": [1, 1],
-      "workstations": 0, "comfort": 7, "productivity": -0.01,
+      "category": "break", "needs": { "fun": 60 }, "spots": 1, "boosts": { "testing": 0.03 }, "workstations": 0, "comfort": 7, "productivity": -0.01,
       "parts": [
         { "size": [0.75, 1.7, 0.65], "position": [0, 0.85, -0.05], "color": "#4C1D95" },
         { "size": [0.55, 0.42, 0.02], "position": [0, 1.25, 0.29], "color": "#38BDF8", "glow": 1.2 },
@@ -97,7 +161,7 @@
     },
     {
       "item_id": "server_rack", "name": "Small Server Rack", "description": "Warm, loud, trusted with everything.", "price": 5200, "footprint": [1, 1],
-      "compute": 120, "power_kw": 6, "workstations": 0, "comfort": -1, "productivity": 0.06,
+      "compute": 120, "power_kw": 6, "category": "servers", "workstations": 0, "comfort": -1, "productivity": 0.06,
       "parts": [
         { "size": [0.7, 1.9, 0.8], "position": [0, 0.95, 0], "color": "#111827" },
         { "size": [0.6, 0.04, 0.02], "position": [0, 0.5, 0.41], "color": "#10B981", "glow": 2.0 },
@@ -108,7 +172,7 @@
     },
     {
       "item_id": "server_rack_large", "name": "Full Server Cabinet", "description": "Forty-two units of blinking confidence.", "price": 18000, "footprint": [1, 2],
-      "compute": 450, "power_kw": 10, "workstations": 0, "comfort": -1.5, "productivity": 0.0,
+      "compute": 450, "power_kw": 10, "category": "servers", "workstations": 0, "comfort": -1.5, "productivity": 0.0,
       "parts": [
         { "size": [0.85, 2.1, 1.7], "position": [0, 1.05, 0], "color": "#0B1120" },
         { "size": [0.02, 1.8, 0.7], "position": [0.43, 1.05, -0.4], "color": "#1E293B" },
@@ -120,7 +184,7 @@
     },
     {
       "item_id": "gpu_rack", "name": "Gvidia TensorCore T200 Rack", "description": "Turns electricity into opinions.", "price": 38000, "footprint": [1, 2],
-      "compute": 900, "power_kw": 14, "workstations": 0, "comfort": -2, "productivity": 0.0,
+      "compute": 900, "power_kw": 14, "category": "servers", "workstations": 0, "comfort": -2, "productivity": 0.0,
       "parts": [
         { "size": [0.85, 2.2, 1.7], "position": [0, 1.1, 0], "color": "#14231A" },
         { "size": [0.03, 0.3, 1.4], "position": [0.43, 0.6, 0], "color": "#10B981", "glow": 1.4 },
@@ -130,7 +194,7 @@
     },
     {
       "item_id": "rnd_lab", "name": "Corporate R&D Lab", "description": "Only works at the Holding HQ. Do not touch the orb.", "price": 60000, "requires_hq": true, "footprint": [3, 2],
-      "workstations": 0, "comfort": 1, "productivity": 0.0,
+      "category": "equipment", "workstations": 0, "comfort": 1, "productivity": 0.0,
       "parts": [
         { "size": [2.7, 0.9, 1.2], "position": [0, 0.45, -0.2], "color": "#E2E8F0" },
         { "size": [2.8, 0.06, 1.3], "position": [0, 0.93, -0.2], "color": "#38668F" },
@@ -141,7 +205,7 @@
     },
     {
       "item_id": "trophy_goty_gold", "name": "GOTY Trophy", "description": "Heavy. Worth it.", "price": 0, "is_trophy": true, "footprint": [1, 1],
-      "workstations": 0, "comfort": 6, "productivity": 0.03,
+      "category": "trophies", "workstations": 0, "comfort": 6, "productivity": 0.03,
       "parts": [
         { "size": [0.55, 0.9, 0.55], "position": [0, 0.45, 0], "color": "#1E293B" },
         { "size": [0.26, 0.1, 0.26], "position": [0, 0.95, 0], "color": "#78350F" },
@@ -151,7 +215,7 @@
     },
     {
       "item_id": "trophy_indie_silver", "name": "Best Indie Trophy", "description": "Silver, like the laptop it was made on.", "price": 0, "is_trophy": true, "footprint": [1, 1],
-      "workstations": 0, "comfort": 5, "productivity": 0.02,
+      "category": "trophies", "workstations": 0, "comfort": 5, "productivity": 0.02,
       "parts": [
         { "size": [0.55, 0.9, 0.55], "position": [0, 0.45, 0], "color": "#1E293B" },
         { "size": [0.26, 0.1, 0.26], "position": [0, 0.95, 0], "color": "#334155" },
@@ -161,7 +225,7 @@
     },
     {
       "item_id": "trophy_tech_prism", "name": "Tech & Graphics Prism", "description": "Refracts envy.", "price": 0, "is_trophy": true, "footprint": [1, 1],
-      "workstations": 0, "comfort": 4, "productivity": 0.03,
+      "category": "trophies", "workstations": 0, "comfort": 4, "productivity": 0.03,
       "parts": [
         { "size": [0.55, 0.9, 0.55], "position": [0, 0.45, 0], "color": "#1E293B" },
         { "size": [0.2, 0.6, 0.2], "position": [0, 1.2, 0], "color": "#38BDF8", "glow": 0.9 }
@@ -169,7 +233,7 @@
     },
     {
       "item_id": "trophy_tech_crystal", "name": "Breakthrough Crystal", "description": "Nobody knows what it does either.", "price": 0, "is_trophy": true, "footprint": [1, 1],
-      "workstations": 0, "comfort": 5, "productivity": 0.03,
+      "category": "trophies", "workstations": 0, "comfort": 5, "productivity": 0.03,
       "parts": [
         { "size": [0.55, 0.9, 0.55], "position": [0, 0.45, 0], "color": "#1E293B" },
         { "shape": "sphere", "size": [0.4, 0.55, 0.4], "position": [0, 1.2, 0], "color": "#A78BFA", "glow": 0.9 }
@@ -177,11 +241,288 @@
     },
     {
       "item_id": "trophy_golden_bug", "name": "Golden Bug", "description": "Displayed near the bathroom.", "price": 0, "is_trophy": true, "footprint": [1, 1],
-      "workstations": 0, "comfort": -2, "productivity": 0.02,
+      "category": "trophies", "workstations": 0, "comfort": -2, "productivity": 0.02,
       "parts": [
         { "size": [0.55, 0.9, 0.55], "position": [0, 0.45, 0], "color": "#1E293B" },
         { "shape": "sphere", "size": [0.5, 0.26, 0.32], "position": [0, 1.08, 0], "color": "#D97706", "glow": 0.5 },
         { "shape": "sphere", "size": [0.2, 0.2, 0.2], "position": [0.28, 1.1, 0], "color": "#92400E" }
+      ]
+    },
+    {
+      "item_id": "beanbag", "name": "Beanbag", "description": "Easy to sit down on. Nobody has documented getting up.", "price": 140, "footprint": [1, 1], "provisional": true,
+      "category": "break", "needs": { "energy": 36 }, "spots": 1, "workstations": 0, "comfort": 1, "productivity": 0.0,
+      "parts": [
+        { "shape": "sphere", "size": [0.85, 0.5, 0.85], "position": [0, 0.25, 0], "color": "#F97316" },
+        { "shape": "sphere", "size": [0.6, 0.55, 0.45], "position": [0, 0.5, -0.2], "color": "#EA580C" }
+      ]
+    },
+    {
+      "item_id": "nap_pod", "name": "Nap Pod", "description": "Horizontal meeting room for one.", "price": 3800, "footprint": [2, 1], 
+      "category": "break", "needs": { "energy": 80 }, "spots": 1, "workstations": 0, "comfort": 4, "productivity": 0.0,
+      "parts": [
+        { "size": [1.8, 0.35, 0.85], "position": [0, 0.25, 0], "color": "#E2E8F0" },
+        { "size": [1.6, 0.12, 0.7], "position": [0, 0.48, 0], "color": "#38668F" },
+        { "size": [0.7, 0.75, 0.9], "position": [-0.6, 0.75, 0], "color": "#CBD5E1" },
+        { "size": [0.04, 0.1, 0.6], "position": [-0.24, 0.95, 0], "color": "#5EEAD4", "glow": 1.2 }
+      ]
+    },
+    {
+      "item_id": "water_cooler", "name": "Water Cooler", "description": "The original social network.", "price": 220, "footprint": [1, 1], 
+      "category": "break", "needs": { "food": 32 }, "spots": 1, "workstations": 0, "comfort": 1, "productivity": 0.0,
+      "parts": [
+        { "size": [0.42, 0.95, 0.42], "position": [0, 0.48, 0], "color": "#F1F5F9" },
+        { "shape": "sphere", "size": [0.38, 0.5, 0.38], "position": [0, 1.2, 0], "color": "#7DD3FC" },
+        { "size": [0.2, 0.06, 0.06], "position": [0, 0.75, 0.23], "color": "#38BDF8" }
+      ]
+    },
+    {
+      "item_id": "snack_machine", "name": "Snack Machine", "description": "Accepts cards, coins and gentle kicks.", "price": 900, "footprint": [1, 1], 
+      "category": "break", "needs": { "food": 48 }, "spots": 1, "workstations": 0, "comfort": 2, "productivity": 0.0,
+      "parts": [
+        { "size": [0.85, 1.85, 0.75], "position": [0, 0.93, 0], "color": "#B91C1C" },
+        { "size": [0.5, 1.1, 0.02], "position": [-0.12, 1.15, 0.38], "color": "#FDE68A", "glow": 0.8 },
+        { "size": [0.16, 0.3, 0.02], "position": [0.28, 1.2, 0.38], "color": "#0F172A" }
+      ]
+    },
+    {
+      "item_id": "lunch_table", "name": "Lunch Table", "description": "Four seats and one forgotten salad.", "price": 650, "footprint": [2, 2], 
+      "category": "break", "needs": { "food": 60 }, "spots": 4, "workstations": 0, "comfort": 2, "productivity": 0.0,
+      "parts": [
+        { "size": [1.2, 0.07, 1.2], "position": [0, 0.76, 0], "color": "#E2C9A1" },
+        { "size": [0.14, 0.74, 0.14], "position": [0, 0.37, 0], "color": "#334155" },
+        { "size": [0.36, 0.45, 0.36], "position": [-0.78, 0.23, 0], "color": "#38668F" },
+        { "size": [0.36, 0.45, 0.36], "position": [0.78, 0.23, 0], "color": "#38668F" },
+        { "size": [0.36, 0.45, 0.36], "position": [0, 0.23, -0.78], "color": "#C2566B" },
+        { "size": [0.36, 0.45, 0.36], "position": [0, 0.23, 0.78], "color": "#C2566B" }
+      ]
+    },
+    {
+      "item_id": "foosball_table", "name": "Foosball Table", "description": "Where the org chart is really decided.", "price": 1100, "footprint": [2, 1], 
+      "category": "break", "needs": { "fun": 52 }, "spots": 2, "workstations": 0, "comfort": 4, "productivity": 0.0,
+      "parts": [
+        { "size": [1.5, 0.25, 0.8], "position": [0, 0.8, 0], "color": "#5B3A29" },
+        { "size": [1.35, 0.02, 0.65], "position": [0, 0.94, 0], "color": "#2F7D4F" },
+        { "size": [0.1, 0.7, 0.1], "position": [-0.62, 0.35, 0], "color": "#334155" },
+        { "size": [0.1, 0.7, 0.1], "position": [0.62, 0.35, 0], "color": "#334155" },
+        { "size": [0.04, 0.04, 1.0], "position": [-0.3, 1.0, 0], "color": "#CBD5E1" },
+        { "size": [0.04, 0.04, 1.0], "position": [0.3, 1.0, 0], "color": "#CBD5E1" }
+      ]
+    },
+    {
+      "item_id": "dart_board", "name": "Dart Board", "description": "Estimates are decided here.", "price": 160, "footprint": [1, 1], "provisional": true,
+      "category": "break", "needs": { "fun": 38 }, "spots": 1, "workstations": 0, "comfort": 1, "productivity": 0.0,
+      "parts": [
+        { "size": [0.08, 1.5, 0.08], "position": [0, 0.75, -0.2], "color": "#334155" },
+        { "size": [0.5, 0.05, 0.4], "position": [0, 0.03, -0.1], "color": "#334155" },
+        { "shape": "sphere", "size": [0.6, 0.6, 0.1], "position": [0, 1.5, -0.12], "color": "#B91C1C" },
+        { "shape": "sphere", "size": [0.2, 0.2, 0.12], "position": [0, 1.5, -0.1], "color": "#F8FAFC" }
+      ]
+    },
+    {
+      "item_id": "drawing_board", "name": "Drawing Board", "description": "Everything goes back to it.", "price": 420, "footprint": [1, 1], "provisional": true,
+      "category": "equipment", "boosts": { "creative": 0.04 }, "workstations": 0, "comfort": 0.5, "productivity": 0.0,
+      "parts": [
+        { "size": [0.8, 0.9, 0.05], "position": [0, 1.15, 0], "color": "#F8FAFC" },
+        { "size": [0.06, 1.3, 0.3], "position": [-0.3, 0.65, 0], "color": "#8A6142" },
+        { "size": [0.06, 1.3, 0.3], "position": [0.3, 0.65, 0], "color": "#8A6142" },
+        { "size": [0.4, 0.3, 0.01], "position": [-0.1, 1.25, 0.035], "color": "#F472B6" }
+      ]
+    },
+    {
+      "item_id": "test_bench", "name": "Test Bench", "description": "Nine phones, one of them charged.", "price": 900, "footprint": [2, 1], "provisional": true,
+      "category": "equipment", "boosts": { "testing": 0.04 }, "workstations": 0, "comfort": 0, "productivity": 0.0,
+      "parts": [
+        { "size": [1.7, 0.06, 0.7], "position": [0, 0.9, 0], "color": "#CBD5E1" },
+        { "size": [0.1, 0.88, 0.6], "position": [-0.75, 0.44, 0], "color": "#334155" },
+        { "size": [0.1, 0.88, 0.6], "position": [0.75, 0.44, 0], "color": "#334155" },
+        { "size": [0.6, 0.4, 0.04], "position": [-0.4, 1.2, -0.15], "color": "#0F172A" },
+        { "size": [0.54, 0.34, 0.01], "position": [-0.4, 1.2, -0.125], "color": "#A3E635", "glow": 0.9 },
+        { "size": [0.14, 0.02, 0.24], "position": [0.25, 0.95, 0.05], "color": "#0F172A" },
+        { "size": [0.14, 0.02, 0.24], "position": [0.5, 0.95, 0.05], "color": "#0F172A" }
+      ]
+    },
+    {
+      "item_id": "research_bench", "name": "Research Bench", "description": "Please do not lean on the hypothesis.", "price": 1400, "footprint": [2, 1], "provisional": true,
+      "category": "equipment", "boosts": { "research": 0.05 }, "workstations": 0, "comfort": 0, "productivity": 0.0,
+      "parts": [
+        { "size": [1.8, 0.9, 0.7], "position": [0, 0.45, 0], "color": "#E2E8F0" },
+        { "size": [1.86, 0.05, 0.76], "position": [0, 0.92, 0], "color": "#38668F" },
+        { "shape": "sphere", "size": [0.3, 0.3, 0.3], "position": [-0.5, 1.1, 0], "color": "#A78BFA", "glow": 0.8 },
+        { "size": [0.12, 0.35, 0.12], "position": [0, 1.12, 0], "color": "#5EEAD4", "glow": 0.6 },
+        { "size": [0.4, 0.3, 0.25], "position": [0.5, 1.1, 0], "color": "#334155" }
+      ]
+    },
+    {
+      "item_id": "campaign_board", "name": "Campaign Board", "description": "Red string included.", "price": 380, "footprint": [2, 1], "provisional": true,
+      "category": "equipment", "boosts": { "marketing": 0.04 }, "workstations": 0, "comfort": 0.5, "productivity": 0.0,
+      "parts": [
+        { "size": [1.7, 1.0, 0.06], "position": [0, 1.3, 0], "color": "#B4875B" },
+        { "size": [0.06, 1.3, 0.35], "position": [-0.75, 0.65, 0], "color": "#64748B" },
+        { "size": [0.06, 1.3, 0.35], "position": [0.75, 0.65, 0], "color": "#64748B" },
+        { "size": [0.4, 0.3, 0.01], "position": [-0.5, 1.45, 0.04], "color": "#FB923C" },
+        { "size": [0.35, 0.35, 0.01], "position": [0.1, 1.3, 0.04], "color": "#F8FAFC" },
+        { "size": [0.3, 0.25, 0.01], "position": [0.55, 1.5, 0.04], "color": "#38BDF8" }
+      ]
+    },
+    {
+      "item_id": "cooling_unit", "name": "Cooling Unit", "description": "Keeps the racks calm. The rest of us wear sweaters.", "price": 3200, "footprint": [1, 1], "provisional": true,
+      "category": "servers", "boosts": { "servers": 0.06 }, "workstations": 0, "comfort": -0.5, "productivity": 0.0,
+      "parts": [
+        { "size": [0.8, 1.7, 0.7], "position": [0, 0.85, 0], "color": "#CBD5E1" },
+        { "size": [0.6, 0.5, 0.02], "position": [0, 1.25, 0.36], "color": "#38668F" },
+        { "size": [0.5, 0.06, 0.02], "position": [0, 0.7, 0.36], "color": "#5EEAD4", "glow": 1.4 }
+      ]
+    },
+    {
+      "item_id": "floor_lamp", "name": "Floor Lamp", "description": "Brings out the best in a late deploy.", "price": 70, "footprint": [1, 1], 
+      "category": "decor", "workstations": 0, "comfort": 1, "productivity": 0.0,
+      "parts": [
+        { "size": [0.3, 0.04, 0.3], "position": [0, 0.02, 0], "color": "#334155" },
+        { "size": [0.04, 1.4, 0.04], "position": [0, 0.7, 0], "color": "#334155" },
+        { "shape": "sphere", "size": [0.4, 0.35, 0.4], "position": [0, 1.5, 0], "color": "#FDE68A", "glow": 1.2 }
+      ]
+    },
+    {
+      "item_id": "bookshelf", "name": "Bookshelf", "description": "Mostly unopened. All of them heavy.", "price": 240, "footprint": [2, 1], 
+      "category": "decor", "workstations": 0, "comfort": 1.5, "productivity": 0.01,
+      "parts": [
+        { "size": [1.7, 1.7, 0.4], "position": [0, 0.85, -0.15], "color": "#8A6142" },
+        { "size": [1.5, 0.35, 0.1], "position": [0, 1.4, 0.05], "color": "#C2566B" },
+        { "size": [1.5, 0.35, 0.1], "position": [0, 0.9, 0.05], "color": "#38668F" },
+        { "size": [1.5, 0.35, 0.1], "position": [0, 0.4, 0.05], "color": "#2F7D4F" }
+      ]
+    },
+    {
+      "item_id": "aquarium", "name": "Aquarium", "description": "The only tank that never crashes.", "price": 1600, "footprint": [2, 1], "provisional": true,
+      "category": "decor", "workstations": 0, "comfort": 5, "productivity": 0.0,
+      "parts": [
+        { "size": [1.6, 0.7, 0.55], "position": [0, 0.35, 0], "color": "#334155" },
+        { "size": [1.5, 0.65, 0.5], "position": [0, 1.03, 0], "color": "#38BDF8", "glow": 0.5 },
+        { "shape": "sphere", "size": [0.16, 0.12, 0.06], "position": [-0.3, 1.05, 0.26], "color": "#FB923C", "glow": 0.6 },
+        { "shape": "sphere", "size": [0.16, 0.12, 0.06], "position": [0.35, 1.15, 0.26], "color": "#FBBF24", "glow": 0.6 }
+      ]
+    },
+    {
+      "item_id": "neon_sign", "name": "Neon Sign", "description": "It says HUSTLE. One letter is already resting.", "price": 520, "footprint": [2, 1], "provisional": true,
+      "category": "decor", "workstations": 0, "comfort": 2.5, "productivity": 0.0,
+      "parts": [
+        { "size": [1.7, 0.7, 0.08], "position": [0, 1.35, 0], "color": "#0F172A" },
+        { "size": [0.06, 1.0, 0.3], "position": [-0.7, 0.5, 0], "color": "#334155" },
+        { "size": [0.06, 1.0, 0.3], "position": [0.7, 0.5, 0], "color": "#334155" },
+        { "size": [1.3, 0.08, 0.02], "position": [0, 1.5, 0.05], "color": "#F472B6", "glow": 2 },
+        { "size": [0.9, 0.08, 0.02], "position": [0, 1.22, 0.05], "color": "#5EEAD4", "glow": 2 }
+      ]
+    },
+    {
+      "item_id": "test_desk", "name": "Testing Desk", "description": "Three screens, two gadgets and one suspicion.", "price": 1100, "footprint": [2,2],
+      "category": "desks", "boosts": { "testing": 0.04 }, "workstations": 1, "comfort": 0, "productivity": 0.00,
+      "parts": [
+        { "size": [0.85,0.95,1.7], "position": [0.43, 0.47, 0], "color": "#E2E8F0" }
+      ]
+    },
+    {
+      "item_id": "art_desk", "name": "Drawing Desk", "description": "Tilts. So do the people who use it.", "price": 980, "footprint": [2,2],
+      "category": "desks", "boosts": { "creative": 0.03 }, "workstations": 1, "comfort": 0.5, "productivity": 0.00,
+      "parts": [
+        { "size": [0.85,0.95,1.7], "position": [0.43, 0.47, 0], "color": "#F5E6CA" }
+      ]
+    },
+    {
+      "item_id": "sound_desk", "name": "Sound Desk", "description": "Every click in the menu took a week.", "price": 1600, "footprint": [2,2],
+      "category": "desks", "boosts": { "creative": 0.04 }, "workstations": 1, "comfort": 1, "productivity": 0.00,
+      "parts": [
+        { "size": [0.85,0.95,1.7], "position": [0.43, 0.47, 0], "color": "#7C4A32" }
+      ]
+    },
+    {
+      "item_id": "support_desk", "name": "Campaign Desk", "description": "A headset, a smile and a chart that only goes up.", "price": 900, "footprint": [2,2],
+      "category": "desks", "boosts": { "marketing": 0.03 }, "workstations": 1, "comfort": 0, "productivity": 0.00,
+      "parts": [
+        { "size": [0.85,0.95,1.7], "position": [0.43, 0.47, 0], "color": "#F1F5F9" }
+      ]
+    },
+    {
+      "item_id": "manager_desk", "name": "Corner Office Desk", "description": "Made of real wood and delegated work.", "price": 2600, "footprint": [2,2],
+      "category": "desks", "workstations": 1, "comfort": 2, "productivity": 0.02,
+      "parts": [
+        { "size": [0.86,0.95,1.76], "position": [0.43, 0.47, 0], "color": "#8B603C" }
+      ]
+    },
+    {
+      "item_id": "design_board", "name": "Design Board", "description": "Sticky notes in five colors. Nobody knows the code.", "price": 460, "footprint": [2,1],
+      "category": "equipment", "boosts": { "creative": 0.05 }, "workstations": 0, "comfort": 0, "productivity": 0.00,
+      "parts": [
+        { "size": [1.84,1.8,0.5], "position": [0, 0.90, 0], "color": "#F8FAFC" }
+      ]
+    },
+    {
+      "item_id": "projector_screen", "name": "Presentation Screen", "description": "Slide 1 of 84.", "price": 700, "footprint": [2,1],
+      "category": "equipment", "boosts": { "marketing": 0.05 }, "workstations": 0, "comfort": 0, "productivity": 0.00,
+      "parts": [
+        { "size": [1.8,1.9,0.5], "position": [0, 0.95, 0], "color": "#334155" }
+      ]
+    },
+    {
+      "item_id": "office_printer", "name": "Office Printer", "description": "Out of cyan. Always.", "price": 380, "footprint": [1,1],
+      "category": "equipment", "workstations": 0, "comfort": 0, "productivity": 0.01,
+      "parts": [
+        { "size": [0.78,1.1,0.64], "position": [0, 0.55, 0], "color": "#CBD5E1" }
+      ]
+    },
+    {
+      "item_id": "fridge", "name": "Fridge", "description": "Everything inside is labeled. Nothing is respected.", "price": 480, "footprint": [1,1],
+      "category": "break", "needs": { "food": 42 }, "spots": 1, "workstations": 0, "comfort": 1.5, "productivity": 0.00,
+      "parts": [
+        { "size": [0.76,1.8,0.76], "position": [0, 0.90, 0], "color": "#A7E4D4" }
+      ]
+    },
+    {
+      "item_id": "snack_table", "name": "Standing Table", "description": "Two stools and one long lunch.", "price": 320, "footprint": [2,1],
+      "category": "break", "needs": { "food": 36 }, "spots": 2, "workstations": 0, "comfort": 1, "productivity": 0.00,
+      "parts": [
+        { "size": [1.67,1.1,0.68], "position": [0, 0.55, 0], "color": "#A9744F" }
+      ]
+    },
+    {
+      "item_id": "kitchen_counter", "name": "Kitchenette", "description": "Please wash your own cup. Please.", "price": 1900, "footprint": [2,1],
+      "category": "break", "needs": { "food": 62 }, "spots": 2, "workstations": 0, "comfort": 3, "productivity": 0.00,
+      "parts": [
+        { "size": [1.9,1,0.74], "position": [0, 0.50, 0], "color": "#2F8F83" }
+      ]
+    },
+    {
+      "item_id": "ping_pong_table", "name": "Ping Pong Table", "description": "The official way to settle design arguments.", "price": 950, "footprint": [3,2],
+      "category": "break", "needs": { "fun": 62 }, "spots": 4, "workstations": 0, "comfort": 4, "productivity": 0.00,
+      "parts": [
+        { "size": [2.62,0.9,1.5], "position": [0, 0.45, 0], "color": "#5B8FA3" }
+      ]
+    },
+    {
+      "item_id": "big_cactus", "name": "Big Cactus", "description": "The only one here with a thick skin.", "price": 130, "footprint": [1,1],
+      "category": "decor", "workstations": 0, "comfort": 2, "productivity": 0.00,
+      "parts": [
+        { "size": [0.6,1.3,0.46], "position": [0, 0.65, 0], "color": "#4C9A5F" }
+      ]
+    },
+    {
+      "item_id": "archive_cabinet", "name": "Filing Cabinet", "description": "Contains every decision and no reasons.", "price": 210, "footprint": [1,1],
+      "category": "decor", "workstations": 0, "comfort": 0, "productivity": 0.01,
+      "parts": [
+        { "size": [0.9,1.4,0.8], "position": [0, 0.70, 0], "color": "#64748B" }
+      ]
+    },
+    {
+      "item_id": "recycling_bins", "name": "Recycling Bins", "description": "Where old roadmaps go.", "price": 90, "footprint": [1,1],
+      "category": "decor", "workstations": 0, "comfort": 1, "productivity": 0.00,
+      "parts": [
+        { "size": [0.89,0.8,0.64], "position": [0, 0.40, 0], "color": "#2F8F83" }
+      ]
+    },
+    {
+      "item_id": "duck_statue", "name": "Debugging Duck", "description": "Explain the problem to it. It has heard worse.", "price": 1200, "footprint": [1,1],
+      "category": "decor", "workstations": 0, "comfort": 3, "productivity": 0.01,
+      "parts": [
+        { "size": [0.74,1,0.8], "position": [0, 0.50, 0], "color": "#EAC14D" }
       ]
     }
   ]

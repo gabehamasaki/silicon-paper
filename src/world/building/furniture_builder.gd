@@ -4,6 +4,8 @@ extends RefCounted
 
 const ROUGHNESS: float = 0.7
 const QUARTER_TURN: float = PI * 0.5
+## The part of a door that swings, in data/furniture.json and in generated models.
+const LEAF_NAME: String = "leaf"
 
 static var _materials: Dictionary = {}
 
@@ -23,6 +25,8 @@ static func build(item: Dictionary, has_collision: bool) -> Node3D:
 		var glow: float = float(part.get("glow", 0.0))
 		if visual == null and part.get("shape", "box") == "sphere":
 			add_sphere(model, size, center, color, glow)
+		elif visual == null and bool(part.get("is_leaf", false)):
+			_add_leaf(model, size, center, color)
 		elif visual == null:
 			add_box(model, size, center, color, glow)
 		var part_bounds: AABB = AABB(center - size * 0.5, size)
@@ -30,6 +34,20 @@ static func build(item: Dictionary, has_collision: bool) -> Node3D:
 	if has_collision:
 		add_collider(model, bounds.size, bounds.get_center())
 	return model
+
+
+## The swinging part of a door, or null for everything else.
+static func find_leaf(model: Node3D) -> Node3D:
+	return model.find_child(LEAF_NAME + "*", true, false) as Node3D
+
+
+## The leaf turns around its left side.
+static func _add_leaf(parent: Node3D, size: Vector3, center: Vector3, color: Color) -> void:
+	var leaf: Node3D = Node3D.new()
+	leaf.name = LEAF_NAME
+	leaf.position = Vector3(center.x - size.x * 0.5, 0.0, center.z)
+	add_box(leaf, size, Vector3(size.x * 0.5, center.y, 0.0), color)
+	parent.add_child(leaf)
 
 
 static func add_box(parent: Node3D, size: Vector3, center: Vector3, color: Color, glow: float = 0.0) -> MeshInstance3D:

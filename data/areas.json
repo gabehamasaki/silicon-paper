@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "rules": {
+    "min_cells": 2,
+    "cells_per_person": 5.0,
+    "crowded_bonus_mult": 0.5,
+    "enclosed_bonus": 0.04,
+    "max_speed_bonus": 0.3,
+    "people_per_rest_spot": 8.0,
+    "balance": { "max_speed_bonus": 0.08, "min_need_share": 0.15, "full_coverage_share": 0.6 },
+    "testing": { "bug_fix_mult": 2.0, "delaying_bug_density": 4.0 },
+    "marketing": { "hype_per_hour": 0.3, "reach_per_hour": 0.02, "reach_max": 15.0, "reach_decay_per_day": 0.02 },
+    "servers": { "compute_bonus": 0.12, "enclosed_bonus": 0.05, "operator_bonus": 0.04, "operator_bonus_max": 0.12 }
+  },
+  "types": [
+    {
+      "type_id": "development", "label": "Development", "description": "Code gets written here. Some of it on purpose.",
+      "job": "build", "color": "#38BDF8", "icon": "area_development",
+      "role_ids": ["software_engineer", "systems_architect", "data_scientist"], "auto_share": 1.0,
+      "skills": ["engineering", "architecture", "ai_data"], "skill_bonus": 0.06, "speed_bonus": 0.08,
+      "requires": [{ "label": "a workstation", "key": "workstations", "amount": 1 }]
+    },
+    {
+      "type_id": "creative", "label": "Creative Studio", "description": "Art, interfaces, writing and sound. Everybody here has an opinion about fonts.",
+      "job": "build", "color": "#F472B6", "icon": "area_art",
+      "role_ids": ["product_designer", "producer"], "auto_share": 1.0,
+      "skills": ["product_ux", "leadership", "negotiation"], "skill_bonus": 0.06, "speed_bonus": 0.08,
+      "requires": [
+        { "label": "a workstation", "key": "workstations", "amount": 1 },
+        { "label": "a drawing board", "item_ids": ["drawing_board", "design_board"], "amount": 1 }
+      ]
+    },
+    {
+      "type_id": "testing", "label": "Testing", "description": "Finds bugs while somebody still remembers writing them.",
+      "job": "test", "color": "#A3E635", "icon": "area_testing",
+      "role_ids": ["software_engineer", "data_scientist", "product_designer"], "auto_share": 0.12,
+      "skills": ["engineering", "product_ux"], "skill_bonus": 0.06, "speed_bonus": 0.1,
+      "requires": [
+        { "label": "a workstation", "key": "workstations", "amount": 1 },
+        { "label": "a test bench", "item_ids": ["test_bench", "test_desk"], "amount": 1 }
+      ]
+    },
+    {
+      "type_id": "research", "label": "Research", "description": "Questions go in. Better questions come out.",
+      "job": "research", "color": "#A78BFA", "icon": "area_research",
+      "role_ids": ["researcher", "data_scientist"], "auto_role_ids": ["researcher"], "auto_share": 1.0,
+      "skills": ["ai_data", "architecture"], "skill_bonus": 0.06, "speed_bonus": 0.15,
+      "requires": [
+        { "label": "a workstation", "key": "workstations", "amount": 1 },
+        { "label": "a research bench", "item_ids": ["research_bench"], "amount": 1 }
+      ]
+    },
+    {
+      "type_id": "marketing", "label": "Marketing", "description": "Turns facts into excitement, one adjective at a time.",
+      "job": "promote", "color": "#FB923C", "icon": "area_marketing",
+      "role_ids": ["producer", "product_designer"], "auto_share": 0.1,
+      "skills": ["negotiation", "leadership", "product_ux"], "skill_bonus": 0.06, "speed_bonus": 0.1,
+      "requires": [
+        { "label": "a workstation", "key": "workstations", "amount": 1 },
+        { "label": "a campaign board", "item_ids": ["campaign_board", "projector_screen"], "amount": 1 }
+      ]
+    },
+    {
+      "type_id": "servers", "label": "Server Room", "description": "Keeps the racks cool and the noise somewhere else.",
+      "job": "operate", "color": "#2DD4BF", "icon": "area_server",
+      "role_ids": ["systems_architect", "software_engineer"], "auto_share": 0.08,
+      "skills": ["architecture"], "skill_bonus": 0.0, "speed_bonus": 0.0,
+      "requires": [{ "label": "a server rack", "key": "compute", "amount": 1 }]
+    },
+    {
+      "type_id": "rest", "label": "Break Area", "description": "Where people turn back into people.",
+      "job": "rest", "color": "#FBBF24", "icon": "area_rest",
+      "role_ids": [], "auto_share": 0.0, "skills": [], "skill_bonus": 0.0, "speed_bonus": 0.0,
+      "requires": [
+        { "label": "somewhere to sit down", "need_id": "energy", "amount": 1 },
+        { "label": "something to eat or drink", "need_id": "food", "amount": 1 },
+        { "label": "something fun", "need_id": "fun", "amount": 1 }
+      ]
+    }
+  ],
+  "rest_modules": [
+    {
+      "module_id": "corner", "label": "Break corner", "size": [3, 2],
+      "items": [
+        { "item_id": "beanbag", "x": 0, "y": 0 }, { "item_id": "water_cooler", "x": 1, "y": 0 }, { "item_id": "dart_board", "x": 2, "y": 0 }
+      ]
+    },
+    {
+      "module_id": "lounge", "label": "Lounge", "size": [6, 2],
+      "items": [
+        { "item_id": "lounge_sofa", "x": 0, "y": 0 }, { "item_id": "coffee_station", "x": 2, "y": 0 }, { "item_id": "foosball_table", "x": 4, "y": 0 }
+      ]
+    },
+    {
+      "module_id": "canteen", "label": "Canteen", "size": [6, 4],
+      "items": [
+        { "item_id": "lounge_sofa", "x": 0, "y": 0 }, { "item_id": "coffee_station", "x": 2, "y": 0 }, { "item_id": "foosball_table", "x": 4, "y": 0 },
+        { "item_id": "lunch_table", "x": 0, "y": 2 }, { "item_id": "lounge_sofa", "x": 2, "y": 3 }, { "item_id": "foosball_table", "x": 4, "y": 3 }
+      ]
+    }
+  ],
+  "status_icons": {
+    "no_access": "alert_no_door",
+    "incomplete": "alert_missing_item",
+    "empty": "alert_warning",
+    "crowded": "alert_crowded",
+    "delaying": "alert_warning"
+  },
+  "status_labels": {
+    "ok": "Running well",
+    "no_access": "Nobody can get in",
+    "incomplete": "Incomplete",
+    "empty": "Nobody works here",
+    "crowded": "Crowded",
+    "delaying": "Delaying the project"
+  }
+}

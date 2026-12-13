@@ -6,6 +6,8 @@
   "reputation": 20,
   "research_points": 5000,
   "hype": 25,
+  "tired_need": 30,
+  "worn_out_strain": 80,
   "contract_quality": 95,
   "rush_effort_mult": 20,
   "rival_crash_pct": 30,

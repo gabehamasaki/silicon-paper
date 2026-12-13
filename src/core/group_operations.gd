@@ -412,7 +412,9 @@ func get_rnd_spending() -> float:
 
 
 func get_monthly_rnd_points() -> float:
-	return get_rnd_spending() * float(_rules["holding"]["rnd_points_per_dollar"])
+	return (
+		get_rnd_spending() * float(_rules["holding"]["rnd_points_per_dollar"]) * _operations.offices.get_director_mult()
+	)
 
 
 # --- Clock -------------------------------------------------------------------------------------
@@ -478,7 +480,9 @@ func _fund_research() -> void:
 	var cost: float = get_rnd_spending() / _days_per_month
 	if cost > 0.0 and GameState.holding.cash >= cost:
 		_operations.move_cash(GameState.HOLDING_ENTITY_ID, -cost, "research")
-		GameState.holding.research_points += cost * float(_rules["holding"]["rnd_points_per_dollar"])
+		GameState.holding.research_points += (
+			cost * float(_rules["holding"]["rnd_points_per_dollar"]) * _operations.offices.get_director_mult()
+		)
 
 
 ## The Group CFO covers the debt of companies as long as the holding keeps its reserve.

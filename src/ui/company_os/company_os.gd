@@ -14,6 +14,7 @@ const TAB_WORKSTATION: String = "Workstation"
 const TAB_COMPANY: String = "Company"
 const TAB_PROJECTS: String = "Projects"
 const TAB_STAFF: String = "Staff"
+const TAB_OFFICES: String = "Offices"
 const TAB_RESEARCH: String = "Research"
 const TAB_RELEASES: String = "Releases"
 const TAB_GROUP: String = "Group"
@@ -23,7 +24,7 @@ const TAB_MARKET: String = "Market"
 const TAB_TRAVEL: String = "Travel"
 const TABS: Array[String] = [
 	TAB_CONTRACTS, TAB_SKILLS, TAB_PERKS, TAB_WORKSTATION, TAB_COMPANY, TAB_PROJECTS, TAB_STAFF,
-	TAB_RESEARCH, TAB_RELEASES, TAB_GROUP, TAB_EXECUTIVES, TAB_FINANCE, TAB_MARKET, TAB_TRAVEL
+	TAB_OFFICES, TAB_RESEARCH, TAB_RELEASES, TAB_GROUP, TAB_EXECUTIVES, TAB_FINANCE, TAB_MARKET, TAB_TRAVEL
 ]
 const TAB_ICONS: Dictionary = {
 	TAB_CONTRACTS: "briefcase",
@@ -33,6 +34,7 @@ const TAB_ICONS: Dictionary = {
 	TAB_COMPANY: "building",
 	TAB_PROJECTS: "rocketship",
 	TAB_STAFF: "people",
+	TAB_OFFICES: "area_unassigned",
 	TAB_RESEARCH: "flask",
 	TAB_RELEASES: "calendar",
 	TAB_GROUP: "node_graph",
@@ -50,6 +52,7 @@ const TAB_COLORS: Dictionary = {
 	TAB_COMPANY: "#8B5CF6",
 	TAB_PROJECTS: "#F43F5E",
 	TAB_STAFF: "#38BDF8",
+	TAB_OFFICES: "#14B8A6",
 	TAB_RESEARCH: "#2F9E5B",
 	TAB_RELEASES: "#FB7B35",
 	TAB_GROUP: "#4F46C8",
@@ -75,6 +78,7 @@ var _business_tabs: Dictionary = {
 	TAB_COMPANY: CompanyTab.new(),
 	TAB_PROJECTS: ProjectsTab.new(),
 	TAB_STAFF: StaffTab.new(),
+	TAB_OFFICES: OfficesTab.new(),
 	TAB_RESEARCH: ResearchTab.new(),
 	TAB_RELEASES: ReleasesTab.new(),
 	TAB_GROUP: GroupTab.new(),

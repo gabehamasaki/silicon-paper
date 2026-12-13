@@ -36,6 +36,7 @@ func get_reserve(target: CompanyData) -> float:
 
 func run_day(target: CompanyData, ceo: EmployeeData) -> void:
 	var policy: Dictionary = get_policies()[target.autopilot_policy]
+	_operations.offices.ensure_break_areas(target)
 	if bool(policy["researches"]):
 		_research(target)
 	if bool(policy["hires"]):

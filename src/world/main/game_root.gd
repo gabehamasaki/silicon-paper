@@ -21,6 +21,8 @@ var _building_id: String = ""
 var _location_id: String = ""
 ## A new month started, so the next quiet frame writes the autosave.
 var _is_autosave_due: bool = false
+## Layout of the floor when build mode started.
+var _build_revision: int = 0
 var _sound: SoundDirector = SoundDirector.new()
 var _celebration: Celebration = Celebration.new()
 
@@ -74,6 +76,9 @@ func _ready() -> void:
 	_debug_panel.station_requested.connect(_on_station_requested)
 	_new_project_panel.closed.connect(_on_new_project_closed)
 	_build_palette.item_selected.connect(_on_build_item_selected)
+	_build_palette.area_selected.connect(_on_build_area_selected)
+	_build_palette.move_selected.connect(_on_build_move_selected)
+	_build_palette.break_area_requested.connect(_on_build_break_area_requested)
 	_build_palette.fill_requested.connect(_on_build_fill_requested)
 	_build_palette.closed.connect(_set_build_mode.bind(false))
 	_debug_panel.teleport_requested.connect(_on_debug_teleport_requested)
@@ -191,6 +196,7 @@ func enter_location(
 	_camera_controller.snap_to_target()
 	if location is OfficeFloor:
 		_visit_office(building_id, floor_index)
+		_prepare_building(location as OfficeFloor)
 	_hud.set_location_name(_describe_location(location_id, building_id, floor_index))
 	_hud.refresh()
 
@@ -435,6 +441,12 @@ func _visit_office(building_id: String, floor_index: int) -> void:
 		operations.walk_floor(tenant)
 
 
+func _prepare_building(office: OfficeFloor) -> void:
+	office.set_visitor(_player)
+	office.build_grid.preview_changed.connect(_build_palette.show_preview)
+	office.build_grid.layout_changed.connect(_build_palette.refresh)
+
+
 func is_building() -> bool:
 	return _build_palette.visible
 
@@ -472,17 +484,42 @@ func _set_build_mode(is_active: bool) -> void:
 		if session.operations.get_floor_tenant(office.building_id, office.floor_index).is_empty():
 			return
 		_build_palette.assign_floor(office.building_id, office.floor_index)
+		_build_revision = GameState.real_estate.get_floor(office.building_id, office.floor_index).get_revision()
 	if office != null and office.build_grid != null:
 		office.build_grid.set_active(is_active)
 		_camera_controller.size_overview = office.get_overview_size()
 		_camera_controller.overview_center = office.get_overview_center()
+		if not is_active:
+			_free_player(office)
 	_build_palette.set_open(is_active)
 	EventBus.build_mode_toggled.emit(is_active)
+
+
+## Whoever walls the founder in finds them back at the elevator.
+func _free_player(office: OfficeFloor) -> void:
+	var revision: int = GameState.real_estate.get_floor(office.building_id, office.floor_index).get_revision()
+	if revision != _build_revision and office.is_stuck_at(_player.global_position):
+		_player.teleport(office.get_spawn_position("from_elevator"))
 
 
 func _on_build_item_selected(item_id: String) -> void:
 	if _get_office() != null:
 		_get_office().build_grid.select_item(item_id)
+
+
+func _on_build_area_selected(type_id: String) -> void:
+	if _get_office() != null:
+		_get_office().build_grid.select_area(type_id)
+
+
+func _on_build_move_selected() -> void:
+	if _get_office() != null:
+		_get_office().build_grid.select_move()
+
+
+func _on_build_break_area_requested() -> void:
+	if _get_office() != null:
+		_get_office().build_grid.build_break_area()
 
 
 func _on_build_fill_requested(item_id: String) -> void:

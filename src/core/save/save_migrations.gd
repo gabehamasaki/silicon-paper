@@ -15,6 +15,8 @@ static func can_migrate(from_version: int) -> bool:
 static func migrate(content: Dictionary, from_version: int) -> void:
 	if from_version < 2:
 		_to_version_2(content)
+	if from_version < 3:
+		_to_version_3(content)
 
 
 ## Version 2 knows departments. Companies from before have none, and everybody has a name.
@@ -22,6 +24,27 @@ static func _to_version_2(content: Dictionary) -> void:
 	for company: Dictionary in _get_companies(content):
 		company["is_departmental"] = false
 		company["departments"] = []
+
+
+## Version 3 knows walls, areas and the needs of people. Offices from before get extra time to set up
+## a break area before anybody complains.
+static func _to_version_3(content: Dictionary) -> void:
+	var state: Variant = content.get("state")
+	if not state is Dictionary or not (state as Dictionary).get("buildings") is Dictionary:
+		return
+	var engines: Variant = (state as Dictionary).get("engines")
+	var session: Variant = (engines as Dictionary).get("session") if engines is Dictionary else null
+	var today: int = int((session as Dictionary).get("_day_number", 1)) if session is Dictionary else 1
+	var grace_days: int = int(DataLoader.get_section("staff_needs", "grace_days")["old_save"])
+	for building: Variant in (state["buildings"] as Dictionary).values():
+		var floors: Variant = (building as Dictionary).get("floors") if building is Dictionary else null
+		if not floors is Array:
+			continue
+		for slot: Variant in floors as Array:
+			if slot is Dictionary and not str((slot as Dictionary).get("occupant_company_id", "")).is_empty():
+				slot["walls"] = []
+				slot["areas"] = []
+				slot["rest_grace_until_day"] = today + grace_days
 
 
 ## Saved fields of every company. Empty when the content is damaged.

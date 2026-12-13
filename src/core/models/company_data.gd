@@ -45,6 +45,8 @@ var last_month_ledger: Dictionary = {}
 var days_in_debt: int = 0
 ## Day number of the last visit of the founder to an office of this company.
 var last_floor_walk_day: int = 0
+## Extra demand in percent from the work of the marketing areas. Fades without them.
+var market_reach: float = 0.0
 
 
 static func create(id: String, display_name: String, vertical: String, starting_cash: float) -> CompanyData:

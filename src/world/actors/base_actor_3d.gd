@@ -44,6 +44,17 @@ func set_move_direction(direction: Vector3) -> void:
 	_move_direction = Vector3(direction.x, 0.0, direction.z).limit_length(1.0)
 
 
+## Moves without physics, for people whose way is known to be free. Staying in place ends the walk.
+func glide_to(new_position: Vector3) -> void:
+	var step: Vector3 = new_position - position
+	position = new_position
+	set_move_direction(step.normalized())
+	velocity = step
+	_update_facing()
+	velocity = Vector3.ZERO
+	_update_animation()
+
+
 func set_appearance(new_appearance: Dictionary) -> void:
 	appearance = new_appearance.duplicate()
 	if _rig != null:
@@ -70,6 +81,11 @@ func face_towards(world_position: Vector3) -> void:
 ## Crowds use it, because every viewport costs a render pass. Lives only as long as this actor.
 func create_double() -> Sprite3D:
 	return _billboard.duplicate() as Sprite3D
+
+
+## What the billboard shows. Lives only as long as this actor.
+func get_picture() -> Texture2D:
+	return _rig_viewport.get_texture()
 
 
 func get_rig() -> Node2D:

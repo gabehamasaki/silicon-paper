@@ -14,6 +14,8 @@ var monthly_payroll: float = 0.0
 ## Maps the day number somebody joined to the monthly salary that joined, so first months are paid
 ## in part. Entries older than a month are dropped.
 var recent_joins: Dictionary = {}
+## The kind of area the player wants this department in, or empty to let them choose.
+var area_type_id: String = ""
 
 
 func get_skill(skill_id: String) -> int:

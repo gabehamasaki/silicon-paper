@@ -10,7 +10,8 @@ const FIELDS_KEY: String = "fields"
 const RANDOM_TYPE: String = "RandomNumberGenerator"
 ## Only these can be created while loading a file. See _create.
 const CREATABLE: Array[String] = [
-	"ActivityData", "CompanyData", "DepartmentData", "EmployeeData", "EquityData", "FloorAssignment", "FreelanceContract", "ProjectData",
+	"ActivityData", "AreaData", "CompanyData", "DepartmentData", "EmployeeData", "EquityData", "FloorAssignment", "FreelanceContract", "ProjectData",
+	"RoutineData",
 ]
 
 
@@ -104,6 +105,8 @@ static func _create(type_name: String) -> Object:
 	match type_name:
 		"ActivityData":
 			return ActivityData.new()
+		"AreaData":
+			return AreaData.new()
 		"CompanyData":
 			return CompanyData.new()
 		"DepartmentData":
@@ -116,5 +119,7 @@ static func _create(type_name: String) -> Object:
 			return FloorAssignment.new()
 		"FreelanceContract":
 			return FreelanceContract.new()
+		"RoutineData":
+			return RoutineData.new()
 		_:
 			return ProjectData.new()

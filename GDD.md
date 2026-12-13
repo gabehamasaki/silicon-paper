@@ -231,9 +231,63 @@ signal market_alert_posted(severity: String, title: String, description: String)
 * **Fase 4 — Wall Street, IPO (Holding & Subsidiárias), Rivais & M&A:** `StockMarketEngine`, `RivalAIEngine` completo com lançamentos e colisão de janela, rodadas VC, IPO, Buybacks, Dividendos, M&A incorporando rivais como subsidiárias e Antitruste.
 * **Fase 5 — Escala Big Tech, Fast Travel, Save/Load & Polimento:** Abstração de departamentos (>35 funcionários/andar), Fast Travel, `SaveManager` multi-slot versionado, teste de 10 anos sem falhas e polimento audiovisual.
 
+* **Fase 6 — O Escritório Vivo:** paredes, portas e áreas em planta de tamanho fixo, vínculo das pessoas às áreas, necessidades, pausas e área de descanso obrigatória. Regras na seção 12.
+* **Fase 7 — Pontos Visíveis:** bolinhas de pontos sobem de quem trabalha e representam os pontos reais da simulação (tipo e quantidade dependem da pessoa, da área, do projeto e da condição). Quem descansa não gera nada, erros também aparecem e o fundador sozinho também produz.
+* **Fase 8 — Mensagens & Tutorial:** aplicativo de chat no celular para qualquer personagem, com histórico salvo, e o Tio Sam como tutor somente por chat, com missões que nunca bloqueiam o jogo.
+* **Fase 9 — Equilíbrio, Mercado & Crises:** nova medição da economia, concorrência e crises que transformam o crescimento em uma aposta.
+
+Cada fase termina com uma partida de teste do dono antes da próxima.
+
 ### 11.1 Regras Implementadas na Fase 5
 * **Departamentos (`department_rules.json`):** quando mais de 35 pessoas trabalham no mesmo andar, a empresa passa a ter departamentos: a melhor pessoa de cada cargo vira chefe e mantém o nome, e o resto é simulado como uma pessoa média vezes o número de funcionários. Acima de 35 pessoas no total, o jogador também pode reorganizar antes, na página Staff. Contratações e demissões passam a ser em grupo. No andar, só 12 pessoas têm rosto próprio.
 * **Fast Travel (`travel_rules.json`):** tecla M ou o celular. O metrô é barato, só vai às estações e fecha à noite. O táxi leva a qualquer porta aberta e aos andares do grupo. Toda viagem gasta tempo e dinheiro.
 * **Saves:** formato versão 2. `SaveMigrations` atualiza arquivos antigos passo a passo. Ao mudar o formato, suba `save_version` e acrescente um passo.
 * **Som e preferências (`audio_config.json`, `settings_config.json`):** os arquivos de `assets/audio` são gerados por `tools/build_audio.gd`. Volumes, efeitos e tela cheia ficam no menu (Esc) e pertencem ao computador, não ao save.
 * **Gate:** qualquer erro de script durante um teste reprova o teste, mesmo dentro de um sinal.
+
+---
+
+## 12. O Escritório Vivo (Fase 6)
+
+### 12.1 Construção (`furniture.json`, lista `structures`)
+* O tamanho do andar é fixo. Paredes e portas ficam nas **bordas** das células de 1 m, por isso não gastam espaço. Móveis não atravessam paredes e paredes não atravessam móveis.
+* **Estruturas:** `wall_drywall`, `wall_brick`, `wall_glass`, `wall_divider` (baixa, não fecha a sala), `door_wood`, `door_glass`.
+* As paredes internas são sempre desenhadas baixas (cerca de 1 m), para não esconder pessoas na câmera isométrica.
+* A área de 3x3 em frente ao elevador e o terminal ao lado continuam livres: o jogo recusa a parede que os isolaria. Outras salas podem ficar sem acesso, mas o jogo avisa.
+* Cada andar guarda móveis, paredes, portas e áreas no save.
+
+### 12.2 Áreas (`areas.json`)
+Uma área é um conjunto de células pintadas. Paredes não são obrigatórias, mas uma sala fechada rende um bônus pequeno. Mesas fora de qualquer área funcionam como antes.
+
+| Área | `type_id` | Precisa de | Cargos que combinam | O que muda |
+|---|---|---|---|---|
+| Development | `development` | 1 mesa | Engineer, Architect, Data Scientist | Velocidade e qualidade técnica |
+| Creative Studio | `creative` | 1 mesa, `drawing_board` ou `design_board` | Designer, Producer | Velocidade e qualidade de arte, texto, som e interface |
+| Testing | `testing` | 1 mesa, `test_bench` ou `test_desk` | Engineer, Data Scientist, Designer | Remove bugs, inclusive durante o desenvolvimento |
+| Research | `research` | 1 mesa, `research_bench` | Researcher, Data Scientist | Mais pontos de pesquisa |
+| Marketing | `marketing` | 1 mesa, `campaign_board` ou `projector_screen` | Producer, Designer | Hype antes do lançamento e alcance de mercado depois |
+| Server Room | `servers` | 1 rack | Architect, Engineer | Mais capacidade de computação |
+| Break Area | `rest` | algo para cada necessidade | todos | Recupera as necessidades |
+
+* **Situações:** sem acesso, incompleta, sem pessoas, lotada, atrasando o projeto, funcionando bem. Área incompleta vale como trabalho comum.
+* **Vínculo:** automático por cargo. O jogador só fixa quem quiser: uma pessoa numa área, ou um departamento inteiro num tipo de área.
+* **CEOs no piloto automático** montam a área de descanso sozinhos.
+
+### 12.3 Necessidades (`staff_needs.json`)
+* **`energy`, `food` e `fun`** caem durante o expediente. Abaixo do limite, a pessoa para, anda até um lugar livre na área de descanso do andar, se recupera e volta. Os horários são escalonados e só uma parte do time para ao mesmo tempo.
+* Só os minutos trabalhados contam. Uma pessoa bem cuidada trabalha mais rápido, e isso compensa as pausas.
+* **Desgaste (`strain`):** cresce quando uma necessidade fica crítica e cai quando tudo vai bem. Baixa o moral, faz o dia começar pior e pode levar a demissões. Sem descanso, passa de cerca de 30% em uma semana para quase 100% em três. Com descanso, leva perto de um mês para zerar.
+* **Prazo de adaptação:** 5 dias para um escritório novo e 14 dias para saves antigos. Nesse período há avisos, mas nenhuma punição.
+* **Departamentos** têm necessidades médias por andar. No mundo, pessoas visíveis se revezam nas pausas.
+
+### 12.4 Móveis da Fase 6
+* **Descanso (novos):** `beanbag`, `nap_pod`, `water_cooler`, `snack_machine`, `lunch_table`, `foosball_table`, `dart_board`, `fridge`, `snack_table`, `kitchen_counter`, `ping_pong_table`. Já existentes: `lounge_sofa`, `coffee_station`, `arcade_cabinet`.
+* **Mesas (novas):** `test_desk`, `art_desk`, `sound_desk`, `support_desk`, `manager_desk`.
+* **Equipamento (novos):** `design_board`, `projector_screen`, `office_printer`, `drawing_board`, `test_bench`, `research_bench`, `campaign_board`, `cooling_unit`.
+* **Decoração (nova):** `floor_lamp`, `bookshelf`, `aquarium`, `neon_sign`, `big_cactus`, `archive_cabinet`, `recycling_bins`, `duck_statue`.
+* Itens com `"provisional": true` usam as formas simples de `parts`. Quando a arte chegar (`assets/models/<id>.glb` e `assets/art/furniture/<id>.png`), basta remover essa marca. Os testes listam os provisórios e continuam exigindo arte de todos os outros.
+
+### 12.5 Onde o jogador vê tudo
+* **No andar:** cada área mostra nome, situação e ícone de problema. Perto de uma pessoa aparecem o nome, a atividade e o que ela quer.
+* **Página `Offices`:** andares, áreas, pessoas e departamentos. Decide no terminal do escritório e só mostra no celular.
+* **Menu de testes (`F1`), linha `Office`:** cria descansos, cansa, desgasta e recupera a equipe, e encerra o prazo de adaptação.

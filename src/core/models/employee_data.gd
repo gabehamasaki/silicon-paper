@@ -15,6 +15,9 @@ var skills: Dictionary = {}
 var appearance: Dictionary = {}
 ## Day number of the playthrough on which the contract started.
 var hired_day: int = 0
+## The area the player wants this person in, or empty to let them choose.
+var area_id: String = ""
+var routine: RoutineData = RoutineData.new()
 
 
 func get_skill(skill_id: String) -> int:

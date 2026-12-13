@@ -17,6 +17,18 @@ var owner_id: String = NO_OCCUPANT
 var sublease_tenant_id: String = NO_OCCUPANT
 ## Furniture placed through BuildGrid3D, persisted independently per floor.
 var grid_items: Array[Dictionary] = []
+## Walls and doors on the edges between cells: { "item_id", "x", "y", "axis" }. See FloorPlan.
+var walls: Array[Dictionary] = []
+## Painted parts of the floor with a function.
+var areas: Array[AreaData] = []
+var next_area_number: int = 1
+## Until this day a missing break area has no consequences. 0 while nobody worked here yet.
+var rest_grace_until_day: int = 0
+## Everybody on this floor who is not known by name.
+var crowd: RoutineData = RoutineData.new()
+
+## Counts changes of the layout, so everything derived from it knows when to look again.
+var _revision: int = 0
 
 
 func is_subleased() -> bool:
@@ -25,3 +37,28 @@ func is_subleased() -> bool:
 
 func is_idle() -> bool:
 	return occupant_company_id == NO_OCCUPANT and not is_subleased()
+
+
+func touch() -> void:
+	_revision += 1
+
+
+func get_revision() -> int:
+	return _revision
+
+
+func get_area(area_id: String) -> AreaData:
+	for area: AreaData in areas:
+		if area.area_id == area_id:
+			return area
+	return null
+
+
+## Removes everything that was built here.
+func clear_layout() -> void:
+	grid_items.clear()
+	walls.clear()
+	areas.clear()
+	rest_grace_until_day = 0
+	crowd = RoutineData.new()
+	touch()

@@ -205,7 +205,7 @@ func vacate_floor(holding: HoldingData, building_id: String, floor_index: int) -
 		holding.hq_building_id = ""
 		holding.hq_floor_index = HoldingData.NO_FLOOR
 	slot.occupant_company_id = FloorSlot.NO_OCCUPANT
-	slot.grid_items.clear()
+	slot.clear_layout()
 	if slot.ownership == FloorSlot.Ownership.RENTED:
 		slot.ownership = FloorSlot.Ownership.VACANT
 

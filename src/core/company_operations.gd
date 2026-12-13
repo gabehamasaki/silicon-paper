@@ -25,6 +25,7 @@ var calendar: ReleaseCalendarEngine
 var awards: AwardsEngine
 var infrastructure: InfrastructureEngine
 var synergies: SynergyEngine
+var offices: OfficeOperations
 var group: GroupOperations
 var market: MarketOperations
 
@@ -80,16 +81,20 @@ func _init(session: GameSession, random_seed: int) -> void:
 		DataLoader.get_entries("verticals", "cross_company_synergies"), _group_rules["synergies"]
 	)
 	group = GroupOperations.new(session, self, random_seed)
+	offices = OfficeOperations.new(session, self)
+	infrastructure.get_floor_compute = offices.get_compute
 	market = MarketOperations.new(session, self, random_seed)
 	_nominees_day = awards.get_day() - int(rival_catalog["rules"]["nominees_announced_days_before"])
 	calendar.schedule_first_launches(GameState.world_clock.month, GameState.world_clock.year)
 	calendar.collect_announcements(GameState.world_clock.month, GameState.world_clock.year)
+	EventBus.minute_passed.connect(offices.tick_minute)
 	EventBus.hour_passed.connect(_on_hour_passed)
 	EventBus.day_passed.connect(_on_day_passed)
 	EventBus.month_passed.connect(_on_month_passed)
 
 
 func disconnect_clock() -> void:
+	EventBus.minute_passed.disconnect(offices.tick_minute)
 	EventBus.hour_passed.disconnect(_on_hour_passed)
 	EventBus.day_passed.disconnect(_on_day_passed)
 	EventBus.month_passed.disconnect(_on_month_passed)
@@ -336,6 +341,8 @@ func _empty_floor(building_id: String, floor_index: int) -> void:
 	var furniture_value: float = 0.0
 	for placed_item: Dictionary in slot.grid_items:
 		furniture_value += get_furniture_resale(str(placed_item["item_id"]))
+	for wall: Dictionary in slot.walls:
+		furniture_value += offices.get_wall_resale(str(wall["item_id"]))
 	var occupant_id: String = slot.occupant_company_id
 	real_estate.vacate_floor(GameState.holding, building_id, floor_index)
 	if furniture_value > 0.0:
@@ -385,7 +392,11 @@ func get_available_trophies(item_id: String, target: CompanyData = company) -> i
 
 
 func get_furniture_resale(item_id: String) -> float:
-	return roundf(float(layout.get_item(item_id)["price"]) * float(_rules["real_estate"]["furniture_resale_pct"]) / 100.0)
+	return get_resale_value(float(layout.get_item(item_id)["price"]))
+
+
+func get_resale_value(price: float) -> float:
+	return roundf(price * float(_rules["real_estate"]["furniture_resale_pct"]) / 100.0)
 
 
 func can_place_item(
@@ -448,9 +459,37 @@ func remove_item(building_id: String, floor_index: int, cell: Vector2i) -> bool:
 	var tenant: CompanyData = GameState.holding.get_company(tenant_id)
 	if tenant != null and lost_seats > 0 and get_workstation_count(tenant) - lost_seats < tenant.get_headcount():
 		return false
-	slot.grid_items.remove_at(index)
+	layout.remove_at(slot, index)
 	if get_furniture_resale(item_id) > 0.0:
 		move_cash(tenant_id, get_furniture_resale(item_id), "furniture_sale")
+	return true
+
+
+func can_move_item(building_id: String, floor_index: int, from: Vector2i, to: Vector2i, rotation: int) -> bool:
+	var slot: FloorSlot = GameState.real_estate.get_floor(building_id, floor_index)
+	var index: int = layout.find_item_at(slot, from)
+	if index < 0 or slot.occupant_company_id == FloorSlot.NO_OCCUPANT:
+		return false
+	# The item must not be in its own way.
+	var placed_item: Dictionary = slot.grid_items.pop_at(index)
+	var can_move: bool = layout.can_place(
+		slot, GameState.real_estate.get_building(building_id), str(placed_item["item_id"]), to, rotation
+	)
+	slot.grid_items.insert(index, placed_item)
+	return can_move
+
+
+## Puts furniture somewhere else for free. It keeps its place in the list, so whoever sits there moves along.
+func move_item(building_id: String, floor_index: int, from: Vector2i, to: Vector2i, rotation: int) -> bool:
+	if not can_move_item(building_id, floor_index, from, to, rotation):
+		return false
+	var slot: FloorSlot = GameState.real_estate.get_floor(building_id, floor_index)
+	var index: int = layout.find_item_at(slot, from)
+	slot.grid_items[index] = {
+		"item_id": slot.grid_items[index]["item_id"], "x": to.x, "y": to.y,
+		"rotation": posmod(rotation, OfficeLayout.ROTATION_COUNT)
+	}
+	slot.touch()
 	return true
 
 
@@ -523,12 +562,9 @@ func dismiss(employee_id: String, target: CompanyData = company) -> bool:
 
 ## The most people of the company that share one floor. Seats fill up floor by floor.
 func get_largest_crew(target: CompanyData) -> int:
-	var waiting: int = target.get_headcount()
 	var largest: int = 0
-	for slot: FloorSlot in get_company_slots(target):
-		var crew: int = mini(layout.count_workstations(slot), waiting)
-		waiting -= crew
-		largest = maxi(largest, crew)
+	for office: FloorOffice in offices.get_company_offices(target):
+		largest = maxi(largest, office.people)
 	return largest
 
 
@@ -594,46 +630,25 @@ func lay_off(role_id: String, count: int, target: CompanyData = company) -> bool
 	return true
 
 
-## Who sits where on one floor. Entries: { "item": placed item, "employee": EmployeeData or null }.
-## Seats fill up floor by floor, and the empty ones are free for the founder. At the headquarters
-## the directors take the seats.
+## Who sits where on one floor. Entries: { "item": placed item, "employee": EmployeeData or null,
+## "post": StaffPost }. Empty seats are free for the founder. People without a name get a face.
 func get_seating(building_id: String, floor_index: int) -> Array[Dictionary]:
-	var tenant_id: String = get_floor_tenant(building_id, floor_index)
-	if tenant_id == GameState.HOLDING_ENTITY_ID:
-		return _seat(GameState.real_estate.get_floor(building_id, floor_index), group.get_directors())
-	var tenant: CompanyData = GameState.holding.get_company(tenant_id)
-	if tenant != null:
-		var first_seat: int = 0
-		for assignment: FloorAssignment in tenant.assigned_floors:
-			var slot: FloorSlot = GameState.real_estate.get_floor(assignment.building_id, assignment.floor_index)
-			var seat_count: int = layout.count_workstations(slot)
-			if assignment.building_id == building_id and assignment.floor_index == floor_index:
-				return _seat(slot, _get_crew(tenant, first_seat, seat_count))
-			first_seat += seat_count
-	return []
-
-
-## The people on a range of seats: first everybody with a name, then the departments.
-func _get_crew(tenant: CompanyData, first_seat: int, seat_count: int) -> Array[EmployeeData]:
-	var crew: Array[EmployeeData] = []
-	for index: int in range(first_seat, mini(first_seat + seat_count, tenant.get_headcount())):
-		if index < tenant.employees.size():
-			crew.append(tenant.employees[index])
-		else:
-			crew.append(departments.create_member(tenant, index - tenant.employees.size()))
-	return crew
-
-
-## Fills the seats of one floor and removes the seated people from the waiting list.
-func _seat(slot: FloorSlot, waiting: Array[EmployeeData]) -> Array[Dictionary]:
 	var seating: Array[Dictionary] = []
-	for placed_item: Dictionary in slot.grid_items:
-		if int(layout.get_item(str(placed_item["item_id"]))["workstations"]) > 0:
-			var employee: EmployeeData = null
-			if not waiting.is_empty():
-				employee = waiting.pop_front()
-			seating.append({"item": placed_item, "employee": employee})
+	var tenant_id: String = get_floor_tenant(building_id, floor_index)
+	if tenant_id == FloorSlot.NO_OCCUPANT:
+		return seating
+	var tenant: CompanyData = GameState.holding.get_company(tenant_id)
+	for post: StaffPost in offices.get_office(building_id, floor_index).posts:
+		var employee: EmployeeData = post.employee
+		if post.member_index >= 0:
+			employee = departments.create_member(tenant, post.member_index)
+			employee.role_id = post.role_id
+		seating.append({"item": post.item, "employee": employee, "post": post})
 	return seating
+
+
+func is_researcher(role_id: String) -> bool:
+	return role_id == _group_rules["research"]["researcher_role_id"]
 
 
 func is_office_hour(hour: int) -> bool:
@@ -642,12 +657,14 @@ func is_office_hour(hour: int) -> bool:
 
 func get_morale_target(target: CompanyData = company) -> float:
 	return staff.get_morale_target(
-		_get_office_average(layout.get_comfort, target), _get_boss_leadership(target), target.cash < 0.0
+		_get_office_average(offices.get_comfort, target), _get_boss_leadership(target), target.cash < 0.0
 	)
 
 
 func get_office_productivity(target: CompanyData = company) -> float:
-	return _get_office_average(layout.get_productivity, target)
+	return _get_office_average(
+		func(office: FloorOffice) -> float: return layout.get_productivity(office.slot), target
+	)
 
 
 # --- Projects ----------------------------------------------------------------------------------
@@ -858,9 +875,12 @@ func _on_day_passed(day: int, month: int, year: int) -> void:
 func _tick_company_day(target: CompanyData) -> void:
 	_book_team_costs(target)
 	_tick_products(target)
-	for quitter: EmployeeData in staff.tick_day(target, get_morale_target(target)):
+	target.market_reach *= 1.0 - float(offices.areas.get_rules("marketing")["reach_decay_per_day"])
+	offices.tick_day(target)
+	var losses: Dictionary = offices.get_department_morale_losses(target)
+	for quitter: EmployeeData in staff.tick_day(target, get_morale_target(target), offices.routine.get_morale_loss(1.0)):
 		_notify(target, GameSession.SEVERITY_WARNING, "Resignation", "%s could not take it anymore." % quitter.employee_name)
-	var left: int = departments.tick_day(target, get_morale_target(target), _session.get_day_number())
+	var left: int = departments.tick_day(target, get_morale_target(target), _session.get_day_number(), losses)
 	if left > 0:
 		_notify(target, GameSession.SEVERITY_WARNING, "Resignations", "%d people could not take it anymore." % left)
 	_reorganize_if_crowded(target)
@@ -943,6 +963,7 @@ func _tick_products(target: CompanyData) -> void:
 		return
 	var effects: EffectSet = get_effects(target)
 	var demand_mult: float = get_mult("demand_mult", effects) * (1.0 + get_bonus("demand_pct", effects) / 100.0)
+	demand_mult *= 1.0 + target.market_reach / 100.0
 	var revenue_mult: float = 1.0 + get_bonus("revenue_pct", effects) / 100.0
 	var total: float = 0.0
 	for project: ProjectData in target.launched_products:
@@ -956,38 +977,87 @@ func _tick_products(target: CompanyData) -> void:
 		_book_hosting(target, hosting)
 
 
-## Researchers earn research points. Everybody else builds, and learns a little on the way.
+## Researchers earn research points and everybody else builds, unless their area does something
+## else. Only the minutes people really worked count, and how well depends on their condition.
 func _work_staff_hour(target: CompanyData) -> void:
 	if target.get_headcount() == 0:
 		return
 	var office_bonus: float = get_office_productivity(target)
 	var effects: EffectSet = get_effects(target)
-	var speed_mult: float = get_team_speed_mult(target, effects)
 	var project: ProjectData = get_active_project(target)
-	for employee: EmployeeData in target.employees:
-		var productivity: float = staff.get_productivity(employee.morale, office_bonus)
-		_work_role_hour(target, project, employee.role_id, employee.skills, 1, productivity, speed_mult, effects)
-	for department: DepartmentData in target.departments:
-		var productivity: float = staff.get_productivity(department.morale, office_bonus)
-		_work_role_hour(
-			target, project, department.role_id, department.skills, department.headcount, productivity, speed_mult, effects
-		)
+	var speed_mult: float = get_team_speed_mult(target, effects) * (1.0 + offices.rate_project(target, project))
+	for office: FloorOffice in offices.get_company_offices(target):
+		for post: StaffPost in office.named_posts:
+			var employee: EmployeeData = post.employee
+			var productivity: float = staff.get_productivity(employee.morale, office_bonus)
+			_work_post_hour(
+				target, project, post, employee.skills, employee.routine.worked_minutes / FounderEngine.MINUTES_PER_HOUR,
+				1, productivity, speed_mult, effects
+			)
+		for crew: Dictionary in office.member_groups:
+			var post: StaffPost = crew["post"]
+			var department: DepartmentData = target.get_department(post.role_id)
+			if department != null and post.is_reachable:
+				_work_post_hour(
+					target, project, post, department.skills, office.slot.crowd.worked_minutes / FounderEngine.MINUTES_PER_HOUR,
+					int(crew["people"]), staff.get_productivity(department.morale, office_bonus), speed_mult, effects
+				)
+	offices.clear_worked_minutes(target)
 
 
-## One hour of several people with the same role and the same skills.
-func _work_role_hour(
-	target: CompanyData, project: ProjectData, role_id: String, skills: Dictionary, people: int,
+## Work of several people with the same role, skills and area. hours is what each of them worked.
+func _work_post_hour(
+	target: CompanyData, project: ProjectData, post: StaffPost, skills: Dictionary, hours: float, people: int,
 	productivity: float, speed_mult: float, effects: EffectSet
 ) -> void:
+	if hours <= 0.0:
+		return
 	var config: Dictionary = _group_rules["research"]
-	if role_id == config["researcher_role_id"]:
-		var level: int = floori(float(skills[staff.get_role(role_id)["primary_skill"]]))
-		target.research_points += people * level * float(config["points_per_hour_per_skill"]) * productivity
-		staff.grow_skills(role_id, skills, 1.0)
-	elif project != null and get_active_project(target) == project:
-		target.research_points += people * float(config["points_per_project_hour"]) * productivity
-		_work_on_project(target, project, skills, people, productivity * speed_mult, effects)
-		staff.grow_skills(role_id, skills, 1.0)
+	var report: AreaReport = offices.get_report(post)
+	var job: String = offices.areas.get_job(post, report)
+	var used_skills: Dictionary = skills
+	productivity *= offices.get_condition_mult(post)
+	if job != AreaEngine.JOB_GENERAL and offices.areas.fits(report.type, post.role_id):
+		productivity *= 1.0 + report.speed_bonus
+		used_skills = offices.areas.get_focused_skills(skills, report.type, staff.get_skill_max())
+	var is_learning: bool = true
+	# A colleague may have finished the product earlier in this hour.
+	var is_busy: bool = project != null and get_active_project(target) == project
+	if job == AreaEngine.JOB_RESEARCH or (job == AreaEngine.JOB_GENERAL and is_researcher(post.role_id)):
+		var level: int = floori(float(used_skills.get(staff.get_role(str(config["researcher_role_id"]))["primary_skill"], 0.0)))
+		target.research_points += people * hours * level * float(config["points_per_hour_per_skill"]) * productivity
+	elif job == AreaEngine.JOB_PROMOTE:
+		_promote(target, project if is_busy else null, report, used_skills, people * hours * productivity)
+	elif job == AreaEngine.JOB_TEST:
+		is_learning = is_busy
+		if is_busy:
+			var fix_mult: float = float(offices.areas.get_rules("testing")["bug_fix_mult"])
+			projects.test(project, used_skills, people * hours, productivity * speed_mult * fix_mult)
+			EventBus.project_progress_updated.emit(target.company_id, project.project_id, project.progress_pct, project.bugs)
+	elif job != AreaEngine.JOB_OPERATE:
+		is_learning = is_busy
+		if is_busy:
+			target.research_points += people * hours * float(config["points_per_project_hour"]) * productivity
+			_work_on_project(target, project, used_skills, people * hours, productivity * speed_mult, effects)
+	if is_learning:
+		staff.grow_skills(post.role_id, skills, hours * float(people) / _count_learners(target, post))
+
+
+## A department learns as one person, however many areas its people work in.
+func _count_learners(target: CompanyData, post: StaffPost) -> float:
+	return 1.0 if post.employee != null else float(target.get_department(post.role_id).headcount)
+
+
+## Marketing people talk about the next product, or about the company while there is none.
+func _promote(target: CompanyData, project: ProjectData, report: AreaReport, skills: Dictionary, hours: float) -> void:
+	var rules: Dictionary = offices.areas.get_rules("marketing")
+	var level: float = 0.0
+	for skill_id: String in report.type["skills"]:
+		level = maxf(level, float(skills.get(skill_id, 0.0)) / 100.0)
+	if project != null and not project.is_launched:
+		projects.add_hype(project, hours * level * float(rules["hype_per_hour"]))
+		return
+	target.market_reach = minf(target.market_reach + hours * level * float(rules["reach_per_hour"]), float(rules["reach_max"]))
 
 
 func _work_on_project(
@@ -1068,11 +1138,11 @@ func _get_best_leadership(target: CompanyData) -> int:
 
 
 func _get_office_average(rate_floor: Callable, target: CompanyData) -> float:
-	var slots: Array[FloorSlot] = get_company_slots(target)
+	var floors: Array[FloorOffice] = offices.get_company_offices(target)
 	var total: float = 0.0
-	for slot: FloorSlot in slots:
-		total += float(rate_floor.call(slot))
-	return total / slots.size() if not slots.is_empty() else 0.0
+	for office: FloorOffice in floors:
+		total += float(rate_floor.call(office))
+	return total / floors.size() if not floors.is_empty() else 0.0
 
 
 ## Bankruptcy closes one company. The founder, the holding and the other companies stay untouched.

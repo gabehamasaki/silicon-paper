@@ -10,21 +10,21 @@
     {
       "station_id": "phone", "title": "Phone",
       "intro": "Your phone shows everything and decides nothing. Go to the right place to act.",
-      "pages": ["Contracts", "Skills", "Perks", "Workstation", "Company", "Projects", "Staff", "Research", "Releases", "Group", "Executives", "Finance", "Market", "Travel"],
+      "pages": ["Contracts", "Skills", "Perks", "Workstation", "Company", "Projects", "Staff", "Offices", "Research", "Releases", "Group", "Executives", "Finance", "Market", "Travel"],
       "free_pages": ["Skills", "Perks", "Releases", "Travel"],
       "company_scope": "remote", "shows_companies": true, "tab_scope": "all"
     },
     {
       "station_id": "computer", "title": "Computer",
       "intro": "Freelance work, and the paperwork of any company that has no office yet.",
-      "pages": ["Contracts", "Workstation", "Company", "Projects", "Staff", "Research"],
+      "pages": ["Contracts", "Workstation", "Company", "Projects", "Staff", "Offices", "Research"],
       "free_pages": [],
       "company_scope": "without_office", "shows_companies": true, "tab_scope": "company"
     },
     {
       "station_id": "office", "title": "Office Terminal",
       "intro": "Everything about the company that works on this floor.",
-      "pages": ["Company", "Projects", "Staff", "Research"],
+      "pages": ["Company", "Projects", "Staff", "Offices", "Research"],
       "free_pages": [],
       "company_scope": "tenant", "shows_companies": false, "tab_scope": "company"
     },
@@ -53,6 +53,7 @@
     { "page_id": "Company", "scope": "company" },
     { "page_id": "Projects", "scope": "company" },
     { "page_id": "Staff", "scope": "company" },
+    { "page_id": "Offices", "scope": "company" },
     { "page_id": "Research", "scope": "company" },
     { "page_id": "Group", "scope": "holding" },
     { "page_id": "Executives", "scope": "holding" },
@@ -60,7 +61,7 @@
     { "page_id": "Market", "scope": "holding" }
   ],
   "remote_access": [
-    { "role_id": "subsidiary_ceo", "per_company": true, "pages": ["Company", "Projects", "Staff", "Research"] },
+    { "role_id": "subsidiary_ceo", "per_company": true, "pages": ["Company", "Projects", "Staff", "Offices", "Research"] },
     { "role_id": "group_cfo", "per_company": false, "pages": ["Finance", "Group"] },
     { "role_id": "chief_legal", "per_company": false, "pages": ["Market"] }
   ],

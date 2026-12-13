@@ -7,8 +7,12 @@ const MESH_NAMES: Array[String] = ["solid", "glow", "glass", "window"]
 
 
 func test_every_furniture_item_has_a_model() -> bool:
+	var provisional: PackedStringArray = []
 	for item: Dictionary in DataLoader.get_entries("furniture", "items"):
 		var item_id: String = str(item["item_id"])
+		if bool(item.get("provisional", false)):
+			provisional.append(item_id)
+			continue
 		check(ModelLibrary.has_model(item_id), "%s has a model" % item_id)
 		var furniture: Node3D = FurnitureBuilder.build(item, true)
 		check(furniture.has_node("%s/solid" % item_id), "%s shows its model" % item_id)
@@ -17,6 +21,12 @@ func test_every_furniture_item_has_a_model() -> bool:
 		var cells: Array = item["footprint"]
 		check(size.x <= float(cells[0]) + 0.1 and size.y <= float(cells[1]) + 0.1, "%s fits its cells: %s" % [item_id, size])
 		furniture.free()
+	for structure: Dictionary in DataLoader.get_entries("furniture", "structures"):
+		if bool(structure.get("provisional", false)):
+			provisional.append(str(structure["item_id"]))
+		else:
+			check(ModelLibrary.has_model(str(structure["item_id"])), "%s has a model" % structure["item_id"])
+	print("  Provisional shapes: %s" % (", ".join(provisional) if not provisional.is_empty() else "none"))
 	return true
 
 

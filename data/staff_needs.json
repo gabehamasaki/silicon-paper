@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "step_minutes": 10,
+  "needs": [
+    { "need_id": "energy", "label": "Energy", "icon": "need_energy", "color": "#FBBF24", "drain_per_hour": 12.0, "overnight": 92.0, "break_text": "Taking a rest", "animation": "idle", "wish_text": "Wants to sit down somewhere soft" },
+    { "need_id": "food", "label": "Food", "icon": "need_hunger", "color": "#FB7185", "drain_per_hour": 13.0, "overnight": 90.0, "break_text": "Having a snack", "animation": "coffee", "wish_text": "Is hungry" },
+    { "need_id": "fun", "label": "Fun", "icon": "need_fun", "color": "#A78BFA", "drain_per_hour": 10.0, "overnight": 88.0, "break_text": "Having fun", "animation": "talk", "wish_text": "Is bored" }
+  ],
+  "breaks": {
+    "seek_below": 46.0, "seek_stagger": 14.0, "chain_below": 78.0, "visit_minutes": 10,
+    "none_before_close_minutes": 30, "max_share": 0.33, "walk_cells_per_minute": 1.6
+  },
+  "crowd": { "comfortable_level": 70.0, "walk_overhead": 0.25 },
+  "condition_mult": { "at_zero": 0.7, "at_full": 1.3 },
+  "strain": {
+    "critical_below": 25.0, "gain_per_need_hour": 0.8, "recover_per_hour": 0.6, "overnight_loss_per_point": 0.4,
+    "morale_per_point": 0.32
+  },
+  "grace_days": { "new_office": 5, "old_save": 14 },
+  "activity_texts": {
+    "away": "At home", "working": "Working", "researching": "Researching", "testing": "Hunting bugs", "promoting": "Planning a campaign",
+    "operating": "Looking after the servers", "idle": "Waiting for a project", "going": "Walking to a break", "returning": "Walking back to work",
+    "waiting": "Waiting for a free spot", "blocked": "Cannot reach the desk"
+  }
+}

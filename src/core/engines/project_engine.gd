@@ -227,6 +227,24 @@ func work(
 	return project.stage
 
 
+## Work of testers: they only look for bugs.
+func test(project: ProjectData, skills: Dictionary, hours: float, speed_mult: float) -> void:
+	var config: Dictionary = _rules["work"]
+	var level: float = get_contribution(project, skills)
+	var output: float = hours * speed_mult * (float(config["base_speed"]) + level * float(config["speed_per_skill_point"]))
+	project.set_bug_points(project.bug_points - output * float(config["bug_fixes_per_hour"]))
+
+
+## The more people already talk about a product, the less another word adds.
+func add_hype(project: ProjectData, amount: float) -> void:
+	project.hype += amount * (1.0 - project.hype / float(_rules["hype"]["max"]))
+
+
+## Bugs per hundred hours of work.
+func get_bug_density(project: ProjectData) -> float:
+	return project.bug_points / (project.effort_hours / 100.0)
+
+
 func is_understaffed(company: CompanyData, project: ProjectData) -> bool:
 	return company.get_headcount() < int(get_scope(project.scope)["min_staff"])
 
@@ -296,9 +314,8 @@ func get_true_score(project: ProjectData, best_leadership: int, bonus_points: fl
 
 
 func get_bug_penalty(project: ProjectData) -> float:
-	var density: float = project.bug_points / (project.effort_hours / 100.0)
 	return minf(
-		density * float(_rules["quality"]["bug_penalty_per_density"]), float(_rules["quality"]["bug_penalty_max"])
+		get_bug_density(project) * float(_rules["quality"]["bug_penalty_per_density"]), float(_rules["quality"]["bug_penalty_max"])
 	)
 
 
@@ -323,10 +340,8 @@ func get_campaign_cost(project: ProjectData, campaign_id: String) -> float:
 	return float(get_campaign(campaign_id)["cost"]) * float(get_scope(project.scope)["marketing_cost_mult"])
 
 
-## The more people already talk about a product, the less another campaign adds.
 func apply_campaign(project: ProjectData, campaign_id: String) -> void:
-	var max_hype: float = float(_rules["hype"]["max"])
-	project.hype += float(get_campaign(campaign_id)["hype"]) * (1.0 - project.hype / max_hype)
+	add_hype(project, float(get_campaign(campaign_id)["hype"]))
 	if not project.campaigns_run.has(campaign_id):
 		project.campaigns_run.append(campaign_id)
 

@@ -19,9 +19,14 @@ func test_every_catalog_id_has_a_picture() -> bool:
 	_check_art("verticals", "verticals", "vertical_id", GameArt.VERTICALS)
 	_check_art("backgrounds", "backgrounds", "background_id", GameArt.BACKGROUNDS)
 	_check_art("real_estate", "buildings", "building_id", GameArt.BUILDINGS)
+	var provisional: PackedStringArray = []
 	for item: Dictionary in DataLoader.get_entries("furniture", "items"):
 		var category: String = GameArt.TROPHIES if bool(item.get("is_trophy", false)) else GameArt.FURNITURE
+		if bool(item.get("provisional", false)):
+			provisional.append(str(item["item_id"]))
+			continue
 		check(GameArt.has(category, str(item["item_id"])), "%s has a picture" % item["item_id"])
+	print("  Furniture without final art: %s" % (", ".join(provisional) if not provisional.is_empty() else "none"))
 	for category: Dictionary in DataLoader.get_entries("awards_config", "categories"):
 		check(GameArt.has(GameArt.TROPHIES, str(category["winner_rewards"]["trophy_item_id"])), "%s has a trophy" % category["label"])
 	return true

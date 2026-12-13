@@ -117,6 +117,52 @@ func _on_minute_passed(_total_minutes: int) -> void:
 		founder.set_vitals(FULL, FULL, 0.0)
 
 
+## One break area on every floor of the managed company that lacks one.
+func build_break_areas() -> void:
+	var offices: OfficeOperations = GameSession.current.operations.offices
+	for office: FloorOffice in offices.get_company_offices(GameSession.current.operations.company):
+		if not offices.has_enough_rest(office):
+			offices.order_break_area(office.building.building_id, office.slot.floor_index)
+
+
+## Everybody wants a break at the next opportunity.
+func tire_staff() -> void:
+	for routine: RoutineData in _get_routines():
+		for need_id: String in routine.needs:
+			routine.needs[need_id] = float(_config["tired_need"])
+		routine.booked_minutes = 0.0
+
+
+## What weeks without a break do.
+func wear_staff_out() -> void:
+	for routine: RoutineData in _get_routines():
+		routine.strain = float(_config["worn_out_strain"])
+
+
+func refresh_staff() -> void:
+	for routine: RoutineData in _get_routines():
+		routine.strain = 0.0
+		for need_id: String in routine.needs:
+			routine.needs[need_id] = FULL
+
+
+## From now on a missing break area counts.
+func end_grace() -> void:
+	for slot: FloorSlot in GameSession.current.operations.get_company_slots():
+		# Zero would mean that it has not started yet.
+		slot.rest_grace_until_day = -1
+
+
+func _get_routines() -> Array[RoutineData]:
+	var operations: CompanyOperations = GameSession.current.operations
+	var routines: Array[RoutineData] = []
+	for employee: EmployeeData in operations.company.employees:
+		routines.append(employee.routine)
+	for slot: FloorSlot in operations.get_company_slots():
+		routines.append(slot.crowd)
+	return routines
+
+
 ## Every founder perk at once, whatever it costs.
 func unlock_all_perks() -> void:
 	var session: GameSession = GameSession.current

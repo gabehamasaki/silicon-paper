@@ -5,7 +5,7 @@ extends HeadlessTestCase
 const LOFT: String = "bldg_starter_loft"
 const TOWER: String = "bldg_silicon_tower"
 const COMPUTER: String = "pc_brickpad_refurbished"
-const COMPANY_PAGES: Array[String] = ["Company", "Projects", "Staff", "Research"]
+const COMPANY_PAGES: Array[String] = ["Company", "Projects", "Staff", "Offices", "Research"]
 
 var _session: GameSession
 var _ops: CompanyOperations

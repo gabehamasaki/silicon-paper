@@ -127,6 +127,10 @@ func grow_skills(role_id: String, skills: Dictionary, hours: float) -> void:
 	skills[skill_id] = minf(level, float(_rules["skill_max"]))
 
 
+func get_skill_max() -> float:
+	return float(_rules["skill_max"])
+
+
 func get_morale_target(comfort: float, founder_leadership: int, is_unpaid: bool) -> float:
 	var target: float = float(_rules["morale_base"]) + comfort
 	target += founder_leadership * float(_rules["morale_per_founder_leadership"])
@@ -150,11 +154,13 @@ func is_quitting(morale: float) -> bool:
 	return morale < float(_rules["morale_quit_below"])
 
 
-## Moves morale towards its target for one day and returns everyone who just quit.
-func tick_day(company: CompanyData, morale_target: float) -> Array[EmployeeData]:
+## Moves morale towards its target for one day and returns everyone who just quit. Every point of
+## personal strain lowers the target by morale_per_strain.
+func tick_day(company: CompanyData, morale_target: float, morale_per_strain: float = 0.0) -> Array[EmployeeData]:
 	var quitters: Array[EmployeeData] = []
 	for employee: EmployeeData in company.employees:
-		employee.morale = drift_morale(employee.morale, morale_target)
+		var own_target: float = maxf(morale_target - employee.routine.strain * morale_per_strain, 0.0)
+		employee.morale = drift_morale(employee.morale, own_target)
 		if is_quitting(employee.morale):
 			quitters.append(employee)
 	for employee: EmployeeData in quitters:

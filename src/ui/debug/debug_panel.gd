@@ -53,6 +53,7 @@ func _rebuild() -> void:
 		founder_row, "Finish contract", _commands.finish_contract, session.freelance.active_contract != null
 	)
 	_add_project_row(column, operations.get_active_project())
+	_add_office_row(column, operations.company)
 	var research_row: HFlowContainer = _add_row(column, "Research")
 	var points: int = int(config["research_points"])
 	_add_action(research_row, "Company +%d" % points, _commands.add_research_points, operations.company != null)
@@ -82,6 +83,17 @@ func _add_project_row(column: BoxContainer, project: ProjectData) -> void:
 		row, "Hype +%d" % int(_commands.get_config()["hype"]), _commands.add_hype,
 		project != null and not project.is_launched
 	)
+
+
+## For the floors of the managed company.
+func _add_office_row(column: BoxContainer, company: CompanyData) -> void:
+	var row: HFlowContainer = _add_row(column, "Office")
+	var has_staff: bool = company != null and company.get_headcount() > 0
+	_add_action(row, "Break areas everywhere", _commands.build_break_areas, has_staff)
+	_add_action(row, "Make staff tired", _commands.tire_staff, has_staff)
+	_add_action(row, "Wear staff out", _commands.wear_staff_out, has_staff)
+	_add_action(row, "Refresh staff", _commands.refresh_staff, has_staff)
+	_add_action(row, "End adaptation time", _commands.end_grace, has_staff)
 
 
 ## Closed places can be entered too. Lobbies need a building, so they are listed by its name.

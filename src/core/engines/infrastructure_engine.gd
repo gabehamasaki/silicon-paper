@@ -2,6 +2,9 @@ class_name InfrastructureEngine
 extends RefCounted
 ## Own servers against rented ones. One unit of compute replaces a fixed amount of hosting per month.
 
+## Set by CompanyOperations. Compute units of one floor assignment, server rooms included.
+var get_floor_compute: Callable
+
 var _rules: Dictionary
 var _layout: OfficeLayout
 var _real_estate: RealEstateEngine
@@ -24,7 +27,7 @@ func _init(
 func get_capacity(company: CompanyData, compute_mult: float) -> float:
 	var total: float = 0.0
 	for assignment: FloorAssignment in company.assigned_floors:
-		total += _layout.sum_floor(_get_slot(assignment), "compute")
+		total += float(get_floor_compute.call(assignment))
 	return total * compute_mult
 
 
