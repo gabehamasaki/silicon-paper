@@ -62,7 +62,14 @@ jobs:
         run: godot --headless --path . --import
 
       - name: Run the tests
-        run: godot --headless --path . --script res://tests/run_headless_tests.gd
+        run: |
+          if ! godot --headless --path . --script res://tests/run_headless_tests.gd > tests.log 2>&1; then
+            cat tests.log
+            # Shows what failed on the page of the run.
+            grep -E '^  FAIL|^       - |^Result' tests.log | head -n 9 | cut -c1-400 | sed 's/^ */::error::/'
+            exit 1
+          fi
+          tail -n 20 tests.log
 
       - name: Stamp the version
         run: |
