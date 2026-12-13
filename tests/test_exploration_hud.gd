@@ -60,7 +60,7 @@ func test_everything_fits_on_the_screen() -> bool:
 	check_equal(strip.size, Vector2(SCREEN.x, HudTopBar.HEIGHT), "The strip stays thin and as wide as the screen")
 	var middle: Control = _hud._top_bar._location_label.get_parent() as Control
 	check(absf(middle.get_global_rect().get_center().x - SCREEN.x * 0.5) < 20.0, "The place is in the middle")
-	var others: Array[Control] = [_hud._contract_tracker, _hud._company_list, _hud._toasts, _hud._travel_dock, _hud._phone_dock]
+	var others: Array[Control] = [_hud._mission_card, _hud._contract_tracker, _hud._company_list, _hud._toasts, _hud._travel_dock, _hud._phone_dock]
 	for control: Control in others:
 		var area: Rect2 = control.get_global_rect()
 		check(screen.encloses(area), "%s is on the screen: %s" % [control.name, area])

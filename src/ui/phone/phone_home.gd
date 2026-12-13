@@ -41,6 +41,8 @@ func _add_apps(access: AccessRules, session: GameSession) -> void:
 		grid.add_child(app)
 		if page_id == CompanyOs.TAB_PERKS and session.founder.perk_points > 0:
 			app.show_count(session.founder.perk_points)
+		elif page_id == CompanyOs.TAB_CHAT and session.story.chat.get_total_unread() > 0:
+			app.show_count(session.story.chat.get_total_unread())
 		elif not access.can_act(page_id, session.operations.company):
 			app.show_lock()
 

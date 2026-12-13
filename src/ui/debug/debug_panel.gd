@@ -68,6 +68,11 @@ func _rebuild() -> void:
 	for skip: Dictionary in config["time_skips"]:
 		_add_action(time_row, str(skip["label"]), _commands.skip_hours.bind(int(skip["hours"])))
 	_add_action(time_row, "Next awards night", _commands.skip_to_awards)
+	var story_row: HFlowContainer = _add_row(column, "Chat")
+	var has_help: bool = session.story.missions.is_help_on
+	_add_action(story_row, "Finish mission", _commands.finish_mission, session.story.missions.has_active())
+	_add_action(story_row, "Help off" if has_help else "Help on", _commands.set_help.bind(not has_help))
+	_add_action(story_row, "All contacts", _commands.add_all_contacts)
 	var station_row: HFlowContainer = _add_row(column, "Open anywhere")
 	for station_id: String in AccessRules.get_station_ids():
 		station_row.add_child(UiFactory.button(station_id.capitalize(), station_requested.emit.bind(station_id)))

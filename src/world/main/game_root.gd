@@ -7,6 +7,8 @@ const FADE_SECONDS: float = 0.25
 const SLEEP_SHADE_ALPHA: float = 0.72
 ## Meters between the head of the founder and the prompt.
 const PROMPT_GAP: float = 0.15
+## Pause between two looks at the missions. Also runs while the clock rests, so a step is ticked off at once.
+const STORY_SECONDS: float = 0.1
 ## Read directly, because the input map belongs to the locked project file.
 const DEBUG_KEY: Key = KEY_F1
 const TRAVEL_KEY: Key = KEY_M
@@ -23,6 +25,7 @@ var _location_id: String = ""
 var _is_autosave_due: bool = false
 ## Layout of the floor when build mode started.
 var _build_revision: int = 0
+var _seconds_since_story: float = 0.0
 var _sound: SoundDirector = SoundDirector.new()
 var _celebration: Celebration = Celebration.new()
 var _orb_layer: OrbLayer = OrbLayer.new()
@@ -66,6 +69,7 @@ func _ready() -> void:
 	_setup_orbs()
 	_hud.company_os_requested.connect(_toggle_company_os)
 	_hud.travel_requested.connect(_open_travel)
+	_hud.chat_requested.connect(_open_chat)
 	_hud.get_prompt_anchor = _get_prompt_anchor
 	_company_os.travel_requested.connect(_on_travel_requested)
 	_founder_creator.founder_confirmed.connect(_on_founder_confirmed)
@@ -123,6 +127,10 @@ func _process(delta: float) -> void:
 	if session.activity != null and not is_interrupted:
 		_advance_activity(delta, session)
 	_update_player(session)
+	_seconds_since_story += delta
+	if _seconds_since_story >= STORY_SECONDS and not _is_transitioning:
+		_seconds_since_story = 0.0
+		_update_story(session)
 
 
 func _input(event: InputEvent) -> void:
@@ -248,6 +256,24 @@ func _open_travel() -> void:
 		_company_os.close()
 	elif _can_open_panel():
 		_company_os.open_travel()
+
+
+## A click on a message or on the mission takes out the phone on that conversation.
+func _open_chat(contact_id: String) -> void:
+	if _can_open_panel():
+		_company_os.open_chat(contact_id)
+
+
+## Ticks off what the player did and tells about messages nobody has read yet.
+func _update_story(session: GameSession) -> void:
+	session.story.update()
+	# A computer fills the screen, so its news waits until the founder stands up.
+	if _company_os.visible and not _company_os.is_phone():
+		return
+	var chat: ChatEngine = session.story.chat
+	for news: Dictionary in chat.take_news():
+		_hud.show_message(chat.get_contact(str(news["contact_id"])), str(news["text"]))
+		_sound.play("info")
 
 
 func _on_travel_requested(mode_id: String, destination_id: String) -> void:

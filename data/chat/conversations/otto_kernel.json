@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "contact_id": "otto_kernel",
+  "conversations": [
+    {
+      "conversation_id": "otto_backup",
+      "when": { "flag": "met_otto" },
+      "start": "question",
+      "nodes": {
+        "question": {
+          "messages": ["Do you have backups."],
+          "choices": [
+            { "text": "Of course.", "next": "tested", "effects": { "trust": 1 } },
+            { "text": "Define backup.", "next": "define", "effects": { "trust": 2 } }
+          ]
+        },
+        "tested": { "messages": ["Tested ones?"], "choices": [{ "text": "I will test them now.", "next": "done", "effects": { "trust": 2 } }, { "text": "No.", "next": "honest", "effects": { "trust": 1 } }] },
+        "define": { "messages": ["A thing you wish for on a Friday evening. Make one today."] },
+        "done": { "messages": ["Good. Go to bed afterwards."] },
+        "honest": { "messages": ["Honest. That is half of it. The other half is the test."] }
+      }
+    }
+  ]
+}

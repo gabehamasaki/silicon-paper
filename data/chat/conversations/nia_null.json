@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "contact_id": "nia_null",
+  "conversations": [
+    {
+      "conversation_id": "nia_check_in",
+      "when": { "flag": "met_nia" },
+      "start": "sleep",
+      "nodes": {
+        "sleep": {
+          "messages": ["Slept seven hours. Nothing was on fire when I woke up. Suspicious."],
+          "choices": [
+            { "text": "Try it again tonight.", "next": "again", "effects": { "trust": 3 } },
+            { "text": "Check the logs anyway.", "next": "logs", "effects": { "trust": 1 } }
+          ]
+        },
+        "again": { "messages": ["Two nights in a row. People will talk.", { "sticker": "sleep" }] },
+        "logs": { "messages": ["I did. The logs slept too."] }
+      }
+    }
+  ]
+}

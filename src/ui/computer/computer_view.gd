@@ -21,6 +21,9 @@ const CUP_SIZE: float = 90.0
 const KEY_NAME: String = "Esc"
 const KEY_POSITION: Vector2 = Vector2(160.0, 836.0)
 const KEY_SIZE: Vector2 = Vector2(162.0, 46.0)
+## A note on the lower edge of the monitor, between the key and the cup.
+const MISSION_POSITION: Vector2 = Vector2(342.0, 838.0)
+const MISSION_WIDTH: float = 1110.0
 const SYSTEM_NAME: String = "Company OS"
 const BAR_HEIGHT: float = 42.0
 const VITAL_BAR_SIZE: Vector2 = Vector2(58.0, 8.0)
@@ -44,6 +47,7 @@ const NOTE_WIDTH: float = 560.0
 var _monitor: Control
 var _screen: Control
 var _content: Control
+var _mission: MissionCard
 
 
 func _init() -> void:
@@ -69,6 +73,9 @@ func _init() -> void:
 	stand_up.position = KEY_POSITION
 	stand_up.size = KEY_SIZE
 	_monitor.add_child(stand_up)
+	_mission = MissionCard.new(MISSION_WIDTH, true, false)
+	_mission.position = MISSION_POSITION
+	_monitor.add_child(_mission)
 	_screen = Control.new()
 	_screen.position = SCREEN_RECT.position
 	_screen.size = SCREEN_RECT.size
@@ -80,6 +87,11 @@ func _init() -> void:
 	_content = Control.new()
 	_content.size = SCREEN_RECT.size
 	_screen.add_child(_content)
+
+
+func _process(_delta: float) -> void:
+	if GameSession.current != null and is_visible_in_tree():
+		_mission.show_mission(GameSession.current.story)
 
 
 func clear() -> void:

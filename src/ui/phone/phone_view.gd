@@ -5,10 +5,14 @@ extends Control
 
 signal app_opened(page_id: String)
 signal home_requested
+signal contact_opened(contact_id: String)
+## The button of an app leaves a conversation first, and then the app.
+signal back_requested
 signal put_away_requested
 
 const FRAME_ID: String = "phone_frame"
 const WALLPAPER_ID: String = "phone_wallpaper"
+const CHAT_PATTERN_ID: String = "chat_background"
 const SCREEN_SIZE: Vector2 = Vector2(412.0, 790.0)
 ## Transparent edge of the frame picture around the screen.
 const FRAME_EDGE: float = 50.0
@@ -33,7 +37,12 @@ const HOME_BAR_SIZE: Vector2 = Vector2(125.0, 6.0)
 const HEADER_TILE_SIZE: float = 42.0
 const HEADER_ICON_SIZE: float = 24.0
 const CLOSE_SIZE: float = 44.0
+const CONTACT_PHOTO_SIZE: float = 46.0
 const KEY_NAME: String = "Tab"
+const MISSION_WIDTH: float = 380.0
+## Space between the phone and the mission beside it.
+const MISSION_GAP: float = 34.0
+const MISSION_TOP: float = 60.0
 const RISE_DISTANCE: float = 120.0
 const RISE_SECONDS: float = 0.18
 
@@ -41,6 +50,8 @@ var _screen: Control
 var _clock: Label
 var _cash: Label
 var _content: Control
+var _mission: MissionCard
+var _session: GameSession
 
 
 func _init() -> void:
@@ -66,6 +77,16 @@ func _init() -> void:
 	put_away.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	put_away.offset_left = -BEZEL * 2.0
 	put_away.offset_right = -BEZEL * 2.0
+	# The phone covers the mission of the HUD, so it stands beside the phone instead.
+	_mission = MissionCard.new(MISSION_WIDTH, false, true)
+	_mission.pressed.connect(func() -> void: contact_opened.emit(_session.story.get_tutor_id()))
+	add_child(_mission)
+	_mission.position = Vector2(-MISSION_GAP - MISSION_WIDTH, MISSION_TOP)
+
+
+func _process(_delta: float) -> void:
+	if _session != null and _session == GameSession.current and is_visible_in_tree():
+		_update_status()
 
 
 func clear() -> void:
@@ -87,15 +108,10 @@ func show_home(access: AccessRules, session: GameSession) -> void:
 ## Returns the column for the page. The hint tells where its decisions are made and stays in view.
 func show_app(page_id: String, note: String, hint: String, session: GameSession) -> BoxContainer:
 	_reset(session)
-	var background: PanelContainer = PanelContainer.new()
-	background.theme_type_variation = &"PhoneScreen"
-	_content.add_child(background)
-	background.size = SCREEN_SIZE
+	_build_background()
 	_build_header(page_id, note)
 	var page: BoxContainer = UiFactory.box(true, 10)
-	page.position = Vector2(PAGE_MARGIN, HEADER_HEIGHT + 12.0)
-	_content.add_child(page)
-	page.size = Vector2(SCREEN_SIZE.x - PAGE_MARGIN * 2.0, SCREEN_SIZE.y - page.position.y - FOOTER_HEIGHT)
+	_place_page(page)
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -106,6 +122,27 @@ func show_app(page_id: String, note: String, hint: String, session: GameSession)
 	if not hint.is_empty():
 		_build_hint(page, hint)
 	return column
+
+
+## Shows the contacts, or the conversation with one of them.
+func show_chat(contact_id: String, session: GameSession) -> void:
+	_reset(session)
+	_build_background()
+	var contact: Dictionary = session.story.chat.get_contact(contact_id)
+	if contact.is_empty():
+		_build_header(CompanyOs.TAB_CHAT, "")
+	else:
+		var pattern: TextureRect = _create_picture(
+			CHAT_PATTERN_ID, Vector2(0.0, HEADER_HEIGHT), Vector2(SCREEN_SIZE.x, SCREEN_SIZE.y - HEADER_HEIGHT - SCREEN_RADIUS)
+		)
+		pattern.stretch_mode = TextureRect.STRETCH_TILE
+		_content.add_child(pattern)
+		_build_bar(
+			Color(str(contact["color"])), ChatArt.photo(contact, CONTACT_PHOTO_SIZE), str(contact["name"]), str(contact["role"])
+		)
+	var view: ChatView = ChatView.new(session, contact_id)
+	view.contact_opened.connect(contact_opened.emit)
+	_place_page(view)
 
 
 ## Width a page has without the scroll bar lying on it.
@@ -122,8 +159,15 @@ func rise() -> void:
 
 func _reset(session: GameSession) -> void:
 	clear()
+	_session = session
+	_update_status()
+
+
+## Messages and rewards arrive while the phone is out, so this never waits for the next page.
+func _update_status() -> void:
 	_clock.text = "%02d:%02d" % [GameState.world_clock.hour, GameState.world_clock.minute]
-	_cash.text = UiFactory.money(session.founder.personal_cash)
+	_cash.text = UiFactory.money(_session.founder.personal_cash)
+	_mission.show_mission(_session.story)
 
 
 func _build_status() -> void:
@@ -161,8 +205,34 @@ func _build_home_bar() -> void:
 	button.add_child(bar)
 
 
+func _build_background() -> void:
+	var background: PanelContainer = PanelContainer.new()
+	background.theme_type_variation = &"PhoneScreen"
+	_content.add_child(background)
+	background.size = SCREEN_SIZE
+
+
+func _place_page(page: BoxContainer) -> void:
+	page.position = Vector2(PAGE_MARGIN, HEADER_HEIGHT + 12.0)
+	_content.add_child(page)
+	page.size = Vector2(SCREEN_SIZE.x - PAGE_MARGIN * 2.0, SCREEN_SIZE.y - page.position.y - FOOTER_HEIGHT)
+
+
 func _build_header(page_id: String, note: String) -> void:
 	var color: Color = CompanyOs.get_color(page_id)
+	var tile: TextureRect = GameArt.rect(GameArt.UI, OsAppButton.TILE_ID, HEADER_TILE_SIZE)
+	tile.self_modulate = color
+	var icon: TextureRect = UiIcons.rect(str(CompanyOs.TAB_ICONS[page_id]), HEADER_ICON_SIZE, Color.WHITE)
+	icon.position = Vector2.ONE * (HEADER_TILE_SIZE - HEADER_ICON_SIZE) * 0.5
+	tile.add_child(icon)
+	var row: BoxContainer = _build_bar(color, tile, CompanyOs.get_caption(page_id))
+	if not note.is_empty():
+		row.add_child(UiFactory.label(note))
+		row.move_child(row.get_child(-1), -2)
+
+
+## The colored bar on top of an app, with a picture, a title and the button that leaves it.
+func _build_bar(color: Color, picture: Control, title_text: String, subtitle: String = "") -> BoxContainer:
 	var style: StyleBoxFlat = StyleBoxFlat.new()
 	style.bg_color = color.lerp(SCREEN_COLOR, HEADER_DARKNESS)
 	style.corner_radius_top_left = SCREEN_RADIUS
@@ -176,26 +246,28 @@ func _build_header(page_id: String, note: String) -> void:
 	header.add_child(row)
 	row.position = Vector2(PAGE_MARGIN + 6.0, STATUS_HEIGHT)
 	row.size = Vector2(SCREEN_SIZE.x - row.position.x - PAGE_MARGIN, HEADER_HEIGHT - STATUS_HEIGHT - 8.0)
-	var tile: TextureRect = GameArt.rect(GameArt.UI, OsAppButton.TILE_ID, HEADER_TILE_SIZE)
-	tile.self_modulate = color
-	row.add_child(tile)
-	var icon: TextureRect = UiIcons.rect(str(CompanyOs.TAB_ICONS[page_id]), HEADER_ICON_SIZE, Color.WHITE)
-	icon.position = Vector2.ONE * (HEADER_TILE_SIZE - HEADER_ICON_SIZE) * 0.5
-	tile.add_child(icon)
-	var title: Label = UiFactory.label(CompanyOs.get_caption(page_id), &"PhoneTitle")
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(title)
-	if not note.is_empty():
-		row.add_child(UiFactory.label(note))
-	var close: Button = UiFactory.button("", home_requested.emit)
+	row.add_child(picture)
+	var titles: BoxContainer = UiFactory.box(true, -2)
+	titles.alignment = BoxContainer.ALIGNMENT_CENTER
+	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(titles)
+	var title: Label = UiFactory.label(title_text, &"PhoneTitle" if subtitle.is_empty() else &"StrongLabel")
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	titles.add_child(title)
+	if not subtitle.is_empty():
+		var details: Label = UiFactory.label(subtitle, UiFactory.MUTED)
+		details.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		titles.add_child(details)
+	var close: Button = UiFactory.button("", back_requested.emit)
 	close.flat = true
-	close.tooltip_text = "Home screen"
+	close.tooltip_text = "Back"
 	close.custom_minimum_size = Vector2(CLOSE_SIZE, CLOSE_SIZE)
 	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(close)
 	var cross: TextureRect = UiIcons.rect("cross", HEADER_ICON_SIZE, CLOSE_COLOR)
 	cross.position = Vector2.ONE * (CLOSE_SIZE - HEADER_ICON_SIZE) * 0.5
 	close.add_child(cross)
+	return row
 
 
 func _build_hint(page: BoxContainer, hint: String) -> void:

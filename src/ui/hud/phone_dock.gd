@@ -11,11 +11,15 @@ const ICON_SIZE: float = 18.0
 ## The phone rests a little lower and rises under the mouse.
 const REST_OFFSET: float = 8.0
 const RISE_SECONDS: float = 0.12
+## Right of the key and the name of the phone.
+const BADGE_POSITION: Vector2 = Vector2(170.0, 74.0)
 
 var _picture: TextureRect
 var _news_icon: TextureRect
 var _news: Label
 var _rise: Tween
+var _unread: int = 0
+var _badge_place: Control
 
 
 func _init() -> void:
@@ -46,6 +50,10 @@ func _init() -> void:
 	column.add_child(key_row)
 	key_row.add_child(KeyCap.new(KEY_NAME))
 	key_row.add_child(UiFactory.label("Phone", &"StrongLabel"))
+	_badge_place = Control.new()
+	_badge_place.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge_place.position = BADGE_POSITION
+	_picture.add_child(_badge_place)
 	mouse_entered.connect(_rise_to.bind(0.0))
 	mouse_exited.connect(_rise_to.bind(REST_OFFSET))
 	clear_news()
@@ -58,6 +66,16 @@ func show_news(title: String, color: Color) -> void:
 
 func clear_news() -> void:
 	show_news(QUIET_TEXT, Color(1.0, 1.0, 1.0, 0.6))
+
+
+## Counts the messages nobody has read yet.
+func show_unread(count: int) -> void:
+	if count == _unread:
+		return
+	_unread = count
+	UiFactory.clear(_badge_place)
+	if count > 0:
+		_badge_place.add_child(ChatView.create_badge(count))
 
 
 func _rise_to(height: float) -> void:

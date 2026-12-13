@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "rules": {
+    "messages_kept_per_contact": 120,
+    "friend_from_hour": 9,
+    "friend_to_hour": 20,
+    "friend_days_after_meeting": 1,
+    "friend_days_between": 3,
+    "friend_open_conversations_max": 1
+  },
+  "mission_contact_id": "uncle_sam",
+  "advanced_when": {
+    "any": [
+      { "at_least": { "products_launched": 1 } },
+      { "at_least": { "offices": 1 } },
+      { "at_least": { "companies": 2 } }
+    ]
+  },
+  "welcome": {
+    "new_game": "sam_hello",
+    "early_save": "sam_hello_early_save",
+    "advanced_save": "sam_hello_advanced_save"
+  },
+  "texts": {
+    "contact_added": "{contact} is now in your contacts.",
+    "contact_added_notice": "New contact",
+    "mission_notice": "New mission: {mission}",
+    "mission_done_notice": "Mission complete: {mission}",
+    "already_done": "You did this one already. It counts.",
+    "reward_cash": "{amount} for your own wallet.",
+    "all_done": "That was the whole list. Nothing else to tick off.",
+    "nothing_left": "You have done everything on my list already."
+  },
+  "contacts": [
+    { "contact_id": "uncle_sam", "name": "Uncle Sam", "role": "Here to help", "picture": "contact_uncle_sam", "color": "#F59E0B", "pace": "instant", "menu_id": "sam_menu" },
+    { "contact_id": "bea_brewster", "name": "Bea Brewster", "role": "Barista, Byte & Brew", "npc_id": "npc_bea_brewster", "known_when": { "flag": "met_bea" }, "color": "#10B981", "pace": "friend" },
+    { "contact_id": "otto_kernel", "name": "Otto Kernel", "role": "Retired Systems Architect", "npc_id": "npc_otto_kernel", "known_when": { "flag": "met_otto" }, "color": "#64748B", "pace": "friend" },
+    { "contact_id": "priya_pitchford", "name": "Priya Pitchford", "role": "Scout, Pitchford Ventures", "npc_id": "npc_priya_pitchford", "known_when": { "flag": "met_priya" }, "color": "#F97066", "pace": "friend" },
+    { "contact_id": "max_watts", "name": "Max Watts", "role": "Owner, Techware", "npc_id": "npc_max_watts", "known_when": { "flag": "met_max" }, "color": "#06B6D4", "pace": "friend" },
+    { "contact_id": "nia_null", "name": "Nia Null", "role": "Burned-out Night Coder", "npc_id": "npc_nia_null", "known_when": { "flag": "met_nia" }, "color": "#8B5CF6", "pace": "friend" }
+  ]
+}

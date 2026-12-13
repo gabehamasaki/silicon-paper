@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "contact_id": "priya_pitchford",
+  "conversations": [
+    {
+      "conversation_id": "priya_first_launch",
+      "when": { "flag": "met_priya", "at_least": { "products_launched": 1 } },
+      "start": "launch",
+      "nodes": {
+        "launch": {
+          "messages": ["You shipped something. I noticed. When {company} wants investors, the desk at Ledger Tower on Silicon Row is where that starts."],
+          "choices": [
+            { "text": "Good to know.", "next": "good", "effects": { "trust": 2 } },
+            { "text": "What would you look at first?", "next": "look", "effects": { "trust": 3 } }
+          ]
+        },
+        "good": { "messages": ["No rush. Investors enjoy being late and calling it timing."] },
+        "look": { "messages": ["Revenue that repeats. Then the founder's face when I ask about it."] }
+      }
+    }
+  ]
+}

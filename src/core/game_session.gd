@@ -21,6 +21,8 @@ var research: ResearchEngine
 var freelance: FreelanceEngine
 var operations: CompanyOperations
 var travel: TravelEngine
+## Contacts, messages and the missions of the tutor.
+var story: StoryOperations
 ## The conversation in progress, or null.
 var dialogue: DialogueEngine
 ## The activity in progress, or null while the founder is free.
@@ -35,6 +37,12 @@ var _day_number: int = 1
 
 ## Starts a new game and makes it the current session. Appearance slots override the defaults.
 static func start_new(founder_name: String, background_id: String, appearance: Dictionary, random_seed: int) -> GameSession:
+	_create(founder_name, background_id, appearance, random_seed)
+	current.story.begin()
+	return current
+
+
+static func _create(founder_name: String, background_id: String, appearance: Dictionary, random_seed: int) -> GameSession:
 	if current != null:
 		current._disconnect_clock()
 	GameState.start_new_game(founder_name, background_id)
@@ -70,7 +78,7 @@ func capture_state() -> Dictionary:
 ## catalogs first, so content added after the save was made is present too.
 static func restore_state(state: Dictionary) -> GameSession:
 	var saved_founder: Dictionary = state["founder"]
-	var session: GameSession = start_new(str(saved_founder["founder_name"]), str(saved_founder["background_id"]), {}, 0)
+	var session: GameSession = _create(str(saved_founder["founder_name"]), str(saved_founder["background_id"]), {}, 0)
 	SaveCodec.restore(GameState.founder, saved_founder)
 	SaveCodec.restore(GameState.holding, state["holding"])
 	SaveCodec.restore(GameState.world_clock, state["world_clock"])
@@ -99,6 +107,7 @@ static func restore_state(state: Dictionary) -> GameSession:
 	session._rebuild_effects()
 	session.operations.relink_projects()
 	session.operations.offices.reset()
+	session.story.after_load()
 	return session
 
 
@@ -109,6 +118,7 @@ func _get_saved_engines() -> Dictionary:
 		"press": operations.press, "calendar": operations.calendar, "awards": operations.awards,
 		"executives": operations.group.executives, "autopilot": operations.group.autopilot,
 		"market": operations.market, "stock": operations.market.stock, "rival_ai": operations.market.rival_ai,
+		"story": story, "chat": story.chat, "missions": story.missions,
 	}
 
 
@@ -140,6 +150,7 @@ func _init(random_seed: int) -> void:
 	# Connected last, so that the day number is already up to date when the company is simulated.
 	operations = CompanyOperations.new(self, random_seed)
 	travel = TravelEngine.new(self)
+	story = StoryOperations.new(self)
 
 
 func get_day_number() -> int:
@@ -341,7 +352,7 @@ func start_dialogue(npc_id: String) -> bool:
 func choose_dialogue_option(index: int) -> void:
 	if dialogue == null:
 		return
-	_apply_dialogue_effects(dialogue.npc_id, dialogue.choose(index))
+	apply_effects(dialogue.npc_id, dialogue.choose(index))
 	if dialogue != null and dialogue.is_finished():
 		end_dialogue()
 
@@ -375,6 +386,9 @@ func _on_minute_passed(total_minutes: int) -> void:
 	var stress_mult: float = 1.0
 	if kind == ActivityData.WORK:
 		stress_mult = float(activity.workspace["stress_mult"])
+		founder.add_stat(StoryConditions.STAT_WORK_MINUTES, 1.0)
+	elif kind in [ActivityData.SLEEP, ActivityData.RELAX]:
+		founder.add_stat(StoryConditions.STAT_REST_MINUTES, 1.0)
 	if founder_engine.tick_minute(kind, effects, stress_mult):
 		_announce_burnout()
 	if activity != null:
@@ -483,7 +497,8 @@ func grant_xp(skill_id: String, amount: float) -> void:
 		post_alert(SEVERITY_SUCCESS, "Skill up", "%s %d" % [_config["skill_labels"][skill_id], level])
 
 
-func _apply_dialogue_effects(npc_id: String, dialogue_effects: Dictionary) -> void:
+## What a conversation or a mission changes. Only personal things, so a chat can do it from anywhere.
+func apply_effects(npc_id: String, dialogue_effects: Dictionary, cash_reason: String = "dialogue") -> void:
 	if dialogue_effects.has("set_flag"):
 		founder.story_flags[dialogue_effects["set_flag"]] = _day_number
 	if dialogue_effects.has("trust"):
@@ -495,7 +510,7 @@ func _apply_dialogue_effects(npc_id: String, dialogue_effects: Dictionary) -> vo
 	for skill_id: String in xp_rewards:
 		grant_xp(skill_id, float(xp_rewards[skill_id]))
 	if dialogue_effects.has("cash"):
-		change_cash(float(dialogue_effects["cash"]), "dialogue")
+		change_cash(float(dialogue_effects["cash"]), cash_reason)
 	if dialogue_effects.has("reputation"):
 		founder_engine.change_reputation(float(dialogue_effects["reputation"]))
 	if dialogue_effects.has("perk_points"):
@@ -557,3 +572,4 @@ func _disconnect_clock() -> void:
 	EventBus.minute_passed.disconnect(_on_minute_passed)
 	EventBus.day_passed.disconnect(_on_day_passed)
 	operations.disconnect_clock()
+	story.disconnect_clock()

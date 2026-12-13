@@ -352,3 +352,52 @@ Comparação com a Fase 6, sem decisões de etapa, em 30 casos (cinco tipos de e
 * **Nota de lançamento:** até cerca de 3 pontos de diferença, quase sempre para cima quando o fundador trabalha sozinho ou as prioridades não são as ideais.
 * **Receita em 90 dias:** de −12% a +20%, por causa da nota.
 * **Grupo grande após 4 anos:** caixa da maior empresa 5% acima.
+
+## 14. Conversas e o Tutor (Fase 8)
+
+O celular tem o aplicativo **Messages**. Nele ficam os contatos do jogador, e um deles é o **Uncle Sam**, o tutor. Regras em `src/core/`; textos, respostas, missões, condições e recompensas em `data/chat/` e `data/missions.json`. Guia de edição: `docs/guia_do_escritor.md`.
+
+### 14.1 Contatos e mensagens
+* Um personagem vira contato quando o jogador o conhece pessoalmente (`known_when`). Hoje conversam pelo celular: Bea, Otto, Priya, Max e Nia. Um aviso curto conta que há um contato novo.
+* Cada contato tem histórico (até 120 mensagens), mensagens não lidas e, no máximo, uma conversa esperando resposta.
+* As respostas usam o mesmo motor dos diálogos presenciais (`DialogueEngine`): confiança, habilidade mínima, marcações da história e efeitos valem igual nos dois lugares.
+* Responder é pessoal, então funciona no celular. Uma mensagem pode dizer aonde ir, mas **nenhum efeito de conversa mexe na empresa**.
+
+### 14.2 Ritmo
+* Uma mensagem nova gera um aviso na tela, um som e um número no celular. Cada contato ocupa só um aviso; o mais novo substitui o anterior. Clicar no aviso abre a conversa.
+* Amigos escrevem entre 9h e 20h, a partir do dia seguinte ao primeiro encontro, com pelo menos 3 dias entre uma conversa e outra, e só quando nenhuma conversa de amigo espera resposta.
+* O tutor não segue essa espera, mas só escreve por causa de uma missão ou de algo que aconteceu: esgotamento, dívida pessoal ou empresa no vermelho.
+* Com um computador do jogo aberto, o aviso espera o jogador levantar.
+
+### 14.3 Uncle Sam
+* Não tem corpo, não aparece no cenário e não está em `npcs.json`. Só existe na conversa.
+* Escreve no primeiro minuto de um jogo novo e dá uma missão por vez. A ajuda pode ser dispensada e chamada de volta na própria conversa, quando o jogador quiser.
+* **Textos provisórios:** todos os arquivos têm `"provisional": true`. Personalidade, passado e parentesco serão definidos pelo escritor.
+
+### 14.4 Missões
+
+| # | Missão | O que conta | Recompensa |
+|---|---|---|---|
+| 1 | Find paid work | aceitar um contrato | $40 |
+| 2 | Work, then rest | 2 h de trabalho e 1 h de descanso | $40 |
+| 3 | Deliver a contract | entregar um contrato | $60 |
+| 4 | Get your own computer | ter um computador | $60 |
+| 5 | Open a company | fundar uma empresa | $100 |
+| 6 | Start a product | iniciar um produto e juntar 10 pontos; escolher como trabalhar na etapa é opcional | $100 |
+| 7 | Launch it | lançar um produto | $150 |
+| 8 | An office and a first hire | andar, mesa e primeira contratação | $150 |
+| 9 | Build a room | sala fechada com porta e uma área de trabalho | $150 |
+| 10 | A place to rest | área de descanso completa | $150 |
+| 11 | Give somebody a place | fixar uma pessoa em uma área | $150 |
+
+* O produto vem antes do escritório porque o fundador consegue lançar o primeiro sozinho, e o aluguel depende de dinheiro da empresa.
+* **Dinheiro pessoal:** toda recompensa vai para a carteira do jogador, e o texto diz isso. As missões 5, 7 e 8 explicam o que sai da carteira pessoal e o que sai da empresa.
+* **Feito antes conta:** a condição olha o estado do jogo, não a ordem. Uma missão já cumprida termina na hora, com a recompensa.
+* **Nada trava:** um passo cumprido fica cumprido, há passos opcionais, qualquer missão pode ser pulada (sem recompensa) e o jogo nunca espera uma missão.
+* A missão atual e o próximo passo ficam na tela do mundo, ao lado do celular aberto e embaixo do monitor dos computadores do jogo.
+
+### 14.5 Saves
+* Formato 5. Guarda contatos, histórico, não lidas, conversa aberta, missões e passos. Avisos na tela não são guardados.
+* **Save antigo no começo do jogo:** o tutor se apresenta e continua de onde o jogador está. O que já foi feito conta, sem pagar recompensa.
+* **Save avançado** (produto lançado, escritório ou mais de uma empresa): uma mensagem curta, sem missão na tela. O jogador pode pedir a lista se quiser, e o começo já aparece como feito.
+* Se o escritor apagar uma missão, um contato ou uma conversa, o save continua abrindo: o histórico fica e as referências quebradas somem.

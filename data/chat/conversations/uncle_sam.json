@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "contact_id": "uncle_sam",
+  "conversations": [
+    {
+      "conversation_id": "sam_hello",
+      "start": "hello",
+      "nodes": {
+        "hello": {
+          "messages": [
+            "Hey {founder}, Uncle Sam here. I want this to go well for you.",
+            "I can walk you through the first steps, one at a time. You set the pace, and every decision stays yours."
+          ],
+          "choices": [
+            { "text": "Please do.", "next": "start" },
+            { "text": "I have done this before.", "next": "leave", "effects": { "help": "off" } }
+          ]
+        },
+        "start": { "messages": ["Good. The current step is always on your screen, and the whole list is here."] },
+        "leave": { "messages": ["Then I will stay out of your way. Write to me any time and I will pick up where you are."] }
+      }
+    },
+    {
+      "conversation_id": "sam_hello_early_save",
+      "start": "hello",
+      "nodes": {
+        "hello": {
+          "messages": ["Hey {founder}, Uncle Sam here. You have already started, so I will pick up where you are."],
+          "choices": [
+            { "text": "Good timing.", "next": "start" },
+            { "text": "I will manage on my own.", "next": "leave", "effects": { "help": "off" } }
+          ]
+        },
+        "start": { "messages": ["What you did before counts. The next step is on your screen."] },
+        "leave": { "messages": ["Understood. Write to me if you change your mind."] }
+      }
+    },
+    {
+      "conversation_id": "sam_hello_advanced_save",
+      "start": "hello",
+      "nodes": {
+        "hello": {
+          "messages": ["Hey {founder}, Uncle Sam here. You are well past the first steps, so I will not walk you through them. If a question comes up, ask me here."],
+          "choices": [
+            { "text": "Thanks. I am fine.", "next": "fine" },
+            { "text": "Show me what I may have missed.", "next": "missed", "effects": { "help": "on" } }
+          ]
+        },
+        "fine": { "messages": ["I can see that. Good luck, {founder}."] },
+        "missed": { "messages": ["Let me check the list. What you already did counts."] }
+      }
+    },
+    {
+      "conversation_id": "sam_goodbye",
+      "when": { "mission_done": "pin_people", "help": true, "at_most": { "mission_active": 0 } },
+      "start": "end",
+      "nodes": {
+        "end": {
+          "messages": [
+            "You know the basics now, {founder}: your wallet, the company's wallet, a product and a place where people can work.",
+            { "sticker": "hug" },
+            "From here on you need no list. I am still here if you want to ask something."
+          ],
+          "choices": [
+            { "text": "Thank you, Sam.", "next": "thanks" }
+          ]
+        },
+        "thanks": { "messages": ["Any time. I mean that."] }
+      }
+    },
+    {
+      "conversation_id": "sam_burnout",
+      "when": { "help": true, "at_least": { "burned_out": 1 } },
+      "start": "tip",
+      "nodes": {
+        "tip": {
+          "messages": ["You are burned out. Nothing is lost, but you cannot work for a few days. Sleep, take breaks, and watch the stress bar next time."],
+          "choices": [
+            { "text": "I will rest.", "next": "rest" },
+            { "text": "The deadline will not.", "next": "deadline" }
+          ]
+        },
+        "rest": { "messages": [{ "sticker": "sleep" }] },
+        "deadline": { "messages": ["There will be another deadline. There always is. Rest first."] }
+      }
+    },
+    {
+      "conversation_id": "sam_debt",
+      "when": { "help": true, "at_most": { "personal_cash": -1 } },
+      "start": "tip",
+      "nodes": {
+        "tip": {
+          "messages": ["Your own wallet is below zero, and debt adds stress every day. A contract pays you directly, so take one at a computer. The company's money is separate and does not pay your living costs."]
+        }
+      }
+    },
+    {
+      "conversation_id": "sam_company_debt",
+      "when": { "help": true, "at_most": { "lowest_company_cash": -1 } },
+      "start": "tip",
+      "nodes": {
+        "tip": {
+          "messages": ["{company} is below zero. That is the company's wallet, not yours. You can move some of your own money in on the Company page, under Invest your own money, or cut what it pays every month."]
+        }
+      }
+    },
+    {
+      "conversation_id": "sam_menu",
+      "start": "menu",
+      "nodes": {
+        "menu": {
+          "choices": [
+            { "text": "Whose money is whose?", "next": "money" },
+            { "text": "What are the coloured orbs?", "next": "orbs" },
+            { "text": "Where do I decide things?", "next": "places" },
+            { "text": "Skip this mission.", "next": "skipped", "when": { "help": true, "at_least": { "mission_active": 1 } }, "effects": { "help": "skip_mission" } },
+            { "text": "I will manage on my own now.", "next": "leave", "when": { "help": true }, "effects": { "help": "off" } },
+            { "text": "I could use your help again.", "next": "return", "when": { "help": false }, "effects": { "help": "on" } }
+          ]
+        },
+        "money": {
+          "messages": [
+            "You have two wallets. Your own pays for food, travel, your computer and whatever you invest. Contracts and my small rewards go there.",
+            "The company has its own. It pays rent, furniture, salaries and products, and it keeps what the products earn."
+          ]
+        },
+        "orbs": { "messages": ["Points. Everybody who works on a product earns them, and each colour is a kind of work: design, engineering, art and so on. The Projects page shows how many the product has."] },
+        "places": { "messages": ["The phone shows everything and decides personal things only. Company decisions are made at a computer, or at the terminal in the company's office once it has one."] },
+        "skipped": { "messages": ["Fine by me. On to the next one."] },
+        "leave": { "messages": ["All right. I will stay quiet until you write."] },
+        "return": { "messages": ["Of course. Let me see where you are."] }
+      }
+    }
+  ]
+}

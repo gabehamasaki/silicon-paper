@@ -19,6 +19,8 @@ static func migrate(content: Dictionary, from_version: int) -> void:
 		_to_version_3(content)
 	if from_version < 4:
 		_to_version_4(content)
+	if from_version < 5:
+		_to_version_5(content)
 
 
 ## Version 2 knows departments. Companies from before have none, and everybody has a name.
@@ -60,6 +62,15 @@ static func _to_version_4(content: Dictionary) -> void:
 			for entry: Variant in entries as Array:
 				if entry is Dictionary and (entry as Dictionary).get(SaveCodec.FIELDS_KEY) is Dictionary:
 					_add_points(entry[SaveCodec.FIELDS_KEY])
+
+
+## Version 5 knows contacts and missions. Games from before never met the tutor, so what they already
+## did is counted while loading. See StoryOperations.after_load.
+static func _to_version_5(content: Dictionary) -> void:
+	var state: Variant = content.get("state")
+	var engines: Variant = (state as Dictionary).get("engines") if state is Dictionary else null
+	if engines is Dictionary:
+		engines["story"] = {"is_from_before_chat": true}
 
 
 static func _add_points(project: Dictionary) -> void:

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "contact_id": "max_watts",
+  "conversations": [
+    {
+      "conversation_id": "max_after_sale",
+      "when": { "flag": "met_max", "at_least": { "computer": 1 } },
+      "start": "care",
+      "nodes": {
+        "care": {
+          "messages": ["Aftercare message! Is the computer still a rectangle?"],
+          "choices": [
+            { "text": "Still a rectangle.", "next": "good", "effects": { "trust": 2 } },
+            { "text": "It hums at night.", "next": "hums", "effects": { "trust": 2 } }
+          ]
+        },
+        "good": { "messages": ["Textbook. Parts are by the wall when you want it faster."] },
+        "hums": { "messages": ["That is the fan. If it starts taking requests, bring it in."] }
+      }
+    }
+  ]
+}

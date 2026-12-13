@@ -26,6 +26,8 @@ var _open_dividers: Dictionary = {}
 var _items: PackedInt32Array = []
 var _rooms: PackedInt32Array = []
 var _room_count: int = 0
+## Counted on the first question, because a plan never changes.
+var _closed_room_count: int = NO_ROOM
 var _reachable: PackedByteArray = []
 var _clear: PackedByteArray = []
 var _paths: AStar2D
@@ -138,6 +140,19 @@ func get_sealed_rooms() -> Array[Vector2i]:
 			found[_rooms[index]] = true
 			cells.append(get_cell(index))
 	return cells
+
+
+## Rooms besides the main one that a door leads to.
+func count_closed_rooms() -> int:
+	if _closed_room_count != NO_ROOM:
+		return _closed_room_count
+	var found: Dictionary = {}
+	for index: int in _rooms.size():
+		if _reachable[index] == 1:
+			found[_rooms[index]] = true
+	found.erase(get_main_room())
+	_closed_room_count = found.size()
+	return _closed_room_count
 
 
 ## True when somebody can stand next to the furniture, or at least squeeze there.

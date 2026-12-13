@@ -10,8 +10,8 @@
     {
       "station_id": "phone", "title": "Phone",
       "intro": "Your phone shows everything and decides nothing. Go to the right place to act.",
-      "pages": ["Contracts", "Skills", "Perks", "Workstation", "Company", "Projects", "Staff", "Offices", "Research", "Releases", "Group", "Executives", "Finance", "Market", "Travel"],
-      "free_pages": ["Skills", "Perks", "Releases", "Travel"],
+      "pages": ["Contracts", "Skills", "Perks", "Workstation", "Company", "Projects", "Staff", "Offices", "Research", "Releases", "Group", "Executives", "Finance", "Market", "Travel", "Messages"],
+      "free_pages": ["Skills", "Perks", "Releases", "Travel", "Messages"],
       "company_scope": "remote", "shows_companies": true, "tab_scope": "all"
     },
     {
@@ -50,6 +50,7 @@
     { "page_id": "Workstation", "scope": "personal" },
     { "page_id": "Releases", "scope": "personal" },
     { "page_id": "Travel", "scope": "personal" },
+    { "page_id": "Messages", "scope": "personal" },
     { "page_id": "Company", "scope": "company" },
     { "page_id": "Projects", "scope": "company" },
     { "page_id": "Staff", "scope": "company" },

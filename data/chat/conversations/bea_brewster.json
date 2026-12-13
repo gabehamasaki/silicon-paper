@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "contact_id": "bea_brewster",
+  "conversations": [
+    {
+      "conversation_id": "bea_quiet_desk",
+      "when": { "flag": "met_bea" },
+      "start": "offer",
+      "nodes": {
+        "offer": {
+          "messages": ["The corner desk is free and the loud table just left. In case you have something to finish."],
+          "choices": [
+            { "text": "On my way.", "next": "coming", "effects": { "trust": 2 } },
+            { "text": "Today I am hiding at home.", "next": "home", "effects": { "trust": 1 } }
+          ]
+        },
+        "coming": { "messages": ["I will not hold it. But I will look at people meaningfully.", { "sticker": "coffee" }] },
+        "home": { "messages": ["Respectable. Drink water at least."] }
+      }
+    },
+    {
+      "conversation_id": "bea_company_news",
+      "when": { "flag": "met_bea", "at_least": { "companies": 1 } },
+      "start": "news",
+      "nodes": {
+        "news": {
+          "messages": ["I hear {company} is a real company now. Do I have to call you boss?"],
+          "choices": [
+            { "text": "Please do not.", "next": "no", "effects": { "trust": 3 } },
+            { "text": "Only on Mondays.", "next": "mondays", "effects": { "trust": 2 } }
+          ]
+        },
+        "no": { "messages": ["Good answer. Your coffee costs the same."] },
+        "mondays": { "messages": ["On Mondays I call everybody the same thing, and it is not boss."] }
+      }
+    }
+  ]
+}

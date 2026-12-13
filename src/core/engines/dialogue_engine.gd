@@ -29,6 +29,15 @@ func _init(dialogue: Dictionary, founder: FounderData, npc_trust: Dictionary, da
 			break
 
 
+## Continues at a node reached earlier.
+func resume(node_id: String) -> void:
+	_current_node_id = node_id if _nodes.has(node_id) else ""
+
+
+func get_node_id() -> String:
+	return _current_node_id
+
+
 func is_finished() -> bool:
 	return _current_node_id.is_empty()
 
@@ -44,7 +53,7 @@ func get_choices() -> Array[Dictionary]:
 	var visible_choices: Array[Dictionary] = []
 	if is_finished():
 		return visible_choices
-	var choices: Array = _nodes[_current_node_id]["choices"]
+	var choices: Array = _nodes[_current_node_id].get("choices", [])
 	for index: int in range(choices.size()):
 		var choice: Dictionary = choices[index]
 		if _is_hidden(choice, index):
@@ -63,7 +72,7 @@ func get_choices() -> Array[Dictionary]:
 func choose(index: int) -> Dictionary:
 	if is_finished():
 		return {}
-	var choices: Array = _nodes[_current_node_id]["choices"]
+	var choices: Array = _nodes[_current_node_id].get("choices", [])
 	if index < 0 or index >= choices.size():
 		return {}
 	var choice: Dictionary = choices[index]
@@ -71,7 +80,7 @@ func choose(index: int) -> Dictionary:
 		return {}
 	if bool(choice.get("once_per_day", false)):
 		_founder.story_flags[_get_daily_flag(index)] = _day_number
-	_current_node_id = choice["next"]
+	_current_node_id = choice.get("next", "")
 	return choice.get("effects", {})
 
 

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "missions": [
+    {
+      "mission_id": "first_contract",
+      "title": "Find paid work",
+      "messages": ["You have {cash} of your own and living costs every day, so let us get you paid first."],
+      "steps": [
+        { "step_id": "visit_cafe", "text": "Go to Byte & Brew, the cafe on Silicon Row. It is open from 7:00 to 23:00.", "optional": true, "when": { "at_location": "interior_byte_and_brew" } },
+        { "step_id": "accept", "text": "Use the coworking desk there, choose Use the computer and accept an offer under Contracts.", "when": { "any": [{ "at_least": { "contracts_active": 1 } }, { "at_least": { "contracts_completed": 1 } }] } }
+      ],
+      "done_messages": ["That is a contract. The deadline is on your screen."],
+      "reward": { "cash": 40 }
+    },
+    {
+      "mission_id": "first_hours",
+      "title": "Work, then rest",
+      "messages": ["Work costs energy and adds stress. Rest gives it back. Both are part of the job."],
+      "steps": [
+        { "step_id": "work", "text": "Work 2 hours on the contract at the coworking desk.", "when": { "any": [{ "at_least": { "work_hours": 2 } }, { "at_least": { "contracts_completed": 1 } }] } },
+        { "step_id": "rest", "text": "Rest for 1 hour: sleep or take a break at your apartment.", "when": { "any": [{ "at_least": { "rest_hours": 1 } }, { "at_least": { "companies_founded": 1 } }] } }
+      ],
+      "done_messages": ["Good. When the stress bar is full you cannot work for days, so do this before it is."],
+      "reward": { "cash": 40 }
+    },
+    {
+      "mission_id": "first_delivery",
+      "title": "Deliver a contract",
+      "messages": ["Now finish it. If a deadline slips you lose a little reputation, and you can take another contract."],
+      "steps": [
+        { "step_id": "deliver", "text": "Work until the contract reaches 100%. It is delivered by itself.", "when": { "at_least": { "contracts_completed": 1 } } }
+      ],
+      "done_messages": ["Delivered and paid. That money is yours, not a company's."],
+      "reward": { "cash": 60 }
+    },
+    {
+      "mission_id": "own_computer",
+      "title": "Get your own computer",
+      "messages": ["The desk at the cafe costs money every hour. With a computer of your own you can work at home for free."],
+      "steps": [
+        { "step_id": "save_up", "text": "Have $950 of your own. More contracts will get you there.", "optional": true, "when": { "any": [{ "at_least": { "personal_cash": 950 } }, { "at_least": { "computer": 1 } }] } },
+        { "step_id": "buy", "text": "Buy a computer at Techware on Silicon Row, open from 9:00 to 20:00. The refurbished one is enough.", "when": { "at_least": { "computer": 1 } } }
+      ],
+      "done_messages": ["It is on your desk at home already. You can work and use the computer there."],
+      "reward": { "cash": 60 }
+    },
+    {
+      "mission_id": "found_company",
+      "title": "Open a company",
+      "messages": [
+        "Next, a company. Mind the two wallets: the money you found it with leaves yours and belongs to the company.",
+        "The company pays its own rent, people and products. Your food, travel and computer still come from your wallet."
+      ],
+      "steps": [
+        { "step_id": "save_up", "text": "Have $2,750 of your own: $750 to register and at least $2,000 for the company.", "optional": true, "when": { "any": [{ "at_least": { "personal_cash": 2750 } }, { "at_least": { "companies_founded": 1 } }] } },
+        { "step_id": "found", "text": "Use a computer, open Company, pick a name and a field and found it. Keep some money for yourself.", "when": { "any": [{ "at_least": { "companies_founded": 1 } }, { "at_least": { "companies": 1 } }] } }
+      ],
+      "done_messages": ["{company} exists. It has its own money now: {company_cash}. Yours is {cash}."],
+      "reward": { "cash": 100 }
+    },
+    {
+      "mission_id": "first_project",
+      "title": "Start a product",
+      "messages": ["A company lives from what it sells. A small product can be built by you alone, without an office."],
+      "steps": [
+        { "step_id": "start", "text": "Use a computer, open Projects, press New Project and start the smallest size.", "when": { "any": [{ "at_least": { "projects": 1 } }, { "at_least": { "products_launched": 1 } }] } },
+        { "step_id": "points", "text": "Work on the product. The coloured orbs are points: collect 10 of any kind.", "when": { "any": [{ "at_least": { "product_points": 10 } }, { "at_least": { "products_launched": 1 } }] } },
+        { "step_id": "stage", "text": "Choose how to work in the current stage, on the product's card under Projects.", "optional": true, "when": { "any": [{ "at_least": { "stage_choices": 1 } }, { "at_least": { "products_launched": 1 } }] } }
+      ],
+      "done_messages": ["You are building something. Every colour is a kind of work, and the product needs more of some than of others."],
+      "reward": { "cash": 100 }
+    },
+    {
+      "mission_id": "first_launch",
+      "title": "Launch it",
+      "messages": ["This one takes weeks. Live Your Routine at your desk passes whole days, and a contract now and then keeps your own wallet alive."],
+      "steps": [
+        { "step_id": "finish", "text": "Finish the development. You can choose how to work in each new stage.", "optional": true, "when": { "any": [{ "at_least": { "products_finished": 1 } }, { "at_least": { "products_launched": 1 } }] } },
+        { "step_id": "launch", "text": "Open Projects at a computer and press Launch when you think it is ready.", "when": { "at_least": { "products_launched": 1 } } }
+      ],
+      "done_messages": [{ "sticker": "ship" }, "It is out. What it sells goes to {company}, not to your wallet."],
+      "reward": { "cash": 150 }
+    },
+    {
+      "mission_id": "first_office",
+      "title": "An office and a first hire",
+      "messages": ["When the company can afford rent every month, it can have an office. There is no hurry. The company pays for all of this, not you."],
+      "steps": [
+        { "step_id": "rent", "text": "Rent a floor at the elevator of an office building. Byte Incubator Annex on Silicon Row is the cheapest.", "when": { "at_least": { "offices": 1 } } },
+        { "step_id": "desk", "text": "Stand on your floor, press B and place a desk where somebody can work.", "when": { "at_least": { "desks": 1 } } },
+        { "step_id": "hire", "text": "Use the terminal by the elevator, open Staff and hire somebody.", "when": { "any": [{ "at_least": { "employees": 1 } }, { "at_least": { "people_hired": 1 } }] } }
+      ],
+      "done_messages": ["{company} has a first employee. The salary is due every month, so keep an eye on the company's money."],
+      "reward": { "cash": 150 }
+    },
+    {
+      "mission_id": "first_room",
+      "title": "Build a room",
+      "messages": ["Walls keep noise out, and a painted area tells people what a place is for."],
+      "steps": [
+        { "step_id": "room", "text": "Press B in your office and close off a room with walls. Put a door in it, or nobody gets in.", "when": { "at_least": { "rooms": 1 } } },
+        { "step_id": "area", "text": "Paint a work area, such as Development, over some desks under Areas.", "when": { "at_least": { "work_areas": 1 } } }
+      ],
+      "done_messages": ["That already looks like a plan. People whose job fits the area work faster there."],
+      "reward": { "cash": 150 }
+    },
+    {
+      "mission_id": "break_area",
+      "title": "A place to rest",
+      "messages": ["Your people get tired like you do. Without a place to rest they get slower, then unhappy."],
+      "steps": [
+        { "step_id": "rest", "text": "Press B in your office, open Areas and use Set up a break area. The area must have all it needs.", "when": { "at_least": { "break_areas": 1 } } }
+      ],
+      "done_messages": ["Good. They will find it by themselves when they need it."],
+      "reward": { "cash": 150 }
+    },
+    {
+      "mission_id": "pin_people",
+      "title": "Give somebody a place",
+      "messages": ["People pick a seat on their own. If you want somebody in a certain area, you can say so."],
+      "steps": [
+        { "step_id": "pin", "text": "Use the terminal, open Offices and change Any seat to an area for one person.", "when": { "at_least": { "pinned_people": 1 } } }
+      ],
+      "done_messages": ["Done. They keep that place until you change it."],
+      "reward": { "cash": 150 }
+    }
+  ]
+}

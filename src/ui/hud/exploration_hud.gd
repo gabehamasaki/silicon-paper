@@ -4,6 +4,7 @@ extends Control
 
 signal company_os_requested
 signal travel_requested
+signal chat_requested(contact_id: String)
 
 const TOAST_SECONDS: float = 4.5
 const MAX_TOASTS: int = 4
@@ -13,6 +14,9 @@ const TOAST_TITLE_LINES: int = 2
 const TOAST_TEXT_LINES: int = 4
 const MARGIN: float = 18.0
 const ACTIVITY_WIDTH: float = 440.0
+const MESSAGE_PHOTO_SIZE: float = 44.0
+const MESSAGE_PADDING: Vector4 = Vector4(20.0, 16.0, 20.0, 22.0)
+const MESSAGE_LINES: int = 2
 const HINT_OUTLINE: int = 6
 const HINT_OUTLINE_COLOR: Color = Color("#0B1120")
 const CONTRACT_COLOR: Color = Color("#10B981")
@@ -38,6 +42,7 @@ const REFRESH_SECONDS: float = 0.1
 var get_prompt_anchor: Callable
 
 var _top_bar: HudTopBar
+var _mission_card: MissionCard
 var _contract_tracker: HudTracker
 var _company_list: HudCompanyList
 var _prompt: HudPrompt
@@ -92,6 +97,8 @@ func refresh() -> void:
 	_top_bar.show_founder(session.founder)
 	_top_bar.show_time(GameState.world_clock)
 	_top_bar.show_speed(SimulationClock.speed_multiplier)
+	_mission_card.show_mission(session.story)
+	_phone_dock.show_unread(session.story.chat.get_total_unread())
 	_refresh_contract(session)
 	_refresh_companies(session.operations)
 	_refresh_activity(session)
@@ -140,6 +147,9 @@ func _place_prompt() -> void:
 func _build_trackers() -> void:
 	var column: BoxContainer = UiFactory.box(true, JOB_GAP)
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_mission_card = MissionCard.new(HudTracker.WIDTH, false, true)
+	_mission_card.pressed.connect(func() -> void: chat_requested.emit(GameSession.current.story.get_tutor_id()))
+	column.add_child(_mission_card)
 	_contract_tracker = HudTracker.new("briefcase", CONTRACT_COLOR, &"HudEnergyBar")
 	_contract_tracker.hide()
 	column.add_child(_contract_tracker)
@@ -223,8 +233,9 @@ func _refresh_companies(operations: CompanyOperations) -> void:
 ## The list of companies ends above the phone, whether the phone is out or not.
 func _fit_jobs() -> void:
 	var height: float = size.y - HudTopBar.HEIGHT - MARGIN * 2.0 - PhoneDock.DOCK_SIZE.y
-	if _contract_tracker.visible:
-		height -= _contract_tracker.get_combined_minimum_size().y + JOB_GAP
+	for card: Control in [_mission_card, _contract_tracker] as Array[Control]:
+		if card.visible:
+			height -= card.get_combined_minimum_size().y + JOB_GAP
 	_company_list.available_height = height
 
 
@@ -237,10 +248,6 @@ func _refresh_activity(session: GameSession) -> void:
 
 func _show_toast(severity: String, title: String, description: String) -> void:
 	_forget_old_game()
-	while _toasts.get_child_count() >= MAX_TOASTS:
-		var oldest: Node = _toasts.get_child(0)
-		_toasts.remove_child(oldest)
-		oldest.queue_free()
 	var color: Color = Color(str(SEVERITY_COLORS.get(severity, "#FFFFFF")))
 	_phone_dock.show_news(title, color)
 	var toast: PanelContainer = PanelContainer.new()
@@ -258,6 +265,47 @@ func _show_toast(severity: String, title: String, description: String) -> void:
 	description_label.max_lines_visible = TOAST_TEXT_LINES
 	description_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	column.add_child(description_label)
+	_add_toast(toast)
+
+
+## Says that somebody wrote. A newer message of the same contact takes the place of the old notice.
+func show_message(contact: Dictionary, text: String) -> void:
+	_forget_old_game()
+	var contact_id: String = contact["contact_id"]
+	for other: Node in _toasts.get_children():
+		if str(other.get_meta(&"contact_id", "")) == contact_id:
+			_remove_toast(other)
+	_phone_dock.show_news(str(contact["name"]), Color(str(contact["color"])))
+	var toast: PanelContainer = ChatArt.panel("notice", MESSAGE_PADDING)
+	toast.set_meta(&"contact_id", contact_id)
+	var row: BoxContainer = UiFactory.box(false, 12)
+	toast.add_child(row)
+	row.add_child(ChatArt.photo(contact, MESSAGE_PHOTO_SIZE))
+	var column: BoxContainer = UiFactory.box(true, 0)
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(column)
+	column.add_child(UiFactory.label(str(contact["name"]), &"StrongLabel"))
+	var text_label: Label = UiFactory.label(text, UiFactory.MUTED, true)
+	text_label.max_lines_visible = MESSAGE_LINES
+	text_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	column.add_child(text_label)
+	var button: Button = UiFactory.button("", chat_requested.emit.bind(contact_id))
+	button.flat = true
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for state: String in ["normal", "hover", "pressed"]:
+		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	toast.add_child(button)
+	_add_toast(toast)
+
+
+func _remove_toast(toast: Node) -> void:
+	_toasts.remove_child(toast)
+	toast.queue_free()
+
+
+func _add_toast(toast: PanelContainer) -> void:
+	while _toasts.get_child_count() >= MAX_TOASTS:
+		_remove_toast(_toasts.get_child(0))
 	_toasts.add_child(toast)
 	var tween: Tween = toast.create_tween()
 	tween.tween_interval(TOAST_SECONDS)

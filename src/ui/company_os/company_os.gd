@@ -22,9 +22,10 @@ const TAB_EXECUTIVES: String = "Executives"
 const TAB_FINANCE: String = "Finance"
 const TAB_MARKET: String = "Market"
 const TAB_TRAVEL: String = "Travel"
+const TAB_CHAT: String = "Messages"
 const TABS: Array[String] = [
 	TAB_CONTRACTS, TAB_SKILLS, TAB_PERKS, TAB_WORKSTATION, TAB_COMPANY, TAB_PROJECTS, TAB_STAFF,
-	TAB_OFFICES, TAB_RESEARCH, TAB_RELEASES, TAB_GROUP, TAB_EXECUTIVES, TAB_FINANCE, TAB_MARKET, TAB_TRAVEL
+	TAB_OFFICES, TAB_RESEARCH, TAB_RELEASES, TAB_GROUP, TAB_EXECUTIVES, TAB_FINANCE, TAB_MARKET, TAB_TRAVEL, TAB_CHAT
 ]
 const TAB_ICONS: Dictionary = {
 	TAB_CONTRACTS: "briefcase",
@@ -42,6 +43,7 @@ const TAB_ICONS: Dictionary = {
 	TAB_FINANCE: "coins",
 	TAB_MARKET: "chart_line",
 	TAB_TRAVEL: "metro",
+	TAB_CHAT: "chat",
 }
 const TAB_CAPTIONS: Dictionary = {TAB_WORKSTATION: "My PC"}
 const TAB_COLORS: Dictionary = {
@@ -60,6 +62,7 @@ const TAB_COLORS: Dictionary = {
 	TAB_FINANCE: "#2563EB",
 	TAB_MARKET: "#D97757",
 	TAB_TRAVEL: "#3F9A63",
+	TAB_CHAT: "#D946EF",
 }
 ## Pages outside of the company pages that also depend on the chosen company.
 const EXTRA_COMPANY_TABS: Array[String] = [TAB_FINANCE, TAB_EXECUTIVES]
@@ -69,6 +72,10 @@ const PHONE_BACKDROP_COLOR: Color = Color(0.02, 0.03, 0.07, 0.28)
 var _current_tab: String = TAB_CONTRACTS
 ## True without an open app: the home screen of the phone, or the bare desktop of a computer.
 var _is_home: bool = false
+## Whose conversation is open in the chat. Empty for the list of contacts.
+var _contact_id: String = ""
+## State of the chat when the home screen was drawn.
+var _chat_revision: int = -1
 var _phone: PhoneView
 var _computer: ComputerView
 var _access: AccessRules
@@ -99,6 +106,8 @@ func _ready() -> void:
 	add_child(_phone)
 	_phone.app_opened.connect(_select_tab)
 	_phone.home_requested.connect(_show_home)
+	_phone.back_requested.connect(_go_back)
+	_phone.contact_opened.connect(_show_contact)
 	_phone.put_away_requested.connect(close)
 	_backdrop.gui_input.connect(_on_backdrop_input)
 	_computer = ComputerView.new()
@@ -108,6 +117,14 @@ func _ready() -> void:
 	_computer.stand_up_requested.connect(close)
 	# Phone and computer replace the plain window of the other panels.
 	_frame.hide()
+
+
+## The number on the chat app follows messages that arrive while the home screen is open.
+func _process(_delta: float) -> void:
+	if not visible or not _is_home or GameSession.current == null or not is_phone():
+		return
+	if _chat_revision != GameSession.current.story.chat.revision:
+		_rebuild()
 
 
 func open() -> void:
@@ -120,7 +137,7 @@ func open() -> void:
 ## Leaves an app of the phone first. A computer is left at once.
 func cancel() -> void:
 	if is_phone() and not _is_home:
-		_show_home()
+		_go_back()
 	else:
 		close()
 
@@ -146,6 +163,7 @@ func open_station(station_id: String, entity_id: String = "") -> void:
 	if station_id == AccessRules.STATION_OFFICE:
 		GameSession.current.operations.manage_company(entity_id)
 	_is_home = is_phone()
+	_contact_id = ""
 	open()
 
 
@@ -153,6 +171,15 @@ func open_station(station_id: String, entity_id: String = "") -> void:
 func open_travel() -> void:
 	get_access().enter(AccessRules.get_default_station_id())
 	_current_tab = TAB_TRAVEL
+	_is_home = false
+	open()
+
+
+## Takes out the phone on the conversation with a contact.
+func open_chat(contact_id: String) -> void:
+	get_access().enter(AccessRules.get_default_station_id())
+	_contact_id = contact_id
+	_current_tab = TAB_CHAT
 	_is_home = false
 	open()
 
@@ -184,7 +211,11 @@ func _rebuild() -> void:
 
 func _rebuild_phone(session: GameSession, access: AccessRules) -> void:
 	if _is_home:
+		_chat_revision = session.story.chat.revision
 		_phone.show_home(access, session)
+		return
+	if _current_tab == TAB_CHAT:
+		_phone.show_chat(_contact_id, session)
 		return
 	var note: String = "%d points" % session.founder.perk_points if _current_tab in [TAB_SKILLS, TAB_PERKS] else ""
 	var hint: String = access.get_hint(_current_tab, session.operations.company)
@@ -277,8 +308,25 @@ func _refresh_if_open() -> void:
 
 func _select_tab(tab_name: String) -> void:
 	_current_tab = tab_name
+	_contact_id = ""
 	_is_home = false
 	_rebuild()
+
+
+func _show_contact(contact_id: String) -> void:
+	_current_tab = TAB_CHAT
+	_contact_id = contact_id
+	_is_home = false
+	_rebuild()
+
+
+## One step back: from a conversation to the contacts, from an app to the home screen.
+func _go_back() -> void:
+	if _current_tab == TAB_CHAT and not _contact_id.is_empty():
+		_contact_id = ""
+		_rebuild()
+	else:
+		_show_home()
 
 
 func _show_home() -> void:

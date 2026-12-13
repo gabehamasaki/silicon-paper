@@ -227,3 +227,19 @@ func give_computer() -> void:
 		"parody_registry", "hardware_items", "item_id", str(_config["computer_item_id"])
 	)
 	founder.installed_hardware[item["category"]] = item["item_id"]
+
+
+## Leaves the running mission behind as if it was done, with its reward.
+func finish_mission() -> void:
+	GameSession.current.story.finish_mission()
+
+
+func set_help(is_on: bool) -> void:
+	GameSession.current.story.set_help(is_on)
+
+
+## Adds everybody who has a chat, without meeting them.
+func add_all_contacts() -> void:
+	var session: GameSession = GameSession.current
+	for contact: Dictionary in session.story.chat.get_all_contacts():
+		session.story.chat.add_contact(str(contact["contact_id"]), session.get_day_number())
