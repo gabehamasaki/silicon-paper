@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "rivals": [
+    {
+      "rival_id": "macrohard",
+      "aggression": 0.7,
+      "name": "Macrohard Corp",
+      "ticker": "MCHD",
+      "primary_verticals": [
+        "saas",
+        "cloud",
+        "games"
+      ],
+      "starting_valuation": 950000000,
+      "avg_quality": 78,
+      "launch_cadence_months": 9
+    },
+    {
+      "rival_id": "pear_inc",
+      "aggression": 0.4,
+      "name": "Pear Inc.",
+      "ticker": "PEAR",
+      "primary_verticals": [
+        "saas",
+        "ai"
+      ],
+      "starting_valuation": 1100000000,
+      "avg_quality": 86,
+      "launch_cadence_months": 12
+    },
+    {
+      "rival_id": "goggle",
+      "aggression": 0.6,
+      "name": "Goggle Holdings",
+      "ticker": "GOGL",
+      "primary_verticals": [
+        "data",
+        "cloud",
+        "ai"
+      ],
+      "starting_valuation": 980000000,
+      "avg_quality": 82,
+      "launch_cadence_months": 8
+    },
+    {
+      "rival_id": "amazoon",
+      "aggression": 0.8,
+      "name": "Amazoon Web Cloud",
+      "ticker": "AMZNX",
+      "primary_verticals": [
+        "cloud",
+        "data"
+      ],
+      "starting_valuation": 880000000,
+      "avg_quality": 81,
+      "launch_cadence_months": 10
+    },
+    {
+      "rival_id": "openmind",
+      "aggression": 0.3,
+      "name": "OpenMind Research",
+      "ticker": "OPMD",
+      "primary_verticals": [
+        "ai"
+      ],
+      "starting_valuation": 120000000,
+      "avg_quality": 88,
+      "launch_cadence_months": 9
+    },
+    {
+      "rival_id": "gvidia",
+      "aggression": 0.5,
+      "name": "Gvidia Silicon",
+      "ticker": "GVID",
+      "primary_verticals": [
+        "cloud",
+        "ai"
+      ],
+      "starting_valuation": 760000000,
+      "avg_quality": 87,
+      "launch_cadence_months": 12
+    },
+    {
+      "rival_id": "valvix",
+      "aggression": 0.1,
+      "ceo_npc_id": "npc_victor_valvix",
+      "name": "Valvix Interactive",
+      "ticker": "VLVX",
+      "primary_verticals": [
+        "games"
+      ],
+      "starting_valuation": 85000000,
+      "avg_quality": 90,
+      "launch_cadence_months": 24,
+      "is_private": true
+    },
+    {
+      "rival_id": "rockstone",
+      "aggression": 0.4,
+      "ceo_npc_id": "npc_roxy_stone",
+      "name": "Rockstone Games",
+      "ticker": "RKST",
+      "primary_verticals": [
+        "games"
+      ],
+      "starting_valuation": 140000000,
+      "avg_quality": 92,
+      "launch_cadence_months": 18
+    },
+    {
+      "rival_id": "fromsteel",
+      "aggression": 0.2,
+      "name": "FromSteel Studios",
+      "ticker": "FRST",
+      "primary_verticals": [
+        "games"
+      ],
+      "starting_valuation": 42000000,
+      "avg_quality": 89,
+      "launch_cadence_months": 15
+    },
+    {
+      "rival_id": "ubihard",
+      "aggression": 0.9,
+      "ceo_npc_id": "npc_uma_hard",
+      "name": "UbiHard Entertainment",
+      "ticker": "UBHD",
+      "primary_verticals": [
+        "games"
+      ],
+      "starting_valuation": 38000000,
+      "avg_quality": 72,
+      "launch_cadence_months": 6
+    }
+  ]
+}

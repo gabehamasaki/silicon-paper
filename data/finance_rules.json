@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "holder_ids": { "public": "public" },
+  "holder_labels": { "founder": "You", "public": "Public float" },
+  "valuation": {
+    "revenue_reasons": ["product_income", "patent_royalties", "sublease_income", "investment_income"],
+    "trailing_months": 3,
+    "reputation_value": 20000,
+    "min_valuation": 10000,
+    "holding_multiple": 4.0,
+    "default_multiple": 3.0
+  },
+  "funding": {
+    "investor_npc_id": "npc_priya_pitchford",
+    "negotiation_skill_id": "negotiation",
+    "negotiation_effect_id": "negotiation_bonus",
+    "dilution_effect_id": "vc_dilution_mult",
+    "valuation_pct_per_negotiation_point": 0.25,
+    "valuation_pct_per_trust_point": 0.3,
+    "covenant_met_reputation": 3.0,
+    "rounds": [
+      {
+        "round_id": "angel", "label": "Angel", "investor": "Halo Effect Angels",
+        "min_valuation": 25000, "min_reputation": 0, "equity_pct": 10.0,
+        "covenant": { "growth_pct": 25.0, "months": 12, "penalty_equity_pct": 2.0 }
+      },
+      {
+        "round_id": "seed", "label": "Seed", "investor": "Pitchford Ventures",
+        "min_valuation": 150000, "min_reputation": 10, "equity_pct": 15.0,
+        "covenant": { "growth_pct": 40.0, "months": 12, "penalty_equity_pct": 3.0 }
+      },
+      {
+        "round_id": "series_a", "label": "Series A", "investor": "Burn Rate Partners",
+        "min_valuation": 1000000, "min_reputation": 25, "equity_pct": 18.0,
+        "covenant": { "growth_pct": 50.0, "months": 18, "penalty_equity_pct": 4.0 }
+      },
+      {
+        "round_id": "series_b", "label": "Series B", "investor": "Unicorn Stable Capital",
+        "min_valuation": 8000000, "min_reputation": 40, "equity_pct": 15.0,
+        "covenant": { "growth_pct": 50.0, "months": 18, "penalty_equity_pct": 4.0 }
+      },
+      {
+        "round_id": "series_c", "label": "Series C", "investor": "Late Stage Fright Growth",
+        "min_valuation": 40000000, "min_reputation": 55, "equity_pct": 12.0,
+        "covenant": { "growth_pct": 40.0, "months": 24, "penalty_equity_pct": 5.0 }
+      }
+    ]
+  },
+  "ipo": {
+    "exchange_name": "Nasduck",
+    "min_valuation": 5000000,
+    "min_reputation": 40,
+    "float_options_pct": [10, 20, 30],
+    "fee_pct": 6.0,
+    "listing_price": 20.0,
+    "reputation_bonus": 5.0,
+    "holding_min_control_pct": 50.1,
+    "fallback_ticker": "CO"
+  },
+  "shares": {
+    "issue_options_pct": [5, 10],
+    "issue_discount_pct": 5.0,
+    "issue_sentiment_per_pct": -0.01,
+    "buyback_options_pct": [2, 5, 10],
+    "buyback_premium_pct": 8.0,
+    "buyback_sentiment_per_pct": 0.01,
+    "dividend_sentiment_per_yield_pct": 0.02,
+    "sentiment_max": 0.5,
+    "sentiment_monthly_keep": 0.6
+  },
+  "market": {
+    "daily_volatility": 0.012,
+    "daily_reversion": 0.15,
+    "min_price": 0.01,
+    "history_days": 120,
+    "change_window_days": 30
+  },
+  "earnings": {
+    "expected_growth_pct": 5.0,
+    "sentiment_per_surprise_pct": 0.01,
+    "max_sentiment_change": 0.25
+  },
+  "takeover": {
+    "control_pct": 50.1,
+    "raid_step_pct": 4.0,
+    "monthly_raid_chance_per_aggression": 0.6,
+    "min_raider_valuation_ratio": 2.0,
+    "payout_premium_pct": 20.0,
+    "poison_pill_cost_pct": 3.0,
+    "poison_pill_months": 12
+  },
+  "rival_ai": {
+    "initial_price": 50.0,
+    "monthly_growth_pct": 0.4,
+    "growth_pct_per_quality_point": 0.03,
+    "neutral_quality": 80.0,
+    "growth_noise_pct": 1.5,
+    "launch_neutral_score": 75.0,
+    "launch_valuation_pct_per_point": 0.35,
+    "beaten_launch_penalty_pct": 4.0,
+    "min_valuation_share": 0.2,
+    "default_aggression": 0.3,
+    "quarterly_dividend_yield_pct": 0.5
+  },
+  "mna": {
+    "stake_options_pct": [1, 5, 10],
+    "max_minority_pct": 49.0,
+    "stake_premium_pct_per_owned_pct": 0.5,
+    "sell_discount_pct": 2.0,
+    "friendly_premium_pct": 35.0,
+    "friendly_size_ratio": 0.5,
+    "hostile_premium_pct": 60.0,
+    "hostile_min_stake_pct": 25.0,
+    "premium_points_per_negotiation_point": 0.15,
+    "premium_points_per_trust_point": 0.2,
+    "min_premium_pct": 10.0,
+    "hostile_reputation_penalty": 5.0,
+    "adopted_products": 2,
+    "adopted_scope_index": 1,
+    "default_mode": "subsidiary",
+    "modes": {
+      "subsidiary": {
+        "label": "Keep as subsidiary",
+        "description": "Joins your group as an independent company with its cash and its latest products.",
+        "antitrust_risk": 10.0, "cash_pct_of_valuation": 2.0, "reputation_per_quality": 0.6
+      },
+      "absorb": {
+        "label": "Absorb talent and IP",
+        "description": "One of your companies in the same business takes the research, the patents and the fame.",
+        "antitrust_risk": 18.0, "research_points_per_quality": 150.0, "reputation_bonus": 8.0
+      },
+      "shut_down": {
+        "label": "Shut it down",
+        "description": "No more launches against yours. The assets are sold, and regulators take notes.",
+        "antitrust_risk": 35.0, "liquidation_pct_of_valuation": 15.0
+      }
+    }
+  },
+  "antitrust": {
+    "risk_effect_id": "antitrust_risk_mult",
+    "risk_per_billion_valuation": 10.0,
+    "hostile_risk_mult": 1.5,
+    "monthly_decay": 2.0,
+    "watch_threshold": 50.0,
+    "investigation_threshold": 70.0,
+    "fine_pct_of_group_valuation": 4.0,
+    "risk_after_fine": 40.0,
+    "max_risk": 100.0
+  }
+}
