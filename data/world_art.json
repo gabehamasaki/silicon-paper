@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "surface_sizes": {
+    "wood_planks": 2.4,
+    "concrete": 4.0,
+    "office_tile": 2.0,
+    "paving": 2.0,
+    "asphalt": 4.0,
+    "grass": 3.0,
+    "brick": 2.0,
+    "plaster": 3.0,
+    "acoustic_panel": 2.0,
+    "metal_panel": 2.4,
+    "carpet": 1.5,
+    "fabric": 0.8
+  },
+  "locations": {
+    "district_street": {
+      "hidden": ["Ground/Joint*"],
+      "surfaces": [
+        { "node": "Ground/*Sidewalk", "surface": "paving" },
+        { "node": "Ground/Curb", "surface": "concrete" },
+        { "node": "Ground/Road", "surface": "asphalt" },
+        { "node": "Ground/Lawn", "surface": "grass" },
+        { "node": "Ground/BackLot", "surface": "grass" },
+        { "node": "Buildings/*/Base", "surface": "concrete" },
+        { "node": "Buildings/ApartmentBlock/Body", "surface": "brick" },
+        { "node": "Buildings/ByteAndBrew/Body", "surface": "brick" },
+        { "node": "Buildings/Techware/Body", "surface": "metal_panel" },
+        { "node": "Buildings/University/Body", "surface": "brick" },
+        { "node": "Buildings/FinancialTower/Body", "surface": "concrete" },
+        { "node": "Buildings/ByteIncubator/Body", "surface": "plaster" },
+        { "node": "Buildings/SiliconTower/Body", "surface": "metal_panel" },
+        { "node": "Props/MetroStation/Floor", "surface": "office_tile" }
+      ],
+      "pictures": [
+        { "node": "Props/MetroStation/Map", "face": "+z", "art": "decor/metro_map" },
+        { "parent": "Buildings/ByteAndBrew", "position": [-2.55, 3.05, 0.15], "size": [0.7, 0.7], "face": "+z", "art": "brands/byte_and_brew", "glow": 0.35 },
+        { "parent": "Buildings/Techware", "position": [-2.55, 3.05, 0.15], "size": [0.7, 0.7], "face": "+z", "art": "brands/techware", "glow": 0.35 },
+        { "parent": "BankEntrance", "position": [0.0, 3.4, 0.05], "size": [0.75, 0.75], "face": "+z", "art": "brands/interior_bank", "glow": 0.35 }
+      ]
+    },
+    "district_pixel_quarter": {
+      "hidden": ["Ground/Joint*"],
+      "surfaces": [
+        { "node": "Ground/*Sidewalk", "surface": "paving" },
+        { "node": "Ground/Curb", "surface": "concrete" },
+        { "node": "Ground/Road", "surface": "asphalt" },
+        { "node": "Ground/Lawn", "surface": "grass" },
+        { "node": "Ground/BackLot", "surface": "grass" },
+        { "node": "Buildings/*/Base", "surface": "concrete" },
+        { "node": "Buildings/CreativeStudios/Body", "surface": "brick" },
+        { "node": "Buildings/Arcade/Body", "surface": "plaster" },
+        { "node": "Buildings/PixelHall/Body", "surface": "concrete" },
+        { "node": "Buildings/PixelHall/CarpetRun", "surface": "carpet" },
+        { "node": "Buildings/GridDatacenter/Body", "surface": "metal_panel" },
+        { "node": "Props/MetroStation/Floor", "surface": "office_tile" }
+      ],
+      "pictures": [
+        { "node": "Props/MetroStation/Map", "face": "+z", "art": "decor/metro_map" },
+        { "parent": "Buildings/Arcade", "position": [-2.35, 3.05, 0.15], "size": [0.74, 0.74], "face": "+z", "art": "furniture/arcade_cabinet", "glow": 0.35 }
+      ]
+    },
+    "interior_apartment": {
+      "hidden": ["Room/Seam*", "Room/RugStripe", "Room/Poster"],
+      "surfaces": [
+        { "node": "Room/Floor", "surface": "wood_planks" },
+        { "node": "Room/Wall*", "surface": "plaster" },
+        { "node": "Room/Sofa/*", "surface": "fabric" },
+        { "node": "Room/Bed/Blanket", "surface": "fabric" }
+      ],
+      "pictures": [
+        { "node": "Room/Rug", "face": "+y", "art": "decor/rug_pixel" },
+        { "node": "Room/ExitDoor/Mat", "face": "+y", "art": "decor/doormat" },
+        { "node": "Room/PosterPaper", "face": "+x", "art": "decor/poster_rocket" },
+        { "node": "Room/WindowPane", "face": "+z", "art": "decor/window_city", "glow": 0.4 },
+        { "parent": "Room", "position": [-3.985, 1.75, 0.2], "size": [0.64, 0.8], "face": "+x", "art": "decor/poster_bugs" }
+      ]
+    },
+    "interior_byte_and_brew": {
+      "hidden": ["Room/Seam*"],
+      "surfaces": [
+        { "node": "Room/Floor", "surface": "wood_planks" },
+        { "node": "Room/WallLeft", "surface": "brick" },
+        { "node": "Room/WallBack", "surface": "plaster" },
+        { "node": "Room/Counter/Base", "surface": "wood_planks" }
+      ],
+      "pictures": [
+        { "node": "Room/ExitDoor/Mat", "face": "+y", "art": "decor/doormat" },
+        { "node": "Room/MenuBoard", "face": "+z", "art": "decor/chalkboard" },
+        { "node": "Room/WindowAPane", "face": "+z", "art": "decor/window_city", "glow": 0.4 },
+        { "parent": "Room", "position": [-5.485, 1.75, -2.3], "size": [0.96, 1.2], "face": "+x", "art": "decor/poster_coffee" }
+      ]
+    },
+    "interior_techware": {
+      "hidden": ["Room/Seam*"],
+      "surfaces": [
+        { "node": "Room/Floor", "surface": "office_tile" },
+        { "node": "Room/WallBack", "surface": "metal_panel" },
+        { "node": "Room/WallLeft", "surface": "plaster" }
+      ],
+      "pictures": [
+        { "node": "Room/ExitDoor/Mat", "face": "+y", "art": "decor/doormat" },
+        { "parent": "Room", "position": [-2.85, 2.35, -3.47], "size": [0.6, 0.6], "face": "+z", "art": "brands/techware", "glow": 0.35 },
+        { "parent": "Room", "position": [-4.985, 1.75, -0.8], "size": [0.96, 1.2], "face": "+x", "art": "decor/poster_chip" },
+        { "parent": "Room", "position": [-4.985, 1.75, 2.3], "size": [0.96, 1.2], "face": "+x", "art": "decor/poster_arcade" }
+      ]
+    },
+    "interior_bank": {
+      "hidden": ["Room/Seam*"],
+      "surfaces": [
+        { "node": "Room/Floor", "surface": "office_tile" },
+        { "node": "Room/Wall*", "surface": "plaster" },
+        { "node": "Room/DeskBase", "surface": "wood_planks" }
+      ],
+      "pictures": [
+        { "node": "Room/Screen", "face": "+z", "art": "decor/screen_dashboard", "glow": 0.8 },
+        { "parent": "Room", "position": [-3.75, 2.45, -3.46], "size": [0.6, 0.6], "face": "+z", "art": "brands/interior_bank", "glow": 0.35 }
+      ]
+    },
+    "interior_awards_hall": {
+      "hidden": ["Room/Seam*"],
+      "surfaces": [
+        { "node": "Room/Floor", "surface": "wood_planks" },
+        { "node": "Room/Wall*", "surface": "acoustic_panel" },
+        { "node": "Room/Carpet*", "surface": "carpet" },
+        { "node": "Room/Stage/Deck", "surface": "wood_planks" },
+        { "node": "Room/Seat*", "surface": "fabric" }
+      ],
+      "pictures": [
+        { "node": "Room/ExitDoor/Mat", "face": "+y", "art": "decor/doormat" },
+        { "node": "Room/Stage/Screen", "face": "+z", "art": "decor/stage_backdrop", "glow": 0.5 }
+      ]
+    },
+    "building_lobby": {
+      "hidden": ["Room/Seam*"],
+      "surfaces": [
+        { "node": "Room/Floor", "surface": "office_tile" },
+        { "node": "Room/Wall*", "surface": "plaster" },
+        { "node": "Room/Carpet", "surface": "carpet" },
+        { "node": "Room/Sofa*", "surface": "fabric" },
+        { "node": "Room/Reception/Base", "surface": "wood_planks" }
+      ],
+      "pictures": [
+        { "node": "Room/ExitDoor/Mat", "face": "+y", "art": "decor/doormat" },
+        { "parent": "Room", "position": [-4.985, 1.85, 0.4], "size": [0.8, 1.0], "face": "+x", "art": "decor/poster_growth" },
+        { "parent": "Room", "position": [-4.985, 1.85, 2.5], "size": [0.8, 1.0], "face": "+x", "art": "decor/poster_rocket" }
+      ]
+    },
+    "office_floor": {
+      "hidden": ["Room/Seam*"],
+      "surfaces": [
+        { "node": "Room/Floor", "surface": "office_tile" },
+        { "node": "Room/Wall*", "surface": "plaster" }
+      ],
+      "pictures": [
+        { "node": "Room/PaneBack*", "face": "+z", "art": "decor/window_city", "glow": 0.4 },
+        { "node": "Room/PaneLeft*", "face": "+x", "art": "decor/window_city", "glow": 0.4 },
+        { "node": "TerminalModel/Screen", "face": "+z", "art": "decor/screen_dashboard", "glow": 0.8 }
+      ]
+    }
+  }
+}
