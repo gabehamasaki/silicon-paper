@@ -11,6 +11,10 @@ const NO_ROOM: int = -1
 const NO_ITEM: int = -1
 ## How much longer a step over furniture feels, so paths go around it whenever they can.
 const FURNITURE_WEIGHT: float = 12.0
+## Differences too small to change which way is the shortest, only which of several equal ones is taken.
+const TIE_BREAKER: float = 0.001
+const TIE_STEP: int = 7919
+const TIE_RANGE: int = 997
 const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT]
 
 var size: Vector2i = Vector2i.ZERO
@@ -26,6 +30,10 @@ var _reachable: PackedByteArray = []
 var _clear: PackedByteArray = []
 var _paths: AStar2D
 var _path_cache: Dictionary = {}
+## Measures ways for the simulation. The path finder breaks ties by what it was asked before, so this
+## one has no ties, and nobody who merely looks at an office can change how long a break takes.
+var _ruler: AStar2D
+var _distance_cache: Dictionary = {}
 
 
 func _init(slot: FloorSlot, grid_size: Vector2i, layout: OfficeLayout) -> void:
@@ -161,27 +169,38 @@ func get_path(from: Vector2i, to: Vector2i) -> PackedVector2Array:
 	var key: int = get_index(from) * _items.size() + get_index(to)
 	if not _path_cache.has(key):
 		if _paths == null:
-			_build_paths()
+			_paths = _create_finder(0.0)
 		_path_cache[key] = _paths.get_point_path(get_index(from), get_index(to))
 	return _path_cache[key]
 
 
 ## Steps from one place to another, or -1 when there is no way.
 func get_distance(from: Vector2i, to: Vector2i) -> int:
-	return get_path(from, to).size() - 1
+	if not has_cell(from) or not has_cell(to):
+		return -1
+	var key: int = get_index(from) * _items.size() + get_index(to)
+	if not _distance_cache.has(key):
+		if _ruler == null:
+			_ruler = _create_finder(TIE_BREAKER)
+		_distance_cache[key] = _ruler.get_id_path(get_index(from), get_index(to)).size() - 1
+	return _distance_cache[key]
 
 
-func _build_paths() -> void:
-	_paths = AStar2D.new()
-	_paths.reserve_space(_items.size())
+## With a tie breaker every cell costs a tiny bit more or less than the others.
+func _create_finder(tie_breaker: float) -> AStar2D:
+	var finder: AStar2D = AStar2D.new()
+	finder.reserve_space(_items.size())
 	for index: int in _items.size():
-		_paths.add_point(index, Vector2(get_cell(index)), 1.0 if _items[index] == NO_ITEM else FURNITURE_WEIGHT)
+		var weight: float = 1.0 if _items[index] == NO_ITEM else FURNITURE_WEIGHT
+		weight += tie_breaker * float(posmod(index * TIE_STEP, TIE_RANGE)) / TIE_RANGE
+		finder.add_point(index, Vector2(get_cell(index)), weight)
 	for index: int in _items.size():
 		var cell: Vector2i = get_cell(index)
 		for direction: Vector2i in [Vector2i.DOWN, Vector2i.RIGHT] as Array[Vector2i]:
 			var next: Vector2i = cell + direction
 			if has_cell(next) and not _walls.has(get_edge_between(cell, next)):
-				_paths.connect_points(index, get_index(next))
+				finder.connect_points(index, get_index(next))
+	return finder
 
 
 func _find_rooms() -> void:

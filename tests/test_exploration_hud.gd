@@ -37,6 +37,8 @@ func test_the_strip_tells_the_state_of_the_founder() -> bool:
 
 
 func test_everything_fits_on_the_screen() -> bool:
+	# There is no real contract, so the next look at the game would hide the tracker again.
+	_hud.set_process(false)
 	_hud._contract_tracker.show()
 	_hud._contract_tracker.show_job(LONG_TEXT, 50.0, "50%, 120h left")
 	_found_group(5, 4)

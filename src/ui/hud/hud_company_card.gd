@@ -38,7 +38,7 @@ func _init(company: CompanyData) -> void:
 	_rows_box.add_child(_idle_label)
 
 
-func show_company(company: CompanyData, is_unfolded: bool) -> void:
+func show_company(company: CompanyData, is_unfolded: bool, get_waiting: Callable = Callable()) -> void:
 	_name.text = company.company_name
 	_cash.text = UiFactory.short_money(company.cash)
 	_cash.add_theme_color_override("font_color", HudProjectRow.GAIN_COLOR if company.cash >= 0.0 else HudProjectRow.LOSS_COLOR)
@@ -52,9 +52,19 @@ func show_company(company: CompanyData, is_unfolded: bool) -> void:
 	_rows_box.visible = is_unfolded
 	_total_chart.visible = not is_unfolded and not shown.is_empty()
 	if is_unfolded:
-		_show_rows(shown)
+		_show_rows(shown, get_waiting)
 	else:
 		_total_chart.show_total(shown)
+
+
+## Points fly to the product in production. Everything else ends at the name of the company.
+func get_orb_target(type_id: String) -> Vector2:
+	if _is_unfolded:
+		for row: HudProjectRow in _rows.values():
+			var chip: Control = row.get_orb_chip(type_id)
+			if chip != null:
+				return chip.get_global_rect().get_center()
+	return _header.get_global_rect().position + Vector2(ICON_SIZE, ICON_SIZE) * 0.5
 
 
 ## What is being made comes first, then everything that still sells, newest first.
@@ -67,7 +77,7 @@ static func get_shown_projects(company: CompanyData) -> Array[ProjectData]:
 	return result
 
 
-func _show_rows(shown: Array[ProjectData]) -> void:
+func _show_rows(shown: Array[ProjectData], get_waiting: Callable) -> void:
 	_idle_label.visible = shown.is_empty()
 	var old_ids: Array = _rows.keys()
 	for index: int in shown.size():
@@ -81,10 +91,14 @@ func _show_rows(shown: Array[ProjectData]) -> void:
 		# The first place belongs to the idle text.
 		if row.get_index() != index + 1:
 			_rows_box.move_child(row, index + 1)
-		row.show_project(project)
+		row.show_project(project, _ask_waiting.bind(get_waiting) if get_waiting.is_valid() else Callable())
 	for project_id: String in old_ids:
 		(_rows[project_id] as Node).queue_free()
 		_rows.erase(project_id)
+
+
+func _ask_waiting(type_id: String, get_waiting: Callable) -> float:
+	return get_waiting.call(company_id, type_id)
 
 
 func _build_header(column: BoxContainer, company: CompanyData) -> void:

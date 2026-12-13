@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "save_version": 3,
+  "save_version": 4,
   "directory": "user://saves",
   "extension": "save",
   "autosave": { "slot_id": "autosave", "label": "Autosave", "description": "Written on the first day of every month." },

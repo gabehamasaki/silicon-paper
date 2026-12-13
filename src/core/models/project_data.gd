@@ -21,8 +21,15 @@ var platform_ids: Array[String] = []
 var stage: Stage = Stage.DEVELOPMENT
 var effort_hours: float = 0.0
 var done_hours: float = 0.0
-## Sum of skill quality * hours, so quality is averaged over the work actually done.
-var weighted_quality: float = 0.0
+## Points the work earned so far, by type. See PointEngine.
+var points: Dictionary = {}
+## Points of the running update, by type.
+var update_points: Dictionary = {}
+## Maps a phase id to the way of working somebody chose for it.
+var stage_choices: Dictionary = {}
+## Hours finished since midnight, and on an average day before.
+var hours_today: float = 0.0
+var hours_per_day: float = 0.0
 var polish_hours: float = 0.0
 var update_effort_hours: float = 0.0
 var update_done_hours: float = 0.0
@@ -78,8 +85,3 @@ func get_profit() -> float:
 func set_bug_points(amount: float) -> void:
 	bug_points = maxf(amount, 0.0)
 	bugs = ceili(bug_points)
-
-
-## Skill level the finished work was done at.
-func get_work_quality() -> float:
-	return weighted_quality / done_hours if done_hours > 0.0 else 0.0

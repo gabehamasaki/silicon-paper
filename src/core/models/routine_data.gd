@@ -23,7 +23,7 @@ var need_id: String = ""
 var spot: Vector2i = NO_SPOT
 ## Wanted a break, but every spot was taken.
 var is_waiting: bool = false
-## Minutes of real work since the last full hour.
+## Minutes of real work nobody got credit for yet, including the booked ones.
 var worked_minutes: float = 0.0
 ## Minutes ahead of the clock that were already worked, see RoutineEngine.
 var booked_minutes: float = 0.0
@@ -33,6 +33,11 @@ var on_break: float = 0.0
 
 func is_on_break() -> bool:
 	return state in [GOING, RESTING, RETURNING]
+
+
+## Minutes of real work that are over and wait for their credit.
+func get_finished_minutes() -> float:
+	return maxf(worked_minutes - booked_minutes, 0.0)
 
 
 func get_average_need() -> float:

@@ -20,6 +20,8 @@
     "warning": { "path": "res://assets/audio/sfx/warning.wav", "volume_db": -12.0, "pitch_jitter": 0.0, "min_interval_ms": 900 },
     "danger": { "path": "res://assets/audio/sfx/danger.wav", "volume_db": -10.0, "pitch_jitter": 0.0, "min_interval_ms": 1200 },
     "launch": { "path": "res://assets/audio/sfx/launch.wav", "volume_db": -8.0, "pitch_jitter": 0.0, "min_interval_ms": 2000 },
+    "orb": { "path": "res://assets/audio/sfx/orb.wav", "volume_db": -25.0, "pitch_jitter": 0.12, "min_interval_ms": 110 },
+    "bug": { "path": "res://assets/audio/sfx/bug.wav", "volume_db": -21.0, "pitch_jitter": 0.06, "min_interval_ms": 400 },
     "award": { "path": "res://assets/audio/sfx/award.wav", "volume_db": -7.0, "pitch_jitter": 0.0, "min_interval_ms": 3000 }
   },
   "alert_sounds": { "info": "info", "success": "success", "warning": "warning", "danger": "danger" },

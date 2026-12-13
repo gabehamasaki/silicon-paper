@@ -48,27 +48,32 @@
       "PROFIT_MAX": {
         "label": "Profit Max", "description": "Safe projects, little marketing, steady dividends.",
         "polish_share": 0.1, "max_bug_density": 6.0, "campaigns": ["social_posts"], "scope_ambition": 0.7,
-        "dividend_pct": 60, "hires": false, "waits_for_calendar": false, "starts_projects": true, "researches": true, "update_chance": 0.4
+        "dividend_pct": 60, "hires": false, "waits_for_calendar": false, "starts_projects": true, "researches": true, "update_chance": 0.4,
+        "stage_choices": { "concept": "follow_plan", "production": "steady", "finishing": "cut" }
       },
       "HYPER_GROWTH": {
         "label": "Hyper Growth", "description": "Spends profit on hiring, marketing and bigger products.",
         "polish_share": 0.1, "max_bug_density": 6.0, "campaigns": ["social_posts", "streamer_keys", "cinematic_trailer"], "scope_ambition": 1.0,
-        "dividend_pct": 0, "hires": true, "waits_for_calendar": false, "starts_projects": true, "researches": true, "update_chance": 0.4
+        "dividend_pct": 0, "hires": true, "waits_for_calendar": false, "starts_projects": true, "researches": true, "update_chance": 0.4,
+        "stage_choices": { "concept": "borrow", "production": "crunch", "finishing": "as_planned" }
       },
       "QUALITY_FIRST": {
         "label": "Quality First", "description": "Polishes for longer and avoids crowded months.",
         "polish_share": 0.3, "max_bug_density": 1.0, "campaigns": ["social_posts", "streamer_keys"], "scope_ambition": 0.9,
-        "dividend_pct": 25, "hires": false, "waits_for_calendar": true, "starts_projects": true, "researches": true, "update_chance": 0.4
+        "dividend_pct": 25, "hires": false, "waits_for_calendar": true, "starts_projects": true, "researches": true, "update_chance": 0.4,
+        "stage_choices": { "concept": "bold_idea", "production": "review", "finishing": "one_more" }
       },
       "ANNUAL_RELEASE": {
         "label": "Annual Release", "description": "Ships the moment it compiles, then starts the next one.",
         "polish_share": 0.0, "max_bug_density": 99.0, "campaigns": ["social_posts", "streamer_keys"], "scope_ambition": 0.8,
-        "dividend_pct": 35, "hires": false, "waits_for_calendar": false, "starts_projects": true, "researches": true, "update_chance": 0.4
+        "dividend_pct": 35, "hires": false, "waits_for_calendar": false, "starts_projects": true, "researches": true, "update_chance": 0.4,
+        "stage_choices": { "concept": "borrow", "production": "crunch", "finishing": "cut" }
       },
       "MAINTENANCE_ONLY": {
         "label": "Maintenance Only", "description": "No new products. Keeps the old ones alive and sends the cash upstairs.",
         "polish_share": 0.0, "max_bug_density": 99.0, "campaigns": [], "scope_ambition": 0.0,
-        "dividend_pct": 90, "hires": false, "waits_for_calendar": false, "starts_projects": false, "researches": false, "update_chance": 1.0
+        "dividend_pct": 90, "hires": false, "waits_for_calendar": false, "starts_projects": false, "researches": false, "update_chance": 1.0,
+        "stage_choices": { "concept": "follow_plan", "production": "steady", "finishing": "as_planned" }
       }
     }
   }

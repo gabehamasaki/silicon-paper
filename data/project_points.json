@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "points_per_skill_hour": 0.05,
+  "affinity_floor": 0.4,
+  "mix_tolerance": 0.08,
+  "bug_id": "bug",
+  "polish_id": "polish",
+  "research_id": "research",
+  "marketing_id": "marketing",
+  "types": [
+    { "type_id": "design", "label": "Design", "color": "#FB923C" },
+    { "type_id": "art", "label": "Art", "color": "#F472B6" },
+    { "type_id": "engineering", "label": "Engineering", "color": "#38BDF8" },
+    { "type_id": "architecture", "label": "Architecture", "color": "#3B82F6" },
+    { "type_id": "story", "label": "Story", "color": "#B98560" },
+    { "type_id": "sound", "label": "Sound", "color": "#5EEAD4" },
+    { "type_id": "data", "label": "Data", "color": "#A78BFA" },
+    { "type_id": "security", "label": "Security", "color": "#94A3B8" },
+    { "type_id": "reliability", "label": "Reliability", "color": "#22D3EE" },
+    { "type_id": "polish", "label": "Polish", "color": "#FBBF24" },
+    { "type_id": "research", "label": "Research", "color": "#4ADE80" },
+    { "type_id": "marketing", "label": "Marketing", "color": "#A3D15A" },
+    { "type_id": "bug", "label": "Bugs", "color": "#EF4444" }
+  ],
+  "parts": {
+    "gameplay": { "type": "design", "timing": "early" },
+    "narrative": { "type": "story", "timing": "early" },
+    "engine_tech": { "type": "engineering", "timing": "middle" },
+    "art_graphics": { "type": "art", "timing": "middle" },
+    "audio_polish": { "type": "sound", "timing": "late" },
+    "ux_design": { "type": "design", "timing": "early" },
+    "backend": { "type": "engineering", "timing": "middle" },
+    "frontend": { "type": "art", "timing": "middle" },
+    "ai_data": { "type": "data", "timing": "middle" },
+    "security": { "type": "security", "timing": "late" },
+    "virtualization": { "type": "architecture", "timing": "early" },
+    "networking": { "type": "engineering", "timing": "middle" },
+    "reliability_sla": { "type": "reliability", "timing": "late" },
+    "ingestion": { "type": "engineering", "timing": "early" },
+    "analytics": { "type": "data", "timing": "middle" },
+    "compression": { "type": "architecture", "timing": "middle" },
+    "privacy_compliance": { "type": "security", "timing": "late" },
+    "model_architecture": { "type": "architecture", "timing": "early" },
+    "training_data": { "type": "data", "timing": "middle" },
+    "inference_opt": { "type": "engineering", "timing": "late" },
+    "alignment_safety": { "type": "security", "timing": "late" }
+  },
+  "timings": {
+    "early": [2.0, 0.75, 0.5],
+    "middle": [0.5, 1.5, 0.5],
+    "late": [0.5, 0.75, 2.0]
+  },
+  "phases": [
+    {
+      "phase_id": "concept", "label": "Concept", "until_share": 0.25,
+      "description": "The team finds out what it is making.",
+      "options": [
+        { "option_id": "follow_plan", "label": "Follow the plan", "description": "No surprises." },
+        { "option_id": "bold_idea", "label": "Chase the bold idea", "description": "Slower and messier, but worth more.", "speed": 0.88, "points": 1.1, "bugs": 1.15 },
+        { "option_id": "borrow", "label": "Borrow what works", "description": "Faster, and it feels familiar.", "speed": 1.12, "points": 0.93, "bugs": 0.85 }
+      ]
+    },
+    {
+      "phase_id": "production", "label": "Production", "until_share": 0.75,
+      "description": "Most of the product is built here.",
+      "options": [
+        { "option_id": "steady", "label": "Keep a steady pace", "description": "No surprises." },
+        { "option_id": "crunch", "label": "Push the schedule", "description": "Faster, with more bugs and weaker work.", "speed": 1.15, "points": 0.95, "bugs": 1.45 },
+        { "option_id": "review", "label": "Review everything", "description": "Slower, with far fewer bugs.", "speed": 0.9, "points": 1.03, "bugs": 0.5 }
+      ]
+    },
+    {
+      "phase_id": "finishing", "label": "Finishing", "until_share": 1.0,
+      "description": "The last parts come together.",
+      "options": [
+        { "option_id": "as_planned", "label": "Finish as planned", "description": "No surprises." },
+        { "option_id": "one_more", "label": "Add one more feature", "description": "Slower, better and buggier.", "speed": 0.85, "points": 1.12, "bugs": 1.3 },
+        { "option_id": "cut", "label": "Cut what does not work", "description": "Faster and cleaner, but there is less of it.", "speed": 1.2, "points": 0.92, "bugs": 0.7 }
+      ]
+    }
+  ],
+  "polish_label": "Polish",
+  "update_label": "Update",
+  "update_gain": { "floor": 0.85, "ceiling": 1.1 },
+  "estimate": { "memory": 0.5, "min_hours_per_day": 0.05 },
+  "orbs": {
+    "units_per_orb": { "default": 1.0, "marketing": 0.25 },
+    "max_visible": 40,
+    "max_per_second": 7.0,
+    "rise_seconds": 0.7,
+    "fly_seconds": 0.75,
+    "rise_pixels": 46.0,
+    "edge_margin": 60.0,
+    "size": 34.0,
+    "size_per_value": 5.0,
+    "size_max": 52.0,
+    "arrive_frames": 8,
+    "arrive_fps": 20.0,
+    "shown_types": 5
+  }
+}

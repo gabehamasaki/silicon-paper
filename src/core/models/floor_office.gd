@@ -27,6 +27,16 @@ func get_report(area: AreaData) -> AreaReport:
 	return null
 
 
+## Everybody who does the same in the same place as this person without a name, see member_groups.
+func get_crew_posts(post: StaffPost) -> Array[StaffPost]:
+	return posts.filter(func(other: StaffPost) -> bool:
+		return (
+			other.member_index >= 0 and other.role_id == post.role_id and other.area == post.area
+			and other.is_pinned == post.is_pinned and other.is_reachable == post.is_reachable
+		)
+	)
+
+
 func get_rest_reports() -> Array[AreaReport]:
 	return reports.filter(func(report: AreaReport) -> bool: return report.get_job() == AreaEngine.JOB_REST)
 
@@ -39,6 +49,7 @@ func count_staff() -> void:
 	member_groups.clear()
 	var groups: Dictionary = {}
 	for post: StaffPost in posts:
+		post.output = {}
 		if post.employee != null:
 			named_posts.append(post)
 		elif post.member_index >= 0:
@@ -49,6 +60,31 @@ func count_staff() -> void:
 				member_groups.append(groups[key])
 			groups[key]["people"] = int(groups[key]["people"]) + 1
 	people = named_posts.size() + members
+
+
+## Sums up what everybody here earned in the hour that just ended, see StaffPost.output.
+func record_output() -> void:
+	var total: Dictionary = {}
+	for post: StaffPost in named_posts:
+		_add_output(total, post.output)
+	for crew: Dictionary in member_groups:
+		_add_output(total, (crew["post"] as StaffPost).output)
+	for type_id: String in total:
+		total[type_id] = PointEngine.round_points(float(total[type_id]))
+	slot.last_output = total
+
+
+## False right after loading or after a change of the layout, until the next hour ends.
+func has_output() -> bool:
+	for post: StaffPost in posts:
+		if not post.output.is_empty():
+			return true
+	return false
+
+
+static func _add_output(total: Dictionary, output: Dictionary) -> void:
+	for type_id: String in output:
+		total[type_id] = float(total.get(type_id, 0.0)) + float(output[type_id])
 
 
 ## Anything the break areas of this floor lack, in words.

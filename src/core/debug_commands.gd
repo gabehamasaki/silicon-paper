@@ -75,6 +75,23 @@ func finish_project() -> void:
 	GameSession.current.operations.rush_project(float(_config["rush_effort_mult"]))
 
 
+## Works until the next stage of development begins, at the skill level of the founder.
+func finish_stage() -> void:
+	var operations: CompanyOperations = GameSession.current.operations
+	var project: ProjectData = operations.get_active_project()
+	if project == null or project.stage != ProjectData.Stage.DEVELOPMENT:
+		return
+	var phase_index: int = operations.projects.points.get_phase_index(project)
+	while operations.projects.points.get_phase_index(project) == phase_index:
+		operations.rush_project(float(_config["rush_step"]))
+
+
+func add_bugs() -> void:
+	var project: ProjectData = GameSession.current.operations.get_active_project()
+	if project != null:
+		project.set_bug_points(project.bug_points + float(_config["bugs"]))
+
+
 func fix_bugs() -> void:
 	var project: ProjectData = GameSession.current.operations.get_active_project()
 	if project != null:

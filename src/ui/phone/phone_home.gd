@@ -57,10 +57,16 @@ func _add_widget(session: GameSession) -> void:
 	elif project != null:
 		_build_widget(
 			CompanyOs.TAB_PROJECTS, project.project_name,
-			"%s, %d bugs" % [session.operations.company.company_name, project.bugs], project.progress_pct
+			"%s, %s" % [session.operations.projects.points.get_phase_label(project), _describe_project(session, project)],
+			project.progress_pct
 		)
 	else:
 		_build_widget(CompanyOs.TAB_CONTRACTS, "No contract", "%d offers are waiting" % session.freelance.offers.size(), -1.0)
+
+
+func _describe_project(session: GameSession, project: ProjectData) -> String:
+	var schedule: String = session.operations.projects.points.describe_schedule(project)
+	return schedule if not schedule.is_empty() else "%d bugs" % project.bugs
 
 
 ## A negative progress hides the bar.

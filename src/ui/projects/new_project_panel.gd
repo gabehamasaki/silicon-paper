@@ -2,6 +2,8 @@ class_name NewProjectPanel
 extends ModalPanel
 ## Planning form for a product of any vertical.
 
+const ORB_SIZE: float = 24.0
+
 var _draft: Dictionary = {}
 var _footer_label: Label
 var _start_button: Button
@@ -103,6 +105,11 @@ func _add_row(column: BoxContainer, label_text: String) -> HFlowContainer:
 func _add_slider(column: BoxContainer, slider_id: String) -> void:
 	var row: BoxContainer = UiFactory.box(false, 10)
 	column.add_child(row)
+	var engine: PointEngine = GameSession.current.operations.projects.points
+	var type_id: String = engine.get_part_type(slider_id)
+	var icon: OrbIcon = OrbIcon.new(type_id, ORB_SIZE)
+	row.add_child(icon)
+	row.tooltip_text = "Work on this earns %s points." % engine.get_type(type_id)["label"]
 	var label: Label = UiFactory.label(slider_id.capitalize().replace("Ai ", "AI ").replace("Ux ", "UX "))
 	label.custom_minimum_size = Vector2(150.0, 0.0)
 	row.add_child(label)

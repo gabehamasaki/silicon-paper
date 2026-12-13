@@ -103,6 +103,10 @@ func _ready() -> void:
 	_build_terminal()
 
 
+func get_crew() -> OfficeCrew:
+	return _crew
+
+
 func get_overview_size() -> float:
 	return maxi(_grid_size.x, _grid_size.y) * OVERVIEW_MARGIN
 

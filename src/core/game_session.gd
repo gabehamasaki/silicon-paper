@@ -97,6 +97,7 @@ static func restore_state(state: Dictionary) -> GameSession:
 	# Saves from before the stock market existed carry no tickers.
 	session.operations.market.sync_listings()
 	session._rebuild_effects()
+	session.operations.relink_projects()
 	session.operations.offices.reset()
 	return session
 

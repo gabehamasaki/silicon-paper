@@ -596,12 +596,13 @@ func _start_grace(office: FloorOffice, target: CompanyData) -> void:
 		)
 
 
-## The full hour was paid out, so counting starts again.
+## The finished minutes were paid out. What people are booked for is still ahead of them.
 func clear_worked_minutes(target: CompanyData) -> void:
 	for employee: EmployeeData in target.employees:
-		employee.routine.worked_minutes = 0.0
+		employee.routine.worked_minutes -= employee.routine.get_finished_minutes()
 	for assignment: FloorAssignment in target.assigned_floors:
-		GameState.real_estate.get_floor(assignment.building_id, assignment.floor_index).crowd.worked_minutes = 0.0
+		var crowd: RoutineData = GameState.real_estate.get_floor(assignment.building_id, assignment.floor_index).crowd
+		crowd.worked_minutes -= crowd.get_finished_minutes()
 
 
 ## Reminds the founder of floors without proper breaks: once a week after the grace period.

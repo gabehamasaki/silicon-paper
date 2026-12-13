@@ -4,6 +4,7 @@ extends HeadlessTestCase
 const DIRECTORY: String = "user://test_saves"
 const SLOT: String = "slot_1"
 const OLD_SAVE: String = "res://tests/support/save_version_1.save"
+const POINTLESS_SAVE: String = "res://tests/support/save_version_3.save"
 const MINUTES_PER_DAY: int = 1440
 
 var _place: Dictionary = {"location_id": "district_street", "building_id": "", "floor_index": -1, "position": Vector3(1.5, 0.0, -2.0)}
@@ -71,8 +72,8 @@ func test_broken_files_are_refused() -> bool:
 	var content: String = FileAccess.get_file_as_string(path)
 	for broken: String in [
 		"", "nonsense", content.substr(0, content.length() >> 1), content.get_slice("\n", 0),
-		content.get_slice("\n", 0) + "\n{}", content.replace('"save_version":3', '"save_version":999'),
-		content.replace('"save_version":3', '"save_version":0'),
+		content.get_slice("\n", 0) + "\n{}", content.replace('"save_version":4', '"save_version":999'),
+		content.replace('"save_version":4', '"save_version":0'),
 	]:
 		var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 		file.store_string(broken)
@@ -96,9 +97,61 @@ func test_older_saves_are_migrated() -> bool:
 	for company: CompanyData in GameState.holding.companies:
 		check(not company.is_departmental and company.departments.is_empty(), "%s starts without departments" % company.company_name)
 	check(SaveManager.save_game(SLOT, _place), "It can be saved again")
-	check(FileAccess.get_file_as_string(SaveManager.get_slot_path(SLOT)).contains('"save_version":3,'), "In the current format")
+	check(FileAccess.get_file_as_string(SaveManager.get_slot_path(SLOT)).contains('"save_version":4,'), "In the current format")
 	SaveMigrations.migrate({}, 1)
 	SaveMigrations.migrate({"state": {"holding": {"companies": "nonsense"}}}, 1)
+	return true
+
+
+func test_saves_without_points_go_on() -> bool:
+	# Written before projects had points, with products in every stage.
+	var old_save: String = FileAccess.get_file_as_string(POINTLESS_SAVE)
+	check(old_save.get_slice("\n", 0).contains('"save_version":3,'), "The file is an old one")
+	DirAccess.make_dir_recursive_absolute(DIRECTORY)
+	var file: FileAccess = FileAccess.open(SaveManager.get_slot_path(SLOT), FileAccess.WRITE)
+	file.store_string(old_save)
+	file.close()
+	var content: Dictionary = SaveManager.read_slot(SLOT)
+	check(not content.is_empty(), "It opens: %s" % SaveManager.last_error)
+	SaveManager.apply(content)
+	var operations: CompanyOperations = GameSession.current.operations
+	var running: int = 0
+	for company: CompanyData in GameState.holding.companies:
+		var project: ProjectData = operations.get_active_project(company)
+		if project == null or project.done_hours <= 0.0:
+			continue
+		running += 1
+		var quality: float = operations.projects.points.get_work_quality(project)
+		check(quality > 5.0 and quality < 100.0, "%s keeps its quality of %.1f" % [project.project_name, quality])
+		check(operations.get_estimated_score(project, company) > 5.0, "And its score")
+		var before: float = operations.projects.points.get_built_points(project)
+		var polish: float = float(project.points.get("polish", 0.0))
+		var updated: int = project.update_points.size()
+		SimulationClock.advance_minutes(3 * MINUTES_PER_DAY)
+		check(
+			operations.projects.points.get_built_points(project) > before or project.update_points.size() > updated
+			or float(project.points.get("polish", 0.0)) > polish or project.is_launched,
+			"And the team goes on with it"
+		)
+	check(running > 0, "There are projects to continue")
+	return true
+
+
+func test_an_update_survives_saving() -> bool:
+	var session: GameSession = GameSession.start_new("Solo", "garage_hacker", {}, 3)
+	session.founder.personal_cash = 100000.0
+	session.operations.found_company("Solo", "games", 50000.0)
+	session.operations.start_project(session.operations.projects.create_draft("games"))
+	session.operations.rush_project(20.0)
+	var project: ProjectData = session.operations.get_active_project()
+	check(session.operations.launch_project(project.project_id), "Launched")
+	check(session.operations.start_update(project.project_id), "An update starts")
+	check(SaveManager.save_game(SLOT, _place), "Saved")
+	SaveManager.apply(SaveManager.read_slot(SLOT))
+	var operations: CompanyOperations = GameSession.current.operations
+	check_equal(operations.company.launched_products[0], operations.get_active_project(), "It is still one product")
+	operations.rush_project(20.0)
+	check_equal(operations.company.launched_products[0].stage, ProjectData.Stage.LIVE, "Which can finish its update")
 	return true
 
 

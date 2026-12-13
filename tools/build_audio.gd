@@ -57,6 +57,17 @@ func _build_effects() -> void:
 	_save_notes("sfx/award", [523.25, 523.25, 523.25, 659.26, 783.99, 1046.5, 1318.5], 0.13, 1.5, 2.2)
 
 
+	var orb: PackedFloat32Array = _silence(0.14)
+	_add_tone(orb, 0.0, 0.14, 987.77, 0.5, 34.0, 0.2)
+	_add_tone(orb, 0.025, 0.11, 1479.98, 0.35, 40.0, 0.1)
+	_save("sfx/orb", orb)
+
+	var bug: PackedFloat32Array = _silence(0.2)
+	_add_tone(bug, 0.0, 0.1, 246.94, 0.6, 26.0, 0.5)
+	_add_tone(bug, 0.06, 0.14, 185.0, 0.6, 24.0, 0.5)
+	_save("sfx/bug", bug)
+
+
 ## Looping beds of filtered noise with a few soft details.
 func _build_ambience() -> void:
 	var street: PackedFloat32Array = _create_bed(12.0, 0.02, 0.35)

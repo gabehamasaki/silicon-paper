@@ -30,6 +30,10 @@ const ACTIVITY_LABELS: Dictionary = {
 	ActivityData.ROUTINE: "Living your routine",
 }
 
+## Longest time between two looks at the game. Most changes show in the next frame, this catches the
+## ones nobody announces, also while the clock stands still.
+const REFRESH_SECONDS: float = 0.1
+
 ## Returns the screen position the prompt points at, usually right above the founder.
 var get_prompt_anchor: Callable
 
@@ -45,6 +49,7 @@ var _travel_dock: BoxContainer
 var _phone_dock: PhoneDock
 ## Something changed since the last frame. Fast simulation changes things hundreds of times per frame.
 var _is_outdated: bool = false
+var _seconds_since_refresh: float = 0.0
 ## The game whose news is on screen.
 var _session_id: int = 0
 
@@ -69,8 +74,9 @@ func _ready() -> void:
 	EventBus.market_alert_posted.connect(_show_toast)
 
 
-func _process(_delta: float) -> void:
-	if _is_outdated:
+func _process(delta: float) -> void:
+	_seconds_since_refresh += delta
+	if _is_outdated or (_seconds_since_refresh >= REFRESH_SECONDS and is_visible_in_tree()):
 		refresh()
 	if _prompt.visible:
 		_place_prompt()
@@ -78,6 +84,7 @@ func _process(_delta: float) -> void:
 
 func refresh() -> void:
 	_is_outdated = false
+	_seconds_since_refresh = 0.0
 	var session: GameSession = GameSession.current
 	if session == null:
 		return
@@ -90,8 +97,25 @@ func refresh() -> void:
 	_refresh_activity(session)
 
 
+## Something on the HUD changed, so it follows in the next frame.
+func mark_outdated() -> void:
+	_is_outdated = true
+
+
 func set_location_name(location_name: String) -> void:
 	_top_bar.show_location(location_name)
+
+
+## Says how many points are still on their way, see OrbDirector.get_waiting.
+func set_points_in_flight(get_waiting: Callable) -> void:
+	_company_list.get_waiting = get_waiting
+
+
+## Where the points of a company arrive.
+func get_orb_target(company_id: String, type_id: String) -> Vector2:
+	if not _company_list.is_visible_in_tree():
+		return Vector2(size.x - HudTracker.WIDTH * 0.5, HudTopBar.HEIGHT + MARGIN)
+	return _company_list.get_orb_target(company_id, type_id)
 
 
 func set_dock_visible(is_dock_visible: bool) -> void:

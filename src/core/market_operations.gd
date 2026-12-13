@@ -615,7 +615,7 @@ func _keep_as_subsidiary(rival: Dictionary, mode: Dictionary, market_cap: float)
 		var project: ProjectData = projects.start_project(adopted, draft)
 		project.stage = ProjectData.Stage.POLISH
 		project.done_hours = project.effort_hours
-		project.weighted_quality = project.effort_hours * float(rival["avg_quality"])
+		projects.points.fill(project, float(rival["avg_quality"]))
 		project.progress_pct = FULL_PCT
 		project.launch_day = clock.day
 		project.launch_month = clock.month

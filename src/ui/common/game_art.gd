@@ -14,6 +14,7 @@ const VERTICALS: String = "verticals"
 const BACKGROUNDS: String = "backgrounds"
 const BRANDING: String = "branding"
 const UI: String = "ui"
+const ORBS: String = "orbs"
 const ROW_SIZE: float = 44.0
 const BUTTON_SIZE: int = 22
 

@@ -78,6 +78,9 @@ func _add_project_row(column: BoxContainer, project: ProjectData) -> void:
 	var row: HFlowContainer = _add_row(column, "Project")
 	var can_finish: bool = project != null and project.stage != ProjectData.Stage.POLISH
 	_add_action(row, "Finish development", _commands.finish_project, can_finish)
+	var is_developing: bool = project != null and project.stage == ProjectData.Stage.DEVELOPMENT
+	_add_action(row, "Next stage", _commands.finish_stage, is_developing)
+	_add_action(row, "Bugs +%d" % int(_commands.get_config()["bugs"]), _commands.add_bugs, project != null)
 	_add_action(row, "Fix all bugs", _commands.fix_bugs, project != null)
 	_add_action(
 		row, "Hype +%d" % int(_commands.get_config()["hype"]), _commands.add_hype,

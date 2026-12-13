@@ -6,6 +6,11 @@ extends RefCounted
 const SAVED_FIELDS: Array[String] = ["_next_project_number"]
 
 const DAYS_PER_MONTH: float = 30.0
+## Bugs that disappeared, next to the points in the gains of a piece of work.
+const FIXED_KEY: String = "fixed"
+
+## Keeps the points every product is made of.
+var points: PointEngine
 
 var _rules: Dictionary
 var _verticals: Array[Dictionary] = []
@@ -15,12 +20,14 @@ var _next_project_number: int = 1
 
 
 func _init(
-	rules: Dictionary, verticals: Array[Dictionary], platforms: Array[Dictionary], engines: Array[Dictionary]
+	rules: Dictionary, verticals: Array[Dictionary], platforms: Array[Dictionary], engines: Array[Dictionary],
+	point_rules: Dictionary
 ) -> void:
 	_rules = rules
 	_verticals = verticals
 	_platforms = platforms
 	_engines = engines
+	points = PointEngine.new(point_rules, rules["slider_skills"])
 
 
 # --- Catalog lookups ---------------------------------------------------------------------------
@@ -172,14 +179,7 @@ func get_monthly_license_cost(company: CompanyData) -> float:
 
 ## Share of each skill the project needs, adding up to 1.
 func get_skill_weights(project: ProjectData) -> Dictionary:
-	var weights: Dictionary = {}
-	var total: float = _sum(project.slider_values)
-	for slider_id: String in project.slider_values:
-		var share: float = float(project.slider_values[slider_id]) / total
-		var skill_shares: Dictionary = _rules["slider_skills"][slider_id]
-		for skill_id: String in skill_shares:
-			weights[skill_id] = float(weights.get(skill_id, 0.0)) + share * float(skill_shares[skill_id])
-	return weights
+	return points.get_plan(project).weights
 
 
 ## Level of one person on this particular mix of work. Missing skills are covered by the best one
@@ -189,50 +189,83 @@ func get_contribution(project: ProjectData, skills: Dictionary) -> float:
 	var weighted: float = 0.0
 	var specialist: float = 0.0
 	for skill_id: String in weights:
-		var level: float = float(skills.get(skill_id, 0.0))
-		weighted += level * float(weights[skill_id])
-		specialist = maxf(specialist, level * minf(float(weights[skill_id]) * 2.0, 1.0))
+		var level: float = skills.get(skill_id, 0.0)
+		var weight: float = weights[skill_id]
+		weighted += level * weight
+		specialist = maxf(specialist, level * minf(weight * 2.0, 1.0))
 	return maxf(weighted, specialist)
 
 
-## Applies work by one person and returns the project stage afterwards.
+## Applies work by one person and returns the project stage afterwards. Everything it brought is
+## added to gains, by type of point: see PointEngine. Bugs found and fixed count there as well.
 func work(
-	project: ProjectData, skills: Dictionary, hours: float, speed_mult: float, bug_mult: float
+	project: ProjectData, skills: Dictionary, hours: float, speed_mult: float, bug_mult: float, gains: Dictionary = {}
 ) -> ProjectData.Stage:
 	var config: Dictionary = _rules["work"]
 	var level: float = get_contribution(project, skills)
 	var output: float = hours * speed_mult * (float(config["base_speed"]) + level * float(config["speed_per_skill_point"]))
 	output *= _get_engine_speed(project)
-	var fixed_bugs: float = output * float(config["bug_fixes_per_hour"])
 	match project.stage:
 		ProjectData.Stage.DEVELOPMENT:
-			output = minf(output, project.effort_hours - project.done_hours)
-			project.done_hours += output
-			project.weighted_quality += output * level
-			var carelessness: float = maxf(1.0 - level / float(config["bug_skill_divisor"]), 0.1)
-			var new_bugs: float = output * float(config["bugs_per_hour"]) * carelessness
-			new_bugs *= bug_mult
-			project.set_bug_points(project.bug_points + new_bugs)
-			project.progress_pct = project.done_hours / project.effort_hours * 100.0
-			if project.done_hours >= project.effort_hours - 0.0001:
-				project.progress_pct = 100.0
-				project.stage = ProjectData.Stage.POLISH
+			_develop(project, skills, output, level, bug_mult, gains)
 		ProjectData.Stage.POLISH:
 			project.polish_hours += output
-			project.set_bug_points(project.bug_points - fixed_bugs)
+			project.hours_today += output
+			points.add_polish(project, points.get_points(output, level), gains)
+			_fix_bugs(project, output, gains)
 		ProjectData.Stage.UPDATE:
-			project.update_done_hours = minf(project.update_done_hours + output, project.update_effort_hours)
-			project.set_bug_points(project.bug_points - fixed_bugs)
+			var used: float = minf(output, project.update_effort_hours - project.update_done_hours)
+			project.update_done_hours += used
+			project.hours_today += used
+			points.add_points(
+				project, skills, points.get_points(used, level), PointEngine.PHASE_NONE, project.update_points, gains
+			)
+			_fix_bugs(project, output, gains)
 			project.progress_pct = project.update_done_hours / project.update_effort_hours * 100.0
 	return project.stage
 
 
+## Every phase has its own way of working, so a lot of work at once is split where a phase ends.
+func _develop(
+	project: ProjectData, skills: Dictionary, output: float, level: float, bug_mult: float, gains: Dictionary
+) -> void:
+	var config: Dictionary = _rules["work"]
+	var carelessness: float = maxf(1.0 - level / float(config["bug_skill_divisor"]), 0.1)
+	var left: float = output
+	while left > 0.0 and project.stage == ProjectData.Stage.DEVELOPMENT:
+		var phase_index: int = points.get_phase_index(project)
+		var option: Dictionary = points.get_option(project, phase_index)
+		var speed: float = float(option.get("speed", 1.0))
+		var done: float = minf(left * speed, points.get_phase_end(project, phase_index) - project.done_hours)
+		left -= done / speed
+		project.done_hours += done
+		project.hours_today += done
+		points.add_points(
+			project, skills, points.get_points(done, level) * float(option.get("points", 1.0)), phase_index,
+			project.points, gains
+		)
+		var new_bugs: float = done * float(config["bugs_per_hour"]) * carelessness * bug_mult * float(option.get("bugs", 1.0))
+		project.set_bug_points(project.bug_points + new_bugs)
+		gains[points.get_bug_id()] = float(gains.get(points.get_bug_id(), 0.0)) + new_bugs
+		project.progress_pct = project.done_hours / project.effort_hours * 100.0
+		if project.done_hours >= project.effort_hours - PointEngine.EPSILON:
+			project.progress_pct = 100.0
+			project.stage = ProjectData.Stage.POLISH
+
+
+func _fix_bugs(project: ProjectData, output: float, gains: Dictionary) -> void:
+	var before: float = project.bug_points
+	project.set_bug_points(before - output * float(_rules["work"]["bug_fixes_per_hour"]))
+	gains[FIXED_KEY] = float(gains.get(FIXED_KEY, 0.0)) + before - project.bug_points
+
+
 ## Work of testers: they only look for bugs.
-func test(project: ProjectData, skills: Dictionary, hours: float, speed_mult: float) -> void:
+func test(project: ProjectData, skills: Dictionary, hours: float, speed_mult: float, gains: Dictionary = {}) -> void:
 	var config: Dictionary = _rules["work"]
 	var level: float = get_contribution(project, skills)
-	var output: float = hours * speed_mult * (float(config["base_speed"]) + level * float(config["speed_per_skill_point"]))
-	project.set_bug_points(project.bug_points - output * float(config["bug_fixes_per_hour"]))
+	_fix_bugs(
+		project, hours * speed_mult * (float(config["base_speed"]) + level * float(config["speed_per_skill_point"])), gains
+	)
 
 
 ## The more people already talk about a product, the less another word adds.
@@ -268,17 +301,6 @@ func get_solo_effect_id() -> String:
 # --- Score -------------------------------------------------------------------------------------
 
 
-## How well the sliders match what the audience of this kind of product wants, from 0 to 1.
-func get_slider_fit(sub_type_id: String, sliders: Dictionary) -> float:
-	var ideal: Dictionary = get_sub_type(sub_type_id)["ideal"]
-	var total: float = _sum(sliders)
-	var ideal_total: float = _sum(ideal)
-	var distance: float = 0.0
-	for slider_id: String in ideal:
-		distance += absf(float(sliders.get(slider_id, 0.0)) / total - float(ideal[slider_id]) / ideal_total)
-	return 1.0 - distance / 2.0
-
-
 func get_theme_points(sub_type_id: String, theme_id: String) -> float:
 	var theme: Dictionary = _find(get_themes(), "theme_id", theme_id)
 	var points: Dictionary = _rules["theme_fit_points"]
@@ -295,18 +317,18 @@ func get_true_score(project: ProjectData, best_leadership: int, bonus_points: fl
 	var scope: Dictionary = get_scope(project.scope)
 	# Small products have a lower ceiling, so a great team needs a bigger stage.
 	var skill_ratio: float = minf(
-		project.get_work_quality() / float(scope["target_skill"]),
+		points.get_work_quality(project) / float(scope["target_skill"]),
 		float(scope.get("skill_ratio_max", config["skill_ratio_max"]))
 	)
 	var score: float = float(config["score_at_target_skill"]) * pow(skill_ratio, float(config["skill_ratio_exponent"]))
-	var fit: float = get_slider_fit(project.sub_type, project.slider_values)
+	var fit: float = points.get_mix_fit(project, get_sub_type(project.sub_type)["ideal"])
 	score *= lerpf(float(config["slider_fit_floor"]), 1.0, fit)
 	score += get_theme_points(project.sub_type, project.theme_id)
 	score += minf(
 		best_leadership * float(config["producer_bonus_per_leadership_point"]), float(config["producer_bonus_max"])
 	)
 	score += minf(
-		project.polish_hours / project.effort_hours * float(config["polish_points_per_effort_share"]),
+		points.get_polish_share(project, float(scope["target_skill"])) * float(config["polish_points_per_effort_share"]),
 		float(config["polish_points_max"])
 	)
 	score += bonus_points - get_bug_penalty(project)
@@ -386,6 +408,7 @@ func launch(company: CompanyData, project: ProjectData, critic_score: float, riv
 		project.market_mult *= _get_audience_mult(project)
 		project.remaining_units = float(get_scope(project.scope)["base_units"]) * get_demand(critic_score) * project.market_mult
 	company.active_projects.erase(project)
+	points.forget(project)
 	company.launched_products.append(project)
 
 
@@ -396,6 +419,7 @@ func start_update(company: CompanyData, project: ProjectData) -> bool:
 	project.stage = ProjectData.Stage.UPDATE
 	project.progress_pct = 0.0
 	project.update_done_hours = 0.0
+	project.update_points = {}
 	project.update_effort_hours = project.effort_hours * float(_rules["update"]["effort_share"])
 	company.active_projects.append(project)
 	return true
@@ -408,6 +432,7 @@ func is_update_finished(project: ProjectData) -> bool:
 ## Publishes the update. The closer a product is to perfect, the less it gains.
 func finish_update(company: CompanyData, project: ProjectData) -> void:
 	var gain: float = float(_rules["update"]["score_gain_max"]) * (1.0 - project.current_score / 100.0) * 2.0
+	gain *= points.get_update_mult(project, float(get_scope(project.scope)["target_skill"]))
 	project.current_score = minf(project.current_score + gain, float(_rules["quality"]["score_max"]))
 	project.set_bug_points(0.0)
 	project.stage = ProjectData.Stage.LIVE
@@ -415,6 +440,7 @@ func finish_update(company: CompanyData, project: ProjectData) -> void:
 	if _is_sold_per_unit(project):
 		project.remaining_units += project.units_sold * float(_rules["update"]["game_sales_revival_pct"]) / 100.0
 	company.active_projects.erase(project)
+	points.forget(project)
 
 
 # --- Daily operation ---------------------------------------------------------------------------

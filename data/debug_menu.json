@@ -10,6 +10,8 @@
   "worn_out_strain": 80,
   "contract_quality": 95,
   "rush_effort_mult": 20,
+  "rush_step": 0.005,
+  "bugs": 10,
   "rival_crash_pct": 30,
   "computer_item_id": "pc_brickpad_refurbished",
   "time_skips": [

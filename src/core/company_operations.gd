@@ -4,6 +4,10 @@ extends RefCounted
 ## Connects the engines to the clock and moves the money. Methods act on the company the founder
 ## manages right now, unless another one is given.
 
+## Staff got credit for the time it worked. What each person brought is in StaffPost.output. On the
+## full hour that is everybody, in between only some companies, see get_settle_minutes.
+signal work_settled(is_full_hour: bool)
+
 ## Everything that changes during a game. See SaveCodec.
 const SAVED_FIELDS: Array[String] = ["_next_company_number", "_managed_company_id"]
 
@@ -28,6 +32,9 @@ var synergies: SynergyEngine
 var offices: OfficeOperations
 var group: GroupOperations
 var market: MarketOperations
+
+## Everything the founder earned with their own hands since the game was opened, by type of point.
+var founder_output: Dictionary = {}
 
 ## The company the founder looks after right now, or null while there is none.
 var company: CompanyData:
@@ -67,7 +74,7 @@ func _init(session: GameSession, random_seed: int) -> void:
 	projects = ProjectEngine.new(
 		DataLoader.get_catalog("project_rules"), DataLoader.get_entries("verticals", "verticals"),
 		DataLoader.get_entries("parody_registry", "platforms"),
-		DataLoader.get_entries("parody_registry", "third_party_engines")
+		DataLoader.get_entries("parody_registry", "third_party_engines"), DataLoader.get_catalog("project_points")
 	)
 	press = PressEngine.new(
 		DataLoader.get_entries("parody_registry", "press_outlets"), DataLoader.get_catalog("press_reviews"), random_seed + 2
@@ -88,6 +95,7 @@ func _init(session: GameSession, random_seed: int) -> void:
 	calendar.schedule_first_launches(GameState.world_clock.month, GameState.world_clock.year)
 	calendar.collect_announcements(GameState.world_clock.month, GameState.world_clock.year)
 	EventBus.minute_passed.connect(offices.tick_minute)
+	offices.routine_stepped.connect(_on_routine_stepped)
 	EventBus.hour_passed.connect(_on_hour_passed)
 	EventBus.day_passed.connect(_on_day_passed)
 	EventBus.month_passed.connect(_on_month_passed)
@@ -95,6 +103,7 @@ func _init(session: GameSession, random_seed: int) -> void:
 
 func disconnect_clock() -> void:
 	EventBus.minute_passed.disconnect(offices.tick_minute)
+	offices.routine_stepped.disconnect(_on_routine_stepped)
 	EventBus.hour_passed.disconnect(_on_hour_passed)
 	EventBus.day_passed.disconnect(_on_day_passed)
 	EventBus.month_passed.disconnect(_on_month_passed)
@@ -702,7 +711,7 @@ func rush_project(effort_mult: float) -> bool:
 	var project: ProjectData = get_active_project()
 	if project == null or project.stage == ProjectData.Stage.POLISH:
 		return false
-	_work_on_project(company, project, _session.founder.skills, project.effort_hours * effort_mult, 1.0, get_effects())
+	_work_on_project(company, project, _session.founder.skills, project.effort_hours * effort_mult, 1.0, get_mult("bug_mult", get_effects()))
 	return true
 
 
@@ -711,9 +720,25 @@ func cancel_project(target: CompanyData = company) -> bool:
 	if project == null:
 		return false
 	target.active_projects.erase(project)
+	projects.points.forget(project)
 	if project.is_launched:
 		project.stage = ProjectData.Stage.LIVE
 	return true
+
+
+## Decides how the team works for the rest of the running phase of development.
+func choose_stage_option(option_id: String, target: CompanyData = company) -> bool:
+	var project: ProjectData = get_active_project(target)
+	return project != null and projects.points.choose(project, option_id)
+
+
+## A product in an update is in both lists of its company, but a save holds two copies of it.
+func relink_projects() -> void:
+	for target: CompanyData in GameState.holding.companies:
+		for index: int in target.active_projects.size():
+			for launched: ProjectData in target.launched_products:
+				if launched.project_id == target.active_projects[index].project_id:
+					target.active_projects[index] = launched
 
 
 ## What the critics would say today. Teams see this as a rough internal estimate.
@@ -795,7 +820,7 @@ func founder_work_minute(work_effects: EffectSet, workspace_mult: float) -> void
 	var weights: Dictionary = projects.get_skill_weights(project)
 	var hours: float = 1.0 / FounderEngine.MINUTES_PER_HOUR
 	target.research_points += float(_group_rules["research"]["founder_points_per_hour"]) * hours
-	_work_on_project(target, project, founder.skills, hours, speed, effects)
+	_work_on_project(target, project, founder.skills, hours, speed, get_mult("bug_mult", effects), founder_output)
 	for skill_id: String in weights:
 		_session.grant_xp(skill_id, float(weights[skill_id]) * projects.get_founder_xp_per_hour() * hours)
 
@@ -850,7 +875,8 @@ func _on_hour_passed(hour: int, _day: int) -> void:
 	# The hour that just ended is the one that was worked.
 	if is_office_hour(hour - 1):
 		for target: CompanyData in GameState.holding.companies:
-			_work_staff_hour(target)
+			_settle_work(target)
+		work_settled.emit(true)
 	if is_event_active(awards.get_event_id()) and awards.has_pending_ceremony():
 		var hall: Dictionary = DataLoader.find_entry("locations", "locations", "event_id", awards.get_event_id())
 		if hour == int(hall["open_hour"]):
@@ -859,6 +885,16 @@ func _on_hour_passed(hour: int, _day: int) -> void:
 		elif hour == int(hall["close_hour"]):
 			hold_ceremony()
 			_session.post_alert(GameSession.SEVERITY_INFO, "The Pixel Awards are over", "See Releases on your phone for the winners.")
+
+
+## The founder sees the work of their own companies grow within the hour.
+func _on_routine_stepped() -> void:
+	if GameState.world_clock.minute == 0:
+		return
+	for target: CompanyData in GameState.holding.companies:
+		if get_settle_minutes(target) < FounderEngine.MINUTES_PER_HOUR:
+			_settle_work(target)
+	work_settled.emit(false)
 
 
 func _on_day_passed(day: int, month: int, year: int) -> void:
@@ -957,6 +993,7 @@ func _book_hosting(target: CompanyData, bill: float) -> void:
 
 func _tick_products(target: CompanyData) -> void:
 	for project: ProjectData in target.active_projects:
+		projects.points.tick_day(project)
 		if not project.is_launched:
 			projects.decay_hype(project)
 	if target.launched_products.is_empty():
@@ -979,37 +1016,51 @@ func _tick_products(target: CompanyData) -> void:
 
 ## Researchers earn research points and everybody else builds, unless their area does something
 ## else. Only the minutes people really worked count, and how well depends on their condition.
-func _work_staff_hour(target: CompanyData) -> void:
+## Minutes between two times the staff gets credit for its work. Companies with a CEO, or with
+## nothing to finish, are only settled once an hour, because a group can have thousands of people.
+func get_settle_minutes(target: CompanyData) -> int:
+	var project: ProjectData = get_active_project(target)
+	if project == null or target.autopilot_enabled or project.stage == ProjectData.Stage.POLISH:
+		return int(FounderEngine.MINUTES_PER_HOUR)
+	return offices.routine.get_step_minutes()
+
+
+## Turns the minutes worked since the last time into progress.
+func _settle_work(target: CompanyData) -> void:
 	if target.get_headcount() == 0:
 		return
 	var office_bonus: float = get_office_productivity(target)
 	var effects: EffectSet = get_effects(target)
 	var project: ProjectData = get_active_project(target)
 	var speed_mult: float = get_team_speed_mult(target, effects) * (1.0 + offices.rate_project(target, project))
+	var bug_mult: float = get_mult("bug_mult", effects)
 	for office: FloorOffice in offices.get_company_offices(target):
 		for post: StaffPost in office.named_posts:
 			var employee: EmployeeData = post.employee
 			var productivity: float = staff.get_productivity(employee.morale, office_bonus)
 			_work_post_hour(
-				target, project, post, employee.skills, employee.routine.worked_minutes / FounderEngine.MINUTES_PER_HOUR,
-				1, productivity, speed_mult, effects
+				target, project, post, employee.skills, employee.routine.get_finished_minutes() / FounderEngine.MINUTES_PER_HOUR,
+				1, productivity, speed_mult, bug_mult
 			)
 		for crew: Dictionary in office.member_groups:
 			var post: StaffPost = crew["post"]
 			var department: DepartmentData = target.get_department(post.role_id)
 			if department != null and post.is_reachable:
 				_work_post_hour(
-					target, project, post, department.skills, office.slot.crowd.worked_minutes / FounderEngine.MINUTES_PER_HOUR,
-					int(crew["people"]), staff.get_productivity(department.morale, office_bonus), speed_mult, effects
+					target, project, post, department.skills, office.slot.crowd.get_finished_minutes() / FounderEngine.MINUTES_PER_HOUR,
+					int(crew["people"]), staff.get_productivity(department.morale, office_bonus), speed_mult, bug_mult
 				)
+		office.record_output()
 	offices.clear_worked_minutes(target)
 
 
 ## Work of several people with the same role, skills and area. hours is what each of them worked.
 func _work_post_hour(
 	target: CompanyData, project: ProjectData, post: StaffPost, skills: Dictionary, hours: float, people: int,
-	productivity: float, speed_mult: float, effects: EffectSet
+	productivity: float, speed_mult: float, bug_mult: float
 ) -> void:
+	var gains: Dictionary = {}
+	post.output = gains
 	if hours <= 0.0:
 		return
 	var config: Dictionary = _group_rules["research"]
@@ -1025,20 +1076,24 @@ func _work_post_hour(
 	var is_busy: bool = project != null and get_active_project(target) == project
 	if job == AreaEngine.JOB_RESEARCH or (job == AreaEngine.JOB_GENERAL and is_researcher(post.role_id)):
 		var level: int = floori(float(used_skills.get(staff.get_role(str(config["researcher_role_id"]))["primary_skill"], 0.0)))
-		target.research_points += people * hours * level * float(config["points_per_hour_per_skill"]) * productivity
+		var findings: float = people * hours * level * float(config["points_per_hour_per_skill"]) * productivity
+		target.research_points += findings
+		gains[projects.points.get_research_id()] = findings
 	elif job == AreaEngine.JOB_PROMOTE:
-		_promote(target, project if is_busy else null, report, used_skills, people * hours * productivity)
+		gains[projects.points.get_marketing_id()] = _promote(
+			target, project if is_busy else null, report, used_skills, people * hours * productivity
+		)
 	elif job == AreaEngine.JOB_TEST:
 		is_learning = is_busy
 		if is_busy:
 			var fix_mult: float = float(offices.areas.get_rules("testing")["bug_fix_mult"])
-			projects.test(project, used_skills, people * hours, productivity * speed_mult * fix_mult)
+			projects.test(project, used_skills, people * hours, productivity * speed_mult * fix_mult, gains)
 			EventBus.project_progress_updated.emit(target.company_id, project.project_id, project.progress_pct, project.bugs)
 	elif job != AreaEngine.JOB_OPERATE:
 		is_learning = is_busy
 		if is_busy:
 			target.research_points += people * hours * float(config["points_per_project_hour"]) * productivity
-			_work_on_project(target, project, used_skills, people * hours, productivity * speed_mult, effects)
+			_work_on_project(target, project, used_skills, people * hours, productivity * speed_mult, bug_mult, gains)
 	if is_learning:
 		staff.grow_skills(post.role_id, skills, hours * float(people) / _count_learners(target, post))
 
@@ -1048,29 +1103,40 @@ func _count_learners(target: CompanyData, post: StaffPost) -> float:
 	return 1.0 if post.employee != null else float(target.get_department(post.role_id).headcount)
 
 
-## Marketing people talk about the next product, or about the company while there is none.
-func _promote(target: CompanyData, project: ProjectData, report: AreaReport, skills: Dictionary, hours: float) -> void:
+## Marketing people talk about the next product, or about the company while there is none. Returns
+## how much hype or reach that was.
+func _promote(target: CompanyData, project: ProjectData, report: AreaReport, skills: Dictionary, hours: float) -> float:
 	var rules: Dictionary = offices.areas.get_rules("marketing")
 	var level: float = 0.0
 	for skill_id: String in report.type["skills"]:
 		level = maxf(level, float(skills.get(skill_id, 0.0)) / 100.0)
 	if project != null and not project.is_launched:
+		var hype_before: float = project.hype
 		projects.add_hype(project, hours * level * float(rules["hype_per_hour"]))
-		return
+		return project.hype - hype_before
+	var reach_before: float = target.market_reach
 	target.market_reach = minf(target.market_reach + hours * level * float(rules["reach_per_hour"]), float(rules["reach_max"]))
+	return target.market_reach - reach_before
 
 
 func _work_on_project(
-	target: CompanyData, project: ProjectData, skills: Dictionary, hours: float, speed: float, effects: EffectSet
+	target: CompanyData, project: ProjectData, skills: Dictionary, hours: float, speed: float, bug_mult: float,
+	gains: Dictionary = {}
 ) -> void:
 	if projects.is_understaffed(target, project):
 		speed *= projects.get_understaffed_mult()
 	var stage_before: ProjectData.Stage = project.stage
-	var stage: ProjectData.Stage = projects.work(project, skills, hours, speed, get_mult("bug_mult", effects))
+	var phase_before: int = projects.points.get_phase_index(project)
+	var stage: ProjectData.Stage = projects.work(project, skills, hours, speed, bug_mult, gains)
 	EventBus.project_progress_updated.emit(target.company_id, project.project_id, project.progress_pct, project.bugs)
 	if stage != stage_before:
 		_call_founder(
 			target, "Development finished", "%s can launch. Polishing continues until you decide." % project.project_name
+		)
+	elif projects.points.get_phase_index(project) != phase_before:
+		_call_founder(
+			target, "New stage: %s" % projects.points.get_phase_label(project),
+			"%s moves on. The Projects page lets you decide how to work." % project.project_name
 		)
 	elif projects.is_update_finished(project):
 		projects.finish_update(target, project)

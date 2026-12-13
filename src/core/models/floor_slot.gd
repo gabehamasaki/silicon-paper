@@ -26,6 +26,9 @@ var next_area_number: int = 1
 var rest_grace_until_day: int = 0
 ## Everybody on this floor who is not known by name.
 var crowd: RoutineData = RoutineData.new()
+## Points everybody here earned in the last full hour of work, by type. Kept so that a loaded game
+## can show them, see OrbDirector.
+var last_output: Dictionary = {}
 
 ## Counts changes of the layout, so everything derived from it knows when to look again.
 var _revision: int = 0
@@ -61,4 +64,5 @@ func clear_layout() -> void:
 	areas.clear()
 	rest_grace_until_day = 0
 	crowd = RoutineData.new()
+	last_output = {}
 	touch()

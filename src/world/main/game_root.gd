@@ -25,6 +25,8 @@ var _is_autosave_due: bool = false
 var _build_revision: int = 0
 var _sound: SoundDirector = SoundDirector.new()
 var _celebration: Celebration = Celebration.new()
+var _orb_layer: OrbLayer = OrbLayer.new()
+var _orbs: OrbDirector = OrbDirector.new()
 
 @onready var _scene_manager: SceneManager = $SceneManager
 @onready var _player: PlayerActor3D = $Player
@@ -61,6 +63,7 @@ func _ready() -> void:
 	_player.process_mode = Node.PROCESS_MODE_DISABLED
 	_hud.hide()
 	_setup_presentation()
+	_setup_orbs()
 	_hud.company_os_requested.connect(_toggle_company_os)
 	_hud.travel_requested.connect(_open_travel)
 	_hud.get_prompt_anchor = _get_prompt_anchor
@@ -197,6 +200,7 @@ func enter_location(
 	if location is OfficeFloor:
 		_visit_office(building_id, floor_index)
 		_prepare_building(location as OfficeFloor)
+	_orbs.enter(location as OfficeFloor)
 	_hud.set_location_name(_describe_location(location_id, building_id, floor_index))
 	_hud.refresh()
 
@@ -589,6 +593,21 @@ func _setup_presentation() -> void:
 	_main_menu.settings_changed.connect(_apply_settings)
 	_pause_menu.settings_changed.connect(_apply_settings)
 	_apply_settings()
+
+
+## Orbs fly over the world and the HUD, but below every window.
+func _setup_orbs() -> void:
+	_orb_layer.name = "OrbLayer"
+	$Ui.add_child(_orb_layer)
+	$Ui.move_child(_orb_layer, _hud.get_index() + 1)
+	_orb_layer.project = func(place: Vector3) -> Vector2: return _camera_controller.get_camera().unproject_position(place)
+	_orb_layer.get_target = _hud.get_orb_target
+	add_child(_orbs)
+	_orbs.setup(_orb_layer)
+	_orbs.get_founder_place = func() -> Vector3: return _player.global_position + Vector3.UP * _player.body_height
+	_orbs.play_sound = _sound.play
+	_hud.set_points_in_flight(_orbs.get_waiting)
+	_orb_layer.arrived.connect(func(_type_id: String) -> void: _hud.mark_outdated())
 
 
 func _apply_settings() -> void:

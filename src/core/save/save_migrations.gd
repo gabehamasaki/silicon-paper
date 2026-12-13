@@ -17,6 +17,8 @@ static func migrate(content: Dictionary, from_version: int) -> void:
 		_to_version_2(content)
 	if from_version < 3:
 		_to_version_3(content)
+	if from_version < 4:
+		_to_version_4(content)
 
 
 ## Version 2 knows departments. Companies from before have none, and everybody has a name.
@@ -45,6 +47,43 @@ static func _to_version_3(content: Dictionary) -> void:
 				slot["walls"] = []
 				slot["areas"] = []
 				slot["rest_grace_until_day"] = today + grace_days
+
+
+## Version 4 knows points of different types instead of one average. What a project already has is
+## spread over the types its plan asks for.
+static func _to_version_4(content: Dictionary) -> void:
+	for company: Dictionary in _get_companies(content):
+		for list_name: String in ["active_projects", "launched_products"]:
+			var entries: Variant = company.get(list_name)
+			if not entries is Array:
+				continue
+			for entry: Variant in entries as Array:
+				if entry is Dictionary and (entry as Dictionary).get(SaveCodec.FIELDS_KEY) is Dictionary:
+					_add_points(entry[SaveCodec.FIELDS_KEY])
+
+
+static func _add_points(project: Dictionary) -> void:
+	var rules: Dictionary = DataLoader.get_catalog("project_points")
+	var sliders: Variant = project.get("slider_values")
+	var total: float = 0.0
+	if sliders is Dictionary:
+		for value: Variant in (sliders as Dictionary).values():
+			total += float(value)
+	var points: Dictionary = {}
+	var built: float = float(project.get("weighted_quality", 0.0))
+	if total > 0.0:
+		for slider_id: Variant in sliders as Dictionary:
+			if (rules["parts"] as Dictionary).has(slider_id):
+				var type_id: String = rules["parts"][slider_id]["type"]
+				points[type_id] = PointEngine.round_points(
+					built * float(rules["points_per_skill_hour"]) * float(sliders[slider_id]) / total
+				)
+	var done_hours: float = float(project.get("done_hours", 0.0))
+	if done_hours > 0.0:
+		points[rules["polish_id"]] = PointEngine.round_points(
+			float(project.get("polish_hours", 0.0)) * built / done_hours * float(rules["points_per_skill_hour"])
+		)
+	project["points"] = points
 
 
 ## Saved fields of every company. Empty when the content is damaged.

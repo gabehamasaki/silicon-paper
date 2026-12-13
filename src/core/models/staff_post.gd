@@ -21,6 +21,9 @@ var member_index: int = -1
 var is_pinned: bool = false
 ## Kept by RoutineEngine: below this level the person looks for a break. Negative until asked for.
 var seek_level: float = -1.0
+## Points the person earned in the last full hour, by type. The first member of a crew holds what the
+## whole crew did, see FloorOffice.member_groups.
+var output: Dictionary = {}
 
 
 func is_taken() -> bool:

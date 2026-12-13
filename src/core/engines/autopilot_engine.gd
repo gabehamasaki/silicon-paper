@@ -45,6 +45,7 @@ func run_day(target: CompanyData, ceo: EmployeeData) -> void:
 	if project == null:
 		_plan(target, ceo, policy)
 	elif project.stage != ProjectData.Stage.UPDATE:
+		_choose_way_of_working(target, project, policy)
 		_promote(target, project, policy)
 		if project.stage == ProjectData.Stage.POLISH and _is_ready(target, project, policy):
 			_operations.launch_project(project.project_id, target)
@@ -200,6 +201,13 @@ func _pick_scope(target: CompanyData, scope_ids: Array, ambition: float) -> Stri
 		if _operations.projects.get_effort_hours(target.vertical_id, str(scope_ids[index])) <= max_hours:
 			return scope_ids[index]
 	return scope_ids[0]
+
+
+## Every policy has its own habits for each phase of development.
+func _choose_way_of_working(target: CompanyData, project: ProjectData, policy: Dictionary) -> void:
+	if _operations.projects.points.has_open_choice(project):
+		var phase_id: String = _operations.projects.points.get_phase(project)["phase_id"]
+		_operations.choose_stage_option(str(policy["stage_choices"][phase_id]), target)
 
 
 ## Starts at most one campaign a day once the product is nearly finished.

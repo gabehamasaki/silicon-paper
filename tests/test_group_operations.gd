@@ -306,7 +306,7 @@ func _launch(target: CompanyData) -> void:
 	var project: ProjectData = _ops.projects.start_project(target, _ops.projects.create_draft(target.vertical_id))
 	project.stage = ProjectData.Stage.POLISH
 	project.done_hours = project.effort_hours
-	project.weighted_quality = project.effort_hours * 40.0
+	_ops.projects.points.fill(project, 40.0)
 	check(_ops.launch_project(project.project_id, target), "%s launches" % target.company_name)
 	project.subscribers = 400.0
 

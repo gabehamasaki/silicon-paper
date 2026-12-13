@@ -292,3 +292,63 @@ Uma área é um conjunto de células pintadas. Paredes não são obrigatórias, 
 * **No andar:** cada área mostra nome, situação e ícone de problema. Perto de uma pessoa aparecem o nome, a atividade e o que ela quer.
 * **Página `Offices`:** andares, áreas, pessoas e departamentos. Decide no terminal do escritório e só mostra no celular.
 * **Menu de testes (`F1`), linha `Office`:** cria descansos, cansa, desgasta e recupera a equipe, e encerra o prazo de adaptação.
+
+---
+
+## 13. Desenvolvimento com Bolinhas (Fase 7)
+
+O produto nasce do trabalho das pessoas. Cada hora trabalhada vira **pontos** de um tipo, e cada bolinha na tela é uma parte desses pontos. Tudo é decidido em `src/core/`; a tela só mostra. Números em `data/project_points.json`.
+
+### 13.1 Tipos de ponto
+Cada prioridade do projeto produz um tipo. A bolinha usa `assets/art/orbs/orb_<tipo>.png`.
+
+| Empresa | Prioridade → tipo |
+|---|---|
+| Games | Gameplay → `design`, Narrative → `story`, Engine → `engineering`, Art → `art`, Audio → `sound` |
+| SaaS | UX → `design`, Backend → `engineering`, Frontend → `art`, AI & data → `data`, Security → `security` |
+| Cloud | Virtualization → `architecture`, Networking → `engineering`, Security → `security`, Reliability → `reliability` |
+| Data | Ingestion → `engineering`, Analytics → `data`, Compression → `architecture`, Privacy → `security` |
+| AI | Model → `architecture`, Training data → `data`, Inference → `engineering`, Safety → `security` |
+
+Em todas: `polish` (depois de pronto), `research` (pesquisadores), `marketing` (área de marketing) e `bug` (erros). `leadership` tem arte, mas não é usado nesta fase.
+
+* **Arte:** se a imagem de um tipo não existir, o jogo desenha uma forma simples na cor dele.
+* **Efeitos:** `orb_arrive` quando a bolinha chega ao projeto e `orb_bug_splat` quando um erro é corrigido. Bolinhas que juntam vários pontos são maiores.
+
+### 13.2 De onde vêm os pontos
+* Pontos da hora = horas produzidas × nível da pessoa para este projeto × `points_per_skill_hour`. Horas produzidas já contam necessidades, área, moral, escritório e tecnologia. Quem descansa não produz.
+* Os pontos se dividem entre os tipos por: prioridade do projeto × momento do projeto × o que a pessoa sabe fazer. Um designer rende mais `design`; um engenheiro, mais `engineering`.
+* **Bugs** surgem junto com o trabalho. Quanto menor o nível, mais bugs. A área de testes corrige durante o desenvolvimento, e o polimento corrige depois.
+* O acerto é feito a cada 10 minutos do jogo nas empresas que o jogador dirige e que têm um produto em desenvolvimento ou atualização, de hora em hora nas demais (com CEO, sem produto ou só polindo), e por minuto no trabalho do fundador. Presença do jogador e velocidade do tempo não entram na conta.
+
+### 13.3 Etapas e decisões
+O prazo continua sendo `effort_hours`. Cada etapa puxa mais um grupo de tipos e oferece **uma decisão opcional**. Sem decisão, vale a primeira opção, que é neutra, e o trabalho segue. O começo de uma etapa avisa o jogador e interrompe só a atividade pessoal em andamento (como dormir ou trabalhar), igual aos outros avisos da empresa.
+
+| Etapa | Parte | Opções |
+|---|---|---|
+| Concept | 0 a 25% | Follow the plan · Chase the bold idea · Borrow what works |
+| Production | 25 a 75% | Keep a steady pace · Push the schedule · Review everything |
+| Finishing | 75 a 100% | Finish as planned · Add one more feature · Cut what does not work |
+| Polish | depois de pronto | Lançar ou continuar polindo |
+
+* As opções mudam velocidade, pontos e bugs **dali em diante, só naquela etapa**. A escolha não pode ser desfeita.
+* Decide-se na página `Projects`, no terminal do escritório ou no computador. O celular mostra, mas não decide. CEOs escolhem pela política da empresa (`stage_choices` em `executives.json`).
+
+### 13.4 Qualidade
+* **Nível do trabalho:** pontos ÷ horas feitas. Substitui a antiga média de habilidade, com o mesmo resultado quando as decisões são neutras.
+* **Mistura:** a proporção real entre os tipos é comparada com a ideal do tipo de produto. Uma diferença pequena (`mix_tolerance`) é perdoada.
+* **Polimento:** pontos de `polish` em relação ao tamanho do projeto, com o mesmo teto de antes.
+* **Atualizações** também somam pontos. Pontos melhores rendem uma nota um pouco maior.
+
+### 13.5 O que o jogador vê
+* Bolinhas sobem de quem está trabalhando, no andar visitado, e voam até o projeto no painel. Quem trabalha fora da câmera mostra as suas na borda da tela. Ao carregar um save, elas mostram logo o último trabalho acertado. O fundador também solta as dele em casa, no café e no escritório.
+* Cada bolinha vale um número inteiro de unidades. Com muita gente ou com o tempo acelerado, elas se juntam em bolinhas maiores. Há um limite de bolinhas visíveis e de bolinhas por segundo. O que não coube espera a próxima.
+* O painel mostra etapa, pontos por tipo, bugs e prazo estimado. No painel, um ponto conta quando a bolinha dele chega; a página `Projects` mostra o total na hora. A barra de progresso cresce junto com as bolinhas. O painel acompanha o jogo em até um décimo de segundo, mesmo com o tempo parado. Quando o tempo é pulado, só o último acerto vira bolinhas. A página `Projects` mostra também o plano de cada tipo e a decisão da etapa.
+
+### 13.6 Medição para a Fase 9
+Comparação com a Fase 6, sem decisões de etapa, em 30 casos (cinco tipos de empresa, sozinho, com 8 e com 30 pessoas):
+
+* **Prazos:** iguais em todos. **Bugs:** iguais nas equipes.
+* **Nota de lançamento:** até cerca de 3 pontos de diferença, quase sempre para cima quando o fundador trabalha sozinho ou as prioridades não são as ideais.
+* **Receita em 90 dias:** de −12% a +20%, por causa da nota.
+* **Grupo grande após 4 anos:** caixa da maior empresa 5% acima.
