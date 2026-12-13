@@ -1,6 +1,6 @@
 class_name FurnitureBuilder
 extends RefCounted
-## Builds furniture from data/furniture.json: the generated model of the item, or its colored parts without one.
+## Builds simple 3D models out of the colored parts listed in data/furniture.json.
 
 const ROUGHNESS: float = 0.7
 const QUARTER_TURN: float = PI * 0.5
@@ -12,18 +12,15 @@ static var _materials: Dictionary = {}
 static func build(item: Dictionary, has_collision: bool) -> Node3D:
 	var model: Node3D = Node3D.new()
 	model.name = str(item["item_id"])
-	var visual: Node3D = ModelLibrary.create(str(item["item_id"]))
-	if visual != null:
-		model.add_child(visual)
 	var bounds: AABB = AABB()
 	for part: Dictionary in item["parts"]:
 		var size: Vector3 = _to_vector(part["size"])
 		var center: Vector3 = _to_vector(part["position"])
 		var color: Color = Color(str(part["color"]))
 		var glow: float = float(part.get("glow", 0.0))
-		if visual == null and part.get("shape", "box") == "sphere":
+		if part.get("shape", "box") == "sphere":
 			add_sphere(model, size, center, color, glow)
-		elif visual == null:
+		else:
 			add_box(model, size, center, color, glow)
 		var part_bounds: AABB = AABB(center - size * 0.5, size)
 		bounds = part_bounds if bounds.size == Vector3.ZERO else bounds.merge(part_bounds)
