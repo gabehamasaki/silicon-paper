@@ -41,12 +41,37 @@ const TAB_ICONS: Dictionary = {
 	TAB_MARKET: "chart_line",
 	TAB_TRAVEL: "metro",
 }
-const TAB_ICON_SIZE: int = 18
+const TAB_CAPTIONS: Dictionary = {TAB_WORKSTATION: "My PC"}
+const TAB_COLORS: Dictionary = {
+	TAB_CONTRACTS: "#10B981",
+	TAB_SKILLS: "#A78BFA",
+	TAB_PERKS: "#F59E0B",
+	TAB_WORKSTATION: "#94A3B8",
+	TAB_COMPANY: "#8B5CF6",
+	TAB_PROJECTS: "#F43F5E",
+	TAB_STAFF: "#38BDF8",
+	TAB_RESEARCH: "#2F9E5B",
+	TAB_RELEASES: "#FB7B35",
+	TAB_GROUP: "#4F46C8",
+	TAB_EXECUTIVES: "#64748B",
+	TAB_FINANCE: "#2563EB",
+	TAB_MARKET: "#D97757",
+	TAB_TRAVEL: "#3F9A63",
+}
+## Pages outside of the company pages that also depend on the chosen company.
+const EXTRA_COMPANY_TABS: Array[String] = [TAB_FINANCE, TAB_EXECUTIVES]
+const PICKER_WIDTH: float = 320.0
+const PHONE_BACKDROP_COLOR: Color = Color(0.02, 0.03, 0.07, 0.28)
 
 var _current_tab: String = TAB_CONTRACTS
+## True without an open app: the home screen of the phone, or the bare desktop of a computer.
+var _is_home: bool = false
+var _phone: PhoneView
+var _computer: ComputerView
 var _access: AccessRules
 var _access_session: GameSession
 var _business_tabs: Dictionary = {
+	TAB_CONTRACTS: ContractsTab.new(),
 	TAB_COMPANY: CompanyTab.new(),
 	TAB_PROJECTS: ProjectsTab.new(),
 	TAB_STAFF: StaffTab.new(),
@@ -66,6 +91,46 @@ func _ready() -> void:
 		tab.refresh = _refresh_if_open
 		tab.request_new_project = new_project_requested.emit
 	(_business_tabs[TAB_TRAVEL] as TravelTab).request_travel = travel_requested.emit
+	_phone = PhoneView.new()
+	add_child(_phone)
+	_phone.app_opened.connect(_select_tab)
+	_phone.home_requested.connect(_show_home)
+	_phone.put_away_requested.connect(close)
+	_backdrop.gui_input.connect(_on_backdrop_input)
+	_computer = ComputerView.new()
+	add_child(_computer)
+	_computer.app_opened.connect(_select_tab)
+	_computer.window_closed.connect(_show_home)
+	_computer.stand_up_requested.connect(close)
+	# Phone and computer replace the plain window of the other panels.
+	_frame.hide()
+
+
+func open() -> void:
+	var was_visible: bool = visible
+	super()
+	if is_phone() and not was_visible and is_inside_tree():
+		_phone.rise()
+
+
+## Leaves an app of the phone first. A computer is left at once.
+func cancel() -> void:
+	if is_phone() and not _is_home:
+		_show_home()
+	else:
+		close()
+
+
+func is_phone() -> bool:
+	return get_access().get_station_id() == AccessRules.get_default_station_id()
+
+
+static func get_caption(page_id: String) -> String:
+	return str(TAB_CAPTIONS.get(page_id, page_id))
+
+
+static func get_color(page_id: String) -> Color:
+	return Color(str(TAB_COLORS[page_id]))
 
 
 ## Opens the pages of one station. The entity is the company or group the station belongs to.
@@ -76,13 +141,16 @@ func open_station(station_id: String, entity_id: String = "") -> void:
 		return
 	if station_id == AccessRules.STATION_OFFICE:
 		GameSession.current.operations.manage_company(entity_id)
+	_is_home = is_phone()
 	open()
 
 
 ## Takes out the phone on its travel page.
 func open_travel() -> void:
+	get_access().enter(AccessRules.get_default_station_id())
 	_current_tab = TAB_TRAVEL
-	open_station(AccessRules.get_default_station_id())
+	_is_home = false
+	open()
 
 
 ## The rules follow the running session, so a loaded game starts on the phone again.
@@ -94,37 +162,55 @@ func get_access() -> AccessRules:
 
 
 func _rebuild() -> void:
-	UiFactory.clear(_body)
+	_phone.clear()
+	_computer.clear()
 	var session: GameSession = GameSession.current
 	var access: AccessRules = get_access()
 	var pages: Array[String] = access.get_pages()
 	if not pages.has(_current_tab):
 		_current_tab = pages[0]
-	_title_label.text = access.get_title()
-	var intro: BoxContainer = UiFactory.box(false, 8)
-	_body.add_child(intro)
-	intro.add_child(UiFactory.label(access.get_intro(), UiFactory.MUTED, true))
-	intro.add_child(UiFactory.label("%d perk points" % session.founder.perk_points, UiFactory.MUTED))
-	# Wraps, because the tabs do not fit into one line on narrow screens.
-	var tab_row: HFlowContainer = HFlowContainer.new()
-	_body.add_child(tab_row)
-	for tab_name: String in pages:
-		var button: Button = UiFactory.button(tab_name, _select_tab.bind(tab_name))
-		button.toggle_mode = true
-		button.set_pressed_no_signal(tab_name == _current_tab)
-		button.icon = UiIcons.texture(str(TAB_ICONS.get(tab_name, "info")))
-		button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		button.add_theme_constant_override("icon_max_width", TAB_ICON_SIZE)
-		tab_row.add_child(button)
-	if access.shows_companies():
-		_add_company_row(session)
-	var column: BoxContainer = _add_scroll_column(_body)
+	_phone.visible = is_phone()
+	_computer.visible = not is_phone()
+	_backdrop.color = PHONE_BACKDROP_COLOR
+	if is_phone():
+		_rebuild_phone(session, access)
+	else:
+		_rebuild_computer(session, access)
+
+
+func _rebuild_phone(session: GameSession, access: AccessRules) -> void:
+	if _is_home:
+		_phone.show_home(access, session)
+		return
+	var note: String = "%d points" % session.founder.perk_points if _current_tab in [TAB_SKILLS, TAB_PERKS] else ""
+	var hint: String = access.get_hint(_current_tab, session.operations.company)
+	var column: BoxContainer = _phone.show_app(_current_tab, note, hint, session)
+	var picker: OptionButton = _create_company_picker(session, access)
+	if picker != null:
+		column.add_child(picker)
+	var page: BoxContainer = UiFactory.box(true, 10)
+	column.add_child(page)
+	_build_page(page, session, access)
+	NarrowLayout.fit(column, PhoneView.get_page_width())
+	if not hint.is_empty():
+		_lock(page)
+
+
+func _rebuild_computer(session: GameSession, access: AccessRules) -> void:
+	_computer.show_desktop(access, session, "" if _is_home else _current_tab)
+	if _is_home:
+		return
+	var column: BoxContainer = _computer.add_window(_current_tab, _create_company_picker(session, access))
 	var hint: String = access.get_hint(_current_tab, session.operations.company)
 	if not hint.is_empty():
 		UiFactory.card(column).add_child(UiFactory.label(hint, &"", true))
+	_build_page(column, session, access)
+	if not hint.is_empty():
+		_lock(column)
+
+
+func _build_page(column: BoxContainer, session: GameSession, access: AccessRules) -> void:
 	match _current_tab:
-		TAB_CONTRACTS:
-			_build_contracts(column, session)
 		TAB_SKILLS:
 			_build_skills(column, session)
 		TAB_PERKS:
@@ -134,9 +220,8 @@ func _rebuild() -> void:
 		_:
 			var tab: CompanyOsTab = _business_tabs[_current_tab] as CompanyOsTab
 			tab.scope = access.get_tab_scope()
+			tab.is_compact = is_phone()
 			tab.build(column)
-	if not hint.is_empty():
-		_lock(column)
 
 
 ## Leaves a page readable and takes every decision out of it.
@@ -153,21 +238,26 @@ func _lock(node: Node) -> void:
 		_lock(child)
 
 
-## Everything on the business pages belongs to the company selected here.
-func _add_company_row(session: GameSession) -> void:
-	var row: BoxContainer = UiFactory.box(false, 8)
-	_body.add_child(row)
-	var flow: HFlowContainer = HFlowContainer.new()
-	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(flow)
-	var managed: CompanyData = session.operations.company
+## Business pages belong to the company chosen here. Returns null where there is nothing to choose.
+func _create_company_picker(session: GameSession, access: AccessRules) -> OptionButton:
+	var depends: bool = access.is_company_page(_current_tab) or _current_tab in EXTRA_COMPANY_TABS
+	if not depends or not access.shows_companies() or GameState.holding.companies.size() < 2:
+		return null
+	var picker: OptionButton = OptionButton.new()
+	picker.focus_mode = Control.FOCUS_NONE
+	picker.fit_to_longest_item = false
+	picker.custom_minimum_size = Vector2(PICKER_WIDTH, 0.0)
+	picker.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	for company: CompanyData in GameState.holding.companies:
-		var button: Button = UiFactory.button(
-			"%s  %s" % [company.company_name, UiFactory.money(company.cash)], _select_company.bind(company.company_id)
-		)
-		button.toggle_mode = true
-		button.set_pressed_no_signal(company == managed)
-		flow.add_child(button)
+		picker.add_item("%s  %s" % [company.company_name, UiFactory.money(company.cash)])
+		if company == session.operations.company:
+			picker.select(picker.item_count - 1)
+	picker.item_selected.connect(_on_company_picked)
+	return picker
+
+
+func _on_company_picked(index: int) -> void:
+	_select_company(GameState.holding.companies[index].company_id)
 
 
 func _select_company(company_id: String) -> void:
@@ -183,54 +273,20 @@ func _refresh_if_open() -> void:
 
 func _select_tab(tab_name: String) -> void:
 	_current_tab = tab_name
+	_is_home = false
 	_rebuild()
 
 
-func _build_contracts(column: BoxContainer, session: GameSession) -> void:
-	var active: FreelanceContract = session.freelance.active_contract
-	column.add_child(UiFactory.label("Active Contract", UiFactory.HEADING))
-	if active == null:
-		column.add_child(UiFactory.label(
-			"None. Accept an offer, then work at your desk or at Byte & Brew.", UiFactory.MUTED, true
-		))
-	else:
-		var card: BoxContainer = _add_contract_card(column, active, session)
-		var bar: ProgressBar = UiFactory.progress_bar(&"EnergyBar")
-		bar.value = active.get_progress_pct()
-		card.add_child(bar)
-		var row: BoxContainer = UiFactory.box(false, 8)
-		card.add_child(row)
-		row.add_child(UiFactory.label("%d%% done, quality %d, due in %dh" % [
-			floori(active.get_progress_pct()), roundi(active.get_quality()), floori(session.get_hours_until_deadline())
-		]))
-		row.add_child(UiFactory.spacer())
-		row.add_child(UiFactory.button("Abandon", _on_abandon_pressed))
-	column.add_child(UiFactory.label("Offers (new ones every morning)", UiFactory.HEADING))
-	for offer: FreelanceContract in session.freelance.offers:
-		var card: BoxContainer = _add_contract_card(column, offer, session)
-		var row: BoxContainer = UiFactory.box(false, 8)
-		card.add_child(row)
-		row.add_child(UiFactory.label("Due %d days after accepting" % offer.deadline_days, UiFactory.MUTED))
-		row.add_child(UiFactory.spacer())
-		var button: Button = UiFactory.button("Accept", _on_accept_pressed.bind(offer.contract_id), true)
-		button.disabled = active != null
-		row.add_child(button)
+func _show_home() -> void:
+	_is_home = true
+	_rebuild()
 
 
-func _add_contract_card(column: BoxContainer, contract: FreelanceContract, session: GameSession) -> BoxContainer:
-	var card: BoxContainer = UiFactory.card(column)
-	var header: BoxContainer = UiFactory.box(false, 8)
-	card.add_child(header)
-	header.add_child(UiFactory.label(contract.title, UiFactory.HEADING))
-	header.add_child(UiFactory.label(contract.client, UiFactory.MUTED))
-	header.add_child(UiFactory.spacer())
-	header.add_child(UiFactory.label(UiFactory.money(contract.payout), &"CashLabel"))
-	card.add_child(UiFactory.label(contract.description, UiFactory.MUTED, true))
-	card.add_child(UiFactory.label("%s %d needed (you have %d), about %dh of work" % [
-		UiFactory.skill_label(contract.skill_id), contract.difficulty,
-		session.founder.get_skill(contract.skill_id), roundi(contract.effort_hours)
-	]))
-	return card
+## A click next to the phone puts it away.
+func _on_backdrop_input(event: InputEvent) -> void:
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT and is_phone():
+		close()
 
 
 func _build_skills(column: BoxContainer, session: GameSession) -> void:
@@ -304,16 +360,6 @@ func _build_workstation(column: BoxContainer, session: GameSession) -> void:
 		header.add_child(UiFactory.label(str(item["name"]), UiFactory.HEADING))
 		GameArt.lead(header, GameArt.ITEMS, str(item["item_id"]))
 		card.add_child(UiFactory.label(UiFactory.describe_effects(item["effects"]), UiFactory.MUTED, true))
-
-
-func _on_accept_pressed(contract_id: String) -> void:
-	GameSession.current.accept_contract(contract_id)
-	_rebuild()
-
-
-func _on_abandon_pressed() -> void:
-	GameSession.current.abandon_contract()
-	_rebuild()
 
 
 func _on_unlock_pressed(perk_id: String) -> void:

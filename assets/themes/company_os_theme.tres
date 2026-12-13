@@ -383,6 +383,194 @@ corner_radius_bottom_left = 7
 [sub_resource type="FontVariation" id="StrongFont"]
 variation_embolden = 0.7
 
+[sub_resource type="StyleBoxFlat" id="PhoneScreenPanel"]
+bg_color = Color(0.043137256, 0.06666667, 0.1254902, 1)
+corner_radius_top_left = 46
+corner_radius_top_right = 46
+corner_radius_bottom_right = 46
+corner_radius_bottom_left = 46
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="PhoneIslandPanel"]
+bg_color = Color(0.02745098, 0.043137256, 0.08627451, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="PhoneGlassPanel"]
+content_margin_left = 16.0
+content_margin_top = 13.0
+content_margin_right = 16.0
+content_margin_bottom = 13.0
+bg_color = Color(0.06666667, 0.09411765, 0.15294118, 0.86)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="PhoneHintPanel"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.24705882, 0.1882353, 0.11764706, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="PhoneBadgePanel"]
+bg_color = Color(0.11764706, 0.16078432, 0.23137255, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="PhoneNewsBadgePanel"]
+bg_color = Color(0.95686275, 0.24705882, 0.36862746, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="PhoneGoodChipPanel"]
+content_margin_left = 14.0
+content_margin_top = 3.0
+content_margin_right = 14.0
+content_margin_bottom = 3.0
+bg_color = Color(0.09803922, 0.32941177, 0.30980393, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="PhoneChipPanel"]
+content_margin_left = 14.0
+content_margin_top = 3.0
+content_margin_right = 14.0
+content_margin_bottom = 3.0
+bg_color = Color(0.2, 0.25490198, 0.33333334, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="PhoneBarPanel"]
+bg_color = Color(0.972549, 0.98039216, 0.9882353, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="DeskWindowPanel"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.0784314, 0.113725, 0.168627, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.254902, 0.333333, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.0274, 0.0431, 0.0863, 0.55)
+shadow_size = 16
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="DeskBarPanel"]
+content_margin_left = 20.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+bg_color = Color(0.0431373, 0.0666667, 0.12549, 0.86)
+
+[sub_resource type="StyleBoxFlat" id="DeskDockPanel"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.0431373, 0.0666667, 0.12549, 0.72)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="DeskTableHeadPanel"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(0.0431373, 0.0666667, 0.12549, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="DeskRowPanel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.109804, 0.14902, 0.215686, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="DeskRowChosenPanel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.0588235, 0.290196, 0.262745, 1)
+border_width_left = 4
+border_color = Color(0.0627451, 0.72549, 0.505882, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="DeskRowHover"]
+bg_color = Color(1, 1, 1, 0.05)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="DeskRowPlain"]
+
+[sub_resource type="StyleBoxFlat" id="HudAmberFill"]
+bg_color = Color(0.960784, 0.619608, 0.0431373, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="PaperCardPanel"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.945098, 0.960784, 0.976471, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="PaperHeadPanel"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.733333, 0.941176, 0.862745, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+
 [resource]
 default_font_size = 16
 Button/colors/font_color = Color(0.8862745, 0.9098039, 0.9411765, 1)
@@ -479,3 +667,65 @@ StrongLabel/base_type = &"Label"
 StrongLabel/colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
 StrongLabel/font_sizes/font_size = 16
 StrongLabel/fonts/font = SubResource("StrongFont")
+PhoneScreen/base_type = &"PanelContainer"
+PhoneScreen/styles/panel = SubResource("PhoneScreenPanel")
+PhoneIsland/base_type = &"PanelContainer"
+PhoneIsland/styles/panel = SubResource("PhoneIslandPanel")
+PhoneGlass/base_type = &"PanelContainer"
+PhoneGlass/styles/panel = SubResource("PhoneGlassPanel")
+PhoneHint/base_type = &"PanelContainer"
+PhoneHint/styles/panel = SubResource("PhoneHintPanel")
+PhoneBadge/base_type = &"PanelContainer"
+PhoneBadge/styles/panel = SubResource("PhoneBadgePanel")
+PhoneChip/base_type = &"PanelContainer"
+PhoneChip/styles/panel = SubResource("PhoneChipPanel")
+PhoneBar/base_type = &"PanelContainer"
+PhoneBar/styles/panel = SubResource("PhoneBarPanel")
+PhoneTitle/base_type = &"Label"
+PhoneTitle/colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+PhoneTitle/font_sizes/font_size = 23
+PhoneTitle/fonts/font = SubResource("StrongFont")
+PhoneAppLabel/base_type = &"Label"
+PhoneAppLabel/colors/font_color = Color(0.972549, 0.98039216, 0.9882353, 1)
+PhoneAppLabel/font_sizes/font_size = 14
+PhoneNewsBadge/base_type = &"PanelContainer"
+PhoneNewsBadge/styles/panel = SubResource("PhoneNewsBadgePanel")
+PhoneGoodChip/base_type = &"PanelContainer"
+PhoneGoodChip/styles/panel = SubResource("PhoneGoodChipPanel")
+DeskWindow/base_type = &"PanelContainer"
+DeskWindow/styles/panel = SubResource("DeskWindowPanel")
+DeskBar/base_type = &"PanelContainer"
+DeskBar/styles/panel = SubResource("DeskBarPanel")
+DeskDock/base_type = &"PanelContainer"
+DeskDock/styles/panel = SubResource("DeskDockPanel")
+DeskTableHead/base_type = &"PanelContainer"
+DeskTableHead/styles/panel = SubResource("DeskTableHeadPanel")
+DeskRow/base_type = &"PanelContainer"
+DeskRow/styles/panel = SubResource("DeskRowPanel")
+DeskRowChosen/base_type = &"PanelContainer"
+DeskRowChosen/styles/panel = SubResource("DeskRowChosenPanel")
+PaperCard/base_type = &"PanelContainer"
+PaperCard/styles/panel = SubResource("PaperCardPanel")
+PaperHead/base_type = &"PanelContainer"
+PaperHead/styles/panel = SubResource("PaperHeadPanel")
+DeskRowButton/base_type = &"Button"
+DeskRowButton/styles/disabled = SubResource("DeskRowPlain")
+DeskRowButton/styles/hover = SubResource("DeskRowHover")
+DeskRowButton/styles/normal = SubResource("DeskRowPlain")
+DeskRowButton/styles/pressed = SubResource("DeskRowHover")
+HudAmberBar/base_type = &"ProgressBar"
+HudAmberBar/styles/background = SubResource("HudBarBack")
+HudAmberBar/styles/fill = SubResource("HudAmberFill")
+PaperTitle/base_type = &"Label"
+PaperTitle/colors/font_color = Color(0.117647, 0.160784, 0.231373, 1)
+PaperTitle/font_sizes/font_size = 21
+PaperTitle/fonts/font = SubResource("StrongFont")
+PaperText/base_type = &"Label"
+PaperText/colors/font_color = Color(0.278431, 0.333333, 0.411765, 1)
+PaperStrong/base_type = &"Label"
+PaperStrong/colors/font_color = Color(0.117647, 0.160784, 0.231373, 1)
+PaperStrong/fonts/font = SubResource("StrongFont")
+PaperPrice/base_type = &"Label"
+PaperPrice/colors/font_color = Color(0.117647, 0.160784, 0.231373, 1)
+PaperPrice/font_sizes/font_size = 30
+PaperPrice/fonts/font = SubResource("StrongFont")

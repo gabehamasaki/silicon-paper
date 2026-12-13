@@ -37,6 +37,8 @@ Consulte `swarm_manifest.yaml` para os caminhos exatos:
 * **Mundo 2.5D:** Cenário 3D isométrico limpo e estilizado-realista (pisos de madeira/concreto, divisórias de vidro, salas de servidores com LEDs, rua do distrito com tráfego e calçadas).
 * **UI (`Company OS`):** Dark-slate corporativo com `StyleBoxFlat` (`#0B1120`, `#111827`, `#1E293B`, borda `#334155`, acentos `#38BDF8` ciano, `#10B981` esmeralda, `#F59E0B` âmbar, `#F43F5E` coral).
 * **HUD do mundo (`src/ui/hud`):** faixa fina no topo (retrato, vitais, lugar, dinheiro, relógio, velocidade), cartões à direita agrupados por empresa (progresso do que está em produção; gráfico semanal de vendas e lucro do que está à venda), notícias à esquerda, aviso `[E]` sobre a cabeça do jogador e o celular (`[Tab]`) espiando no canto inferior direito. O visual de "computador" fica só para os computadores do jogo.
+* **Celular (`src/ui/phone`):** `[Tab]` ergue o celular à direita, com o mundo visível ao lado. A tela inicial mostra o trabalho atual e um aplicativo por página (cadeado = só leitura). As páginas são as mesmas do `Company OS`; `NarrowLayout` as ajusta à tela estreita.
+* **Computador (`src/ui/computer`):** sentar em qualquer mesa de trabalho (casa, café, escritório, sala da diretoria, banco) mostra um monitor com a área de trabalho: barra com vitais, dinheiro e relógio, um aplicativo por página daquele lugar e uma janela aberta por vez. Contratos são uma tabela com a ficha da oferta ao lado. `[Esc]` levanta da cadeira; o X fecha só a janela.
 * **Modos da Câmera (`CameraController3D`):** `FOLLOW_PLAYER` (exploração), `BUILD_OVERVIEW` (tecla `B` no imóvel), `DIALOGUE_FOCUS` (enquadra jogador + NPC).
 
 ### 2.2 Por que Runtime `Skeleton2D` + `Polygon2D` (e NÃO Sprite-a-Sprite)

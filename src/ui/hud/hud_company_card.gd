@@ -7,7 +7,7 @@ signal toggled(company_id: String)
 const ICON_SIZE: float = 26.0
 const ARROW_SIZE: float = 9.0
 const ARROW_COLOR: Color = Color("#94A3B8")
-const FOLDED_CHART_SIZE: Vector2 = Vector2(70.0, 22.0)
+const FOLDED_CHART_SIZE: Vector2 = Vector2(56.0, 22.0)
 const IDLE_TEXT: String = "No project in production"
 const AUTOPILOT_HINT: String = "Run by its CEO"
 
@@ -40,9 +40,11 @@ func _init(company: CompanyData) -> void:
 
 func show_company(company: CompanyData, is_unfolded: bool) -> void:
 	_name.text = company.company_name
-	_cash.text = UiFactory.money(company.cash)
+	_cash.text = UiFactory.short_money(company.cash)
 	_cash.add_theme_color_override("font_color", HudProjectRow.GAIN_COLOR if company.cash >= 0.0 else HudProjectRow.LOSS_COLOR)
-	_header.tooltip_text = AUTOPILOT_HINT if company.autopilot_enabled else ""
+	_header.tooltip_text = "%s\n%s" % [company.company_name, UiFactory.money(company.cash)]
+	if company.autopilot_enabled:
+		_header.tooltip_text += "\n" + AUTOPILOT_HINT
 	if _is_unfolded != is_unfolded:
 		_is_unfolded = is_unfolded
 		_arrow.queue_redraw()
@@ -96,7 +98,7 @@ func _build_header(column: BoxContainer, company: CompanyData) -> void:
 	GameArt.lead(_header_row, GameArt.VERTICALS, company.vertical_id, ICON_SIZE)
 	_name = UiFactory.label("", &"StrongLabel")
 	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS_FORCE
 	_header_row.add_child(_name)
 	_total_chart = SalesChart.new(FOLDED_CHART_SIZE)
 	_total_chart.size_flags_horizontal = Control.SIZE_SHRINK_END

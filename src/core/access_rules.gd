@@ -148,6 +148,11 @@ func get_hint(page_id: String, company: CompanyData) -> String:
 	return str(hints[hint_id]) % company.company_name
 
 
+## Pages about one company at a time.
+func is_company_page(page_id: String) -> bool:
+	return _get_page_scope(page_id) == SCOPE_COMPANY
+
+
 func _get_page_scope(page_id: String) -> String:
 	return str(DataLoader.find_entry(CATALOG, "pages", "page_id", page_id)["scope"])
 

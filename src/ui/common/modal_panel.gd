@@ -5,10 +5,14 @@ extends Control
 signal closed
 
 const OPEN_SECONDS: float = 0.12
+const BACKDROP_COLOR: Color = Color(0.02, 0.03, 0.07, 0.62)
 
 @export var title: String = ""
 @export var window_size: Vector2 = Vector2(900.0, 600.0)
 
+var _backdrop: ColorRect
+## Centers the window on the screen.
+var _frame: CenterContainer
 var _title_label: Label
 var _header: BoxContainer
 var _body: BoxContainer
@@ -16,16 +20,16 @@ var _body: BoxContainer
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var backdrop: ColorRect = ColorRect.new()
-	backdrop.color = Color(0.02, 0.03, 0.07, 0.62)
-	backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(backdrop)
-	var center: CenterContainer = CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
+	_backdrop = ColorRect.new()
+	_backdrop.color = BACKDROP_COLOR
+	_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_backdrop)
+	_frame = CenterContainer.new()
+	_frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_frame)
 	var window: PanelContainer = PanelContainer.new()
 	window.custom_minimum_size = window_size
-	center.add_child(window)
+	_frame.add_child(window)
 	var column: BoxContainer = UiFactory.box(true, 14)
 	window.add_child(column)
 	_header = UiFactory.box(false, 12)

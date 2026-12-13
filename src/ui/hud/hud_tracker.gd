@@ -2,7 +2,7 @@ class_name HudTracker
 extends PanelContainer
 ## A card that follows one running job: what it is, how far it is and what to watch out for.
 
-const WIDTH: float = 320.0
+const WIDTH: float = 380.0
 const ACCENT_WIDTH: float = 4.0
 const ICON_SIZE: float = 20.0
 const BAR_HEIGHT: float = 8.0

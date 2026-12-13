@@ -8,6 +8,8 @@ var refresh: Callable
 var request_new_project: Callable
 ## Set by CompanyOs. Which half of a page with company and group content the station shows.
 var scope: String = AccessRules.TAB_SCOPE_ALL
+## Set by CompanyOs. True on the phone, where pages have little room and only tell the essentials.
+var is_compact: bool = false
 
 
 func build(_column: BoxContainer) -> void:

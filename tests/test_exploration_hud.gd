@@ -180,6 +180,22 @@ func test_the_chart_turns_green_when_the_project_pays_off() -> bool:
 	return true
 
 
+func test_the_playtest_saves_have_charts() -> bool:
+	for slot_id: String in ["prepared_group", "prepared_big_tech"]:
+		SaveManager.apply(SaveManager.read_slot(slot_id))
+		_hud.refresh()
+		await tree.process_frame
+		for company: CompanyData in GameState.holding.companies:
+			var card: HudCompanyCard = _hud._company_list._cards[company.company_id]
+			var font: Font = card._name.get_theme_font("font")
+			var text_width: float = font.get_string_size(company.company_name, HORIZONTAL_ALIGNMENT_LEFT, -1, card._name.get_theme_font_size("font_size")).x
+			check(card._name.size.x >= text_width, "%s: %d px for a name of %d" % [company.company_name, card._name.size.x, text_width])
+			for product: ProjectData in company.launched_products:
+				check(product.sales_history.size() > 1 and product.spent_total > 0.0, "%s has a chart and costs" % product.project_name)
+	_close()
+	return true
+
+
 func _found_group(company_count: int, products_each: int) -> void:
 	for index: int in company_count:
 		var company: CompanyData = CompanyData.create("test_%d" % index, LONG_TEXT, "games", 999999999.0)

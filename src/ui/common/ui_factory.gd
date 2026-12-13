@@ -80,6 +80,15 @@ static func money(amount: float) -> String:
 	return "%s$%s%s" % ["-" if roundi(amount) < 0 else "", digits, grouped]
 
 
+## Money where there is little room, e.g. "$1.2M". Small amounts stay exact.
+static func short_money(amount: float) -> String:
+	for step: Array in [[1000000000.0, "B"], [1000000.0, "M"], [1000.0, "K"]]:
+		var unit: float = step[0]
+		if absf(amount) >= unit * (10.0 if unit == 1000.0 else 1.0):
+			return "%s$%.1f%s" % ["-" if amount < 0.0 else "", absf(amount) / unit, step[1]]
+	return money(amount)
+
+
 static func skill_label(skill_id: String) -> String:
 	return str(DataLoader.get_section("simulation_config", "founder")["skill_labels"][skill_id])
 

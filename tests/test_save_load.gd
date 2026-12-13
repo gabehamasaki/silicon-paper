@@ -3,6 +3,7 @@ extends HeadlessTestCase
 
 const DIRECTORY: String = "user://test_saves"
 const SLOT: String = "slot_1"
+const OLD_SAVE: String = "res://tests/support/save_version_1.save"
 const MINUTES_PER_DAY: int = 1440
 
 var _place: Dictionary = {"location_id": "district_street", "building_id": "", "floor_index": -1, "position": Vector3(1.5, 0.0, -2.0)}
@@ -84,9 +85,14 @@ func test_broken_files_are_refused() -> bool:
 
 func test_older_saves_are_migrated() -> bool:
 	# This file was written before departments existed, and stays that way to prove the migration.
-	var header: String = FileAccess.get_file_as_string(SaveManager.get_slot_path("prepared_group")).get_slice("\n", 0)
-	check(header.contains('"save_version":1,'), "The first playtest save is an old one")
-	_load_prepared()
+	var old_save: String = FileAccess.get_file_as_string(OLD_SAVE)
+	check(old_save.get_slice("\n", 0).contains('"save_version":1,'), "The file is an old one")
+	DirAccess.make_dir_recursive_absolute(DIRECTORY)
+	var file: FileAccess = FileAccess.open(SaveManager.get_slot_path(SLOT), FileAccess.WRITE)
+	file.store_string(old_save)
+	file.close()
+	SaveManager.apply(SaveManager.read_slot(SLOT))
+	check(not GameState.holding.companies.is_empty(), "It opens")
 	for company: CompanyData in GameState.holding.companies:
 		check(not company.is_departmental and company.departments.is_empty(), "%s starts without departments" % company.company_name)
 	check(SaveManager.save_game(SLOT, _place), "It can be saved again")
