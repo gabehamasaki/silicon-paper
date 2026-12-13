@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "architecture": "three_layer_complementary",
+  "layer_1_player_rpg_tree": {
+    "currency": "founder_perk_points",
+    "persists_across_companies": true,
+    "nodes": [
+      {
+        "id": "perk_deep_work",
+        "name": "Deep Work Flow",
+        "cost": 1,
+        "prereq": [],
+        "effect": {
+          "focus_drain_mult": 0.85
+        }
+      },
+      {
+        "id": "perk_pitch_master",
+        "name": "Boardroom Charisma",
+        "cost": 2,
+        "prereq": [
+          "perk_deep_work"
+        ],
+        "effect": {
+          "vc_dilution_mult": 0.85,
+          "negotiation_bonus": 10
+        }
+      },
+      {
+        "id": "perk_serial_entrepreneur",
+        "name": "Serial Entrepreneur",
+        "cost": 3,
+        "prereq": [
+          "perk_pitch_master"
+        ],
+        "effect": {
+          "max_owned_companies": 3
+        }
+      },
+      {
+        "id": "perk_holding_charter",
+        "name": "Holding Group Charter",
+        "cost": 5,
+        "prereq": [
+          "perk_serial_entrepreneur"
+        ],
+        "effect": {
+          "unlock_holding_group": true,
+          "max_owned_companies": 12
+        }
+      },
+      {
+        "id": "perk_real_estate_mogul",
+        "name": "Commercial Real Estate Mogul",
+        "cost": 4,
+        "prereq": [
+          "perk_serial_entrepreneur"
+        ],
+        "effect": {
+          "building_purchase_discount_pct": 12.0,
+          "unlock_subleasing": true
+        }
+      },
+      {
+        "id": "perk_tier_s_network",
+        "name": "Executive Inner Circle",
+        "cost": 4,
+        "prereq": [
+          "perk_holding_charter"
+        ],
+        "effect": {
+          "unlock_tier_s_c_levels": true,
+          "ma_discount_pct": 10.0
+        }
+      }
+    ]
+  },
+  "layer_2_company_vertical_trees": {
+    "currency": "company_research_points",
+    "scoped_to_company": true,
+    "tracks": {
+      "games": [
+        {
+          "id": "game_25d_pipeline",
+          "tier": 1,
+          "name": "Modular 2.5D Pipeline",
+          "rp_cost": 800,
+          "prereq": []
+        },
+        {
+          "id": "game_custom_engine",
+          "tier": 2,
+          "name": "Proprietary Game Engine",
+          "rp_cost": 2500,
+          "prereq": [
+            "game_25d_pipeline"
+          ],
+          "patentable": true
+        },
+        {
+          "id": "game_rollback_netcode",
+          "tier": 3,
+          "name": "Global Rollback Netcode",
+          "rp_cost": 5500,
+          "prereq": [
+            "game_custom_engine"
+          ],
+          "patentable": true
+        },
+        {
+          "id": "game_ray_tracing",
+          "tier": 4,
+          "name": "Real-Time Neural Ray Tracing",
+          "rp_cost": 12000,
+          "prereq": [
+            "game_rollback_netcode"
+          ],
+          "patentable": true
+        },
+        {
+          "id": "game_store_platform",
+          "tier": 4,
+          "name": "Digital Game Storefront SDK",
+          "rp_cost": 15000,
+          "prereq": [
+            "game_rollback_netcode"
+          ]
+        },
+        {
+          "id": "game_console_arch",
+          "tier": 5,
+          "name": "Custom Console Architecture",
+          "rp_cost": 35000,
+          "prereq": [
+            "game_ray_tracing",
+            "game_store_platform"
+          ]
+        }
+      ],
+      "saas": [
+        {
+          "id": "saas_agile_ci",
+          "tier": 1,
+          "name": "CI/CD Pipelines",
+          "rp_cost": 800,
+          "prereq": []
+        },
+        {
+          "id": "saas_multi_tenant",
+          "tier": 2,
+          "name": "Multi-Tenant Architecture",
+          "rp_cost": 2400,
+          "prereq": [
+            "saas_agile_ci"
+          ]
+        },
+        {
+          "id": "saas_microservices",
+          "tier": 3,
+          "name": "Microservices Mesh",
+          "rp_cost": 6000,
+          "prereq": [
+            "saas_multi_tenant"
+          ],
+          "patentable": true
+        },
+        {
+          "id": "saas_distributed_os",
+          "tier": 5,
+          "name": "Distributed Operating System",
+          "rp_cost": 28000,
+          "prereq": [
+            "saas_microservices"
+          ],
+          "patentable": true
+        }
+      ],
+      "cloud": [
+        {
+          "id": "cloud_virtualization",
+          "tier": 1,
+          "name": "Hypervisor Virtualization",
+          "rp_cost": 1200,
+          "prereq": []
+        },
+        {
+          "id": "cloud_containers",
+          "tier": 2,
+          "name": "Container Orchestration",
+          "rp_cost": 3200,
+          "prereq": [
+            "cloud_virtualization"
+          ],
+          "open_sourceable": true
+        },
+        {
+          "id": "cloud_global_cdn",
+          "tier": 3,
+          "name": "Global Edge CDN",
+          "rp_cost": 7500,
+          "prereq": [
+            "cloud_containers"
+          ],
+          "patentable": true
+        },
+        {
+          "id": "cloud_gpu_fabric",
+          "tier": 4,
+          "name": "Liquid-Cooled GPU Fabric",
+          "rp_cost": 18000,
+          "prereq": [
+            "cloud_global_cdn"
+          ],
+          "patentable": true
+        },
+        {
+          "id": "cloud_quantum_nodes",
+          "tier": 5,
+          "name": "Quantum Compute Nodes",
+          "rp_cost": 45000,
+          "prereq": [
+            "cloud_gpu_fabric"
+          ],
+          "patentable": true
+        }
+      ],
+      "data": [
+        {
+          "id": "data_sql_engine",
+          "tier": 1,
+          "name": "Columnar SQL Engine",
+          "rp_cost": 1000,
+          "prereq": []
+        },
+        {
+          "id": "data_lakehouse",
+          "tier": 2,
+          "name": "Real-Time Data Lakehouse",
+          "rp_cost": 3500,
+          "prereq": [
+            "data_sql_engine"
+          ]
+        },
+        {
+          "id": "data_anonymizer",
+          "tier": 3,
+          "name": "Zero-Knowledge Anonymizer",
+          "rp_cost": 8500,
+          "prereq": [
+            "data_lakehouse"
+          ],
+          "patentable": true
+        },
+        {
+          "id": "data_global_graph",
+          "tier": 5,
+          "name": "Planetary Knowledge Graph",
+          "rp_cost": 32000,
+          "prereq": [
+            "data_anonymizer"
+          ],
+          "patentable": true
+        }
+      ],
+      "ai": [
+        {
+          "id": "ai_neural_nets",
+          "tier": 1,
+          "name": "Applied Neural Networks",
+          "rp_cost": 1500,
+          "prereq": []
+        },
+        {
+          "id": "ai_transformers",
+          "tier": 3,
+          "name": "Transformer Architecture",
+          "rp_cost": 9000,
+          "prereq": [
+            "ai_neural_nets"
+          ],
+          "patentable": true,
+          "open_sourceable": true
+        },
+        {
+          "id": "ai_foundation_llm",
+          "tier": 4,
+          "name": "Foundation LLM (100B+)",
+          "rp_cost": 22000,
+          "prereq": [
+            "ai_transformers"
+          ]
+        },
+        {
+          "id": "ai_agent_swarms",
+          "tier": 5,
+          "name": "Autonomous Agent Swarms",
+          "rp_cost": 40000,
+          "prereq": [
+            "ai_foundation_llm"
+          ],
+          "patentable": true
+        },
+        {
+          "id": "ai_agi_proto",
+          "tier": 5,
+          "name": "AGI Prototype Core",
+          "rp_cost": 85000,
+          "prereq": [
+            "ai_agent_swarms"
+          ]
+        }
+      ]
+    }
+  },
+  "layer_3_holding_hq_tree": {
+    "currency": "holding_research_points",
+    "requires_holding_hq": true,
+    "applies_to_all_subsidiaries": true,
+    "nodes": [
+      {
+        "id": "hq_shared_sso",
+        "name": "Unified Ecosystem Account (SSO)",
+        "rp_cost": 5000,
+        "prereq": [],
+        "effect": {
+          "cross_sell_conversion_pct": 18.0
+        }
+      },
+      {
+        "id": "hq_internal_copilot",
+        "name": "Group-Wide AI Dev Copilot",
+        "rp_cost": 14000,
+        "prereq": [
+          "hq_shared_sso"
+        ],
+        "effect": {
+          "all_companies_sprint_mult": 1.25,
+          "all_companies_bug_mult": 0.72
+        }
+      },
+      {
+        "id": "hq_custom_silicon",
+        "name": "Proprietary ASIC & AI Silicon",
+        "rp_cost": 32000,
+        "prereq": [
+          "hq_internal_copilot"
+        ],
+        "effect": {
+          "hardware_cost_mult": 0.55,
+          "compute_efficiency_mult": 1.4
+        }
+      },
+      {
+        "id": "hq_global_lobby",
+        "name": "Global Regulatory Shield",
+        "rp_cost": 25000,
+        "prereq": [
+          "hq_shared_sso"
+        ],
+        "effect": {
+          "antitrust_risk_mult": 0.5,
+          "tax_optimization_pct": 8.0
+        }
+      }
+    ]
+  }
+}

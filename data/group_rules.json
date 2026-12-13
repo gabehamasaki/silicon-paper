@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "holding": {
+    "charter_fee": 25000,
+    "default_name": "Definitely Fine Group",
+    "transfer_options": [10000, 100000, 1000000],
+    "rnd_budget_options": [0, 10000, 25000, 50000, 100000, 250000],
+    "rnd_points_per_dollar": 0.1,
+    "rnd_budget_per_lab": 50000,
+    "rnd_lab_item_id": "rnd_lab"
+  },
+  "property": {
+    "naming_max_length": 22,
+    "power_upgrade_pct": 50.0,
+    "power_upgrade_cost_pct": 6.0,
+    "power_upgrade_levels": 2,
+    "resale_pct": 90.0,
+    "tenants": [
+      { "tenant_id": "tenant_ping_pong", "name": "Ping Pong Consulting" },
+      { "tenant_id": "tenant_blockchain_bakery", "name": "Blockchain Bakery" },
+      { "tenant_id": "tenant_meeting_co", "name": "The Meeting Company" },
+      { "tenant_id": "tenant_sock_startup", "name": "Socks as a Service" },
+      { "tenant_id": "tenant_law", "name": "Fine Print & Partners" },
+      { "tenant_id": "tenant_yoga", "name": "Agile Yoga" },
+      { "tenant_id": "tenant_drone", "name": "Dronely" },
+      { "tenant_id": "tenant_paper", "name": "Paperless Paper Ltd." }
+    ]
+  },
+  "effect_ids": {
+    "speed_mult": ["sprint_speed_multiplier", "all_companies_sprint_mult", "tech_speed_mult"],
+    "bug_mult": ["tech_debt_generation_mult", "bug_rate_multiplier", "all_companies_bug_mult", "tech_bug_mult"],
+    "demand_mult": ["tech_demand_mult"],
+    "demand_pct": ["cross_sell_conversion_pct"],
+    "quality_points": ["quality_bonus_points", "tech_quality_points"],
+    "revenue_pct": ["revenue_bonus_pct"],
+    "hosting_mult": ["hosting_cost_multiplier", "tech_hosting_mult"],
+    "training_mult": ["training_cost_multiplier", "tech_training_mult"],
+    "compute_mult": ["compute_efficiency_mult"],
+    "hardware_mult": ["hardware_cost_mult"],
+    "tax_pct": ["tax_optimization_pct"]
+  },
+  "infrastructure": {
+    "price_per_compute_unit": 10.0,
+    "power_price_per_kwh": 0.12,
+    "hours_per_month": 720,
+    "expand_above_load_pct": 85.0,
+    "rack_item_ids": ["server_rack_large", "server_rack"]
+  },
+  "synergies": { "people_per_subscriber": 200 },
+  "bonus_vertical_speed_mult": 1.1,
+  "floor_walk_morale": 6.0,
+  "research": {
+    "researcher_role_id": "researcher",
+    "points_per_hour_per_skill": 0.06,
+    "points_per_project_hour": 0.5,
+    "founder_points_per_hour": 2.0,
+    "patent_royalty_per_rp_monthly": 0.8,
+    "patent_months": 36,
+    "open_source_reputation": 8.0,
+    "open_source_hiring_fee_mult": 0.75,
+    "rival_license_cost_per_rp": 1.5,
+    "rival_patent_months_per_tier": 16,
+    "rival_patent_months_noise": 10
+  },
+  "tech_effects": {
+    "game_25d_pipeline": { "tech_speed_mult": 1.1 },
+    "game_custom_engine": { "tech_speed_mult": 1.2, "tech_quality_points": 2 },
+    "game_rollback_netcode": { "tech_quality_points": 3, "tech_demand_mult": 1.1 },
+    "game_ray_tracing": { "tech_quality_points": 5 },
+    "game_store_platform": { "tech_demand_mult": 1.2 },
+    "game_console_arch": { "tech_demand_mult": 1.3, "tech_quality_points": 3 },
+    "saas_agile_ci": { "tech_speed_mult": 1.1, "tech_bug_mult": 0.85 },
+    "saas_multi_tenant": { "tech_hosting_mult": 0.75 },
+    "saas_microservices": { "tech_hosting_mult": 0.8, "tech_quality_points": 4 },
+    "saas_distributed_os": { "tech_demand_mult": 1.35, "tech_quality_points": 4 },
+    "cloud_virtualization": { "tech_hosting_mult": 0.85 },
+    "cloud_containers": { "tech_speed_mult": 1.15 },
+    "cloud_global_cdn": { "tech_quality_points": 4 },
+    "cloud_gpu_fabric": { "tech_hosting_mult": 0.75 },
+    "cloud_quantum_nodes": { "tech_demand_mult": 1.4, "tech_quality_points": 4 },
+    "data_sql_engine": { "tech_speed_mult": 1.1 },
+    "data_lakehouse": { "tech_hosting_mult": 0.8 },
+    "data_anonymizer": { "tech_quality_points": 5 },
+    "data_global_graph": { "tech_demand_mult": 1.4 },
+    "ai_neural_nets": { "tech_training_mult": 0.85 },
+    "ai_transformers": { "tech_quality_points": 5, "tech_speed_mult": 1.1 },
+    "ai_foundation_llm": { "tech_demand_mult": 1.2 },
+    "ai_agent_swarms": { "tech_speed_mult": 1.3 },
+    "ai_agi_proto": { "tech_demand_mult": 1.6, "tech_quality_points": 5 }
+  }
+}

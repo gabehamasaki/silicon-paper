@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "rules": { "candidates": 5, "refresh_every_days": 14, "salary_exponent": 1.35, "signing_fee_salary_pct": 50.0 },
+  "tiers": [
+    { "tier_id": "exec_b", "label": "Tier B", "skill_range": [42, 58], "weight": 5 },
+    { "tier_id": "exec_a", "label": "Tier A", "skill_range": [60, 76], "weight": 3 },
+    { "tier_id": "exec_s", "label": "Tier S", "skill_range": [82, 96], "weight": 3, "requires_effect": "unlock_tier_s_c_levels" }
+  ],
+  "roles": [
+    { "role_id": "subsidiary_ceo", "label": "Subsidiary CEO", "description": "Runs one company while you do something else.", "salary_per_skill": 60, "weight": 4 },
+    { "role_id": "group_cfo", "label": "Group CFO", "description": "Lowers taxes, rescues subsidiaries in debt with holding cash and reports rival stocks that fell.", "salary_per_skill": 75, "weight": 1 },
+    { "role_id": "vp_hr", "label": "VP of HR", "description": "Fills free desks every week when a company can afford it.", "salary_per_skill": 65, "weight": 1 },
+    { "role_id": "vp_infra", "label": "VP of Infrastructure", "description": "Buys server racks when load passes 85%.", "salary_per_skill": 65, "weight": 1 },
+    { "role_id": "chief_legal", "label": "Chief Legal Officer", "description": "Raises patent royalties and calms the antitrust office after acquisitions.", "salary_per_skill": 70, "weight": 1 }
+  ],
+  "director_effects": {
+    "group_cfo": { "tax_pct_per_skill": 0.1, "rescue_reserve": 50000, "stock_alert_drop_pct": 12 },
+    "vp_hr": { "cash_months_required": 3 },
+    "chief_legal": { "royalty_pct_per_skill": 0.5, "antitrust_risk_pct_per_skill": 0.4 }
+  },
+  "autopilot": {
+    "cash_reserve_months": 3,
+    "cash_reserve_min": 15000,
+    "slider_error": 60,
+    "work_hours_per_month": 240,
+    "max_project_months": 9,
+    "min_skill_share": 0.8,
+    "setup_budget_share": 0.2,
+    "sub_type_choices": 3,
+    "promote_from_progress_pct": 70,
+    "campaign_budget_share": 0.35,
+    "devkit_budget_share": 0.3,
+    "max_extra_polish_share": 0.3,
+    "update_after_lost_score": 6,
+    "staff_per_researcher": 5,
+    "researcher_role_id": "researcher",
+    "transfer_reasons": ["founder_investment", "founder_dividend", "group_investment", "group_dividend", "funding_round", "ipo_proceeds", "share_issue", "share_buyback", "acquisition"],
+    "default_policy": "PROFIT_MAX",
+    "product_first_words": ["Second", "Silent", "Infinite", "Paper", "Tiny", "Honest", "Borrowed", "Late", "Polite", "Final"],
+    "product_second_words": {
+      "games": ["Kingdom", "Harvest", "Corridor", "Orbit", "Raccoon", "Dungeon"],
+      "saas": ["Desk", "Board", "Inbox", "Ledger", "Canvas", "Sync"],
+      "cloud": ["Stack", "Region", "Cluster", "Edge", "Bucket", "Node"],
+      "data": ["Lake", "Signal", "Panel", "Index", "Funnel", "Graph"],
+      "ai": ["Mind", "Guess", "Oracle", "Tutor", "Echo", "Agent"]
+    },
+    "policies": {
+      "PROFIT_MAX": {
+        "label": "Profit Max", "description": "Safe projects, little marketing, steady dividends.",
+        "polish_share": 0.1, "max_bug_density": 6.0, "campaigns": ["social_posts"], "scope_ambition": 0.7,
+        "dividend_pct": 60, "hires": false, "waits_for_calendar": false, "starts_projects": true, "researches": true, "update_chance": 0.4
+      },
+      "HYPER_GROWTH": {
+        "label": "Hyper Growth", "description": "Spends profit on hiring, marketing and bigger products.",
+        "polish_share": 0.1, "max_bug_density": 6.0, "campaigns": ["social_posts", "streamer_keys", "cinematic_trailer"], "scope_ambition": 1.0,
+        "dividend_pct": 0, "hires": true, "waits_for_calendar": false, "starts_projects": true, "researches": true, "update_chance": 0.4
+      },
+      "QUALITY_FIRST": {
+        "label": "Quality First", "description": "Polishes for longer and avoids crowded months.",
+        "polish_share": 0.3, "max_bug_density": 1.0, "campaigns": ["social_posts", "streamer_keys"], "scope_ambition": 0.9,
+        "dividend_pct": 25, "hires": false, "waits_for_calendar": true, "starts_projects": true, "researches": true, "update_chance": 0.4
+      },
+      "ANNUAL_RELEASE": {
+        "label": "Annual Release", "description": "Ships the moment it compiles, then starts the next one.",
+        "polish_share": 0.0, "max_bug_density": 99.0, "campaigns": ["social_posts", "streamer_keys"], "scope_ambition": 0.8,
+        "dividend_pct": 35, "hires": false, "waits_for_calendar": false, "starts_projects": true, "researches": true, "update_chance": 0.4
+      },
+      "MAINTENANCE_ONLY": {
+        "label": "Maintenance Only", "description": "No new products. Keeps the old ones alive and sends the cash upstairs.",
+        "polish_share": 0.0, "max_bug_density": 99.0, "campaigns": [], "scope_ambition": 0.0,
+        "dividend_pct": 90, "hires": false, "waits_for_calendar": false, "starts_projects": false, "researches": false, "update_chance": 1.0
+      }
+    }
+  }
+}
