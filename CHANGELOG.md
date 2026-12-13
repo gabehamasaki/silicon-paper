@@ -2,6 +2,27 @@
 
 Todas as mudanças importantes do Silicon Paper ficam aqui. As versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/). O texto de cada versão vira a descrição da release no GitHub.
 
+## [1.2.0]
+
+O escritório ganhou vida: agora você monta as salas, define a função de cada área e cuida de quem trabalha nelas.
+
+### Escritórios
+
+- **Construção livre:** aperte `B` para levantar paredes, abrir portas e posicionar móveis dentro do andar. Mover móveis é grátis, e o jogo avisa quando uma sala fica sem entrada.
+- **Áreas com função:** desenvolvimento, criação, testes, pesquisa, marketing, servidores e descanso. Cada uma muda o trabalho feito ali e mostra quando está vazia, lotada, incompleta ou atrasando o projeto.
+- **Móveis novos:** 32 peças, como puffs, pebolim, mesas especializadas, aquário e uma estátua de pato.
+
+### Equipe
+
+- **Necessidades:** as pessoas sentem cansaço, fome e tédio. Elas param, vão até a área de descanso, se recuperam e voltam ao trabalho.
+- **Área de descanso:** sem ela, a equipe se desgasta, trabalha mais devagar, perde o ânimo e pode pedir demissão. CEOs automáticos montam a deles sozinhos.
+- **Página Offices:** mostra o que cada pessoa está fazendo e do que ela precisa. No terminal do escritório, você escolhe quem trabalha em cada área.
+
+### Saves
+
+- Os saves antigos continuam funcionando. Você tem 14 dias no jogo para montar o descanso antes de qualquer consequência.
+- Os dois saves prontos foram refeitos com escritórios completos para visitar.
+
 ## [1.1.0]
 
 A cidade ganhou modelos 3D, e o celular e os computadores agora têm telas próprias.
