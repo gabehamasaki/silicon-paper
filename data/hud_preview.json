@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "layouts": [
+    "V1  Center notch",
+    "V2  Single strip",
+    "V3  Two rows",
+    "V4  Floating cards",
+    "V5  Bottom status bar"
+  ],
+  "company_name": "NovaGame Studios",
+  "company_cash": 84200,
+  "personal_cash": 12480,
+  "reputation": 42,
+  "date_text": "Year 1 · Mar 14",
+  "time_text": "09:42",
+  "location": "Pixel Quarter",
+  "energy": 85,
+  "focus": 72,
+  "stress": 34,
+  "alerts": 2,
+  "desks_used": 3,
+  "desks_total": 5,
+  "project": {
+    "name": "Starfall Tactics",
+    "progress": 38,
+    "status": "Production · 12 bugs · 3 devs"
+  },
+  "contract": {
+    "name": "Landing page",
+    "progress": 62,
+    "status": "Byte & Brew · due in 18h"
+  },
+  "notifications": [
+    {
+      "icon": "rocketship",
+      "color": "amber",
+      "title": "Rival announcement",
+      "text": "Rockstone revealed a strategy game for next quarter"
+    },
+    {
+      "icon": "trophy",
+      "color": "cyan",
+      "title": "The Pixel Awards",
+      "text": "Nominations close in 30 days"
+    },
+    {
+      "icon": "person_plus",
+      "color": "emerald",
+      "title": "New candidates",
+      "text": "3 developers are looking for work"
+    }
+  ],
+  "screens": {
+    "names": {
+      "company_os": "Company OS",
+      "new_project": "New project",
+      "awards": "Awards night",
+      "dialogue": "Conversation"
+    },
+    "company_os": {
+      "default_tab": "company",
+      "tabs": [
+        {
+          "id": "contracts",
+          "label": "Contracts",
+          "icon": "briefcase",
+          "group": "Founder",
+          "figures": [
+            { "caption": "Active contract", "value": "1 of 1", "note": "One at a time" },
+            { "caption": "Earned this month", "value": "$3,400", "note": "3 delivered", "value_color": "emerald" },
+            { "caption": "Average quality", "value": "78", "note": "+6 since last month", "note_color": "emerald" }
+          ],
+          "columns": [
+            [
+              {
+                "title": "Active contract",
+                "rows": [
+                  {
+                    "icon": "briefcase",
+                    "color": "amber",
+                    "title": "Landing page",
+                    "subtitle": "Byte & Brew · due in 18h · quality 71",
+                    "progress": 62,
+                    "progress_color": "emerald",
+                    "value": "$1,200",
+                    "value_color": "emerald",
+                    "action": "Abandon"
+                  }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "Offers · new ones every morning",
+                "rows": [
+                  {
+                    "icon": "code",
+                    "title": "Booking API",
+                    "subtitle": "Otto's Repair Shop · Engineering 20 · about 9h",
+                    "value": "$1,800",
+                    "value_color": "emerald",
+                    "action": "Accept",
+                    "primary": true
+                  },
+                  {
+                    "icon": "palette",
+                    "title": "Menu board redesign",
+                    "subtitle": "Byte & Brew · Product and UX 15 · about 5h",
+                    "value": "$900",
+                    "value_color": "emerald",
+                    "action": "Accept",
+                    "primary": true
+                  },
+                  {
+                    "icon": "database",
+                    "title": "Sales data cleanup",
+                    "subtitle": "Techware · AI and Data 25 · about 12h",
+                    "value": "$2,400",
+                    "value_color": "emerald",
+                    "tag": "Skill too low",
+                    "tag_color": "coral"
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "skills",
+          "label": "Skills",
+          "icon": "brain",
+          "group": "Founder",
+          "figures": [
+            { "caption": "Perk points", "value": "2", "note": "Ready to spend", "value_color": "cyan" },
+            { "caption": "Best skill", "value": "Engineering", "note": "Level 34" },
+            { "caption": "Next perk point", "value": "2 levels", "note": "One point every 5 levels" }
+          ],
+          "columns": [
+            [
+              {
+                "title": "Building things",
+                "rows": [
+                  { "icon": "code", "title": "Engineering", "subtitle": "120 / 400 XP", "progress": 34, "progress_color": "emerald", "value": "Lv 34" },
+                  { "icon": "node_graph", "title": "Architecture", "subtitle": "40 / 260 XP", "progress": 18, "progress_color": "emerald", "value": "Lv 18" },
+                  { "icon": "palette", "title": "Product and UX", "subtitle": "210 / 300 XP", "progress": 22, "progress_color": "emerald", "value": "Lv 22" }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "Running things",
+                "rows": [
+                  { "icon": "pie_chart", "title": "AI and Data", "subtitle": "15 / 180 XP", "progress": 9, "progress_color": "emerald", "value": "Lv 9" },
+                  { "icon": "scales", "title": "Negotiation", "subtitle": "90 / 320 XP", "progress": 27, "progress_color": "emerald", "value": "Lv 27" },
+                  { "icon": "megaphone", "title": "Leadership", "subtitle": "60 / 220 XP", "progress": 14, "progress_color": "emerald", "value": "Lv 14" }
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "perks",
+          "label": "Perks",
+          "icon": "magic_wand",
+          "group": "Founder",
+          "figures": [
+            { "caption": "Perk points", "value": "2", "note": "Ready to spend", "value_color": "cyan" },
+            { "caption": "Unlocked", "value": "2 of 12", "note": "These stay with you for good" }
+          ],
+          "columns": [
+            [
+              {
+                "title": "Unlocked",
+                "rows": [
+                  { "icon": "alarm_clock", "color": "emerald", "title": "Night Owl", "subtitle": "Energy drain -10%", "tag": "Unlocked", "tag_color": "emerald" },
+                  { "icon": "speech_bubble", "color": "emerald", "title": "Smooth Talker", "subtitle": "Negotiation checks +5", "tag": "Unlocked", "tag_color": "emerald" }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "Available",
+                "rows": [
+                  { "icon": "building", "title": "Serial Entrepreneur", "subtitle": "Run up to 3 companies", "action": "Unlock (2)", "primary": true },
+                  { "icon": "heart", "title": "Thick Skin", "subtitle": "Stress gain -15%", "action": "Unlock (1)", "primary": true },
+                  { "icon": "lock", "color": "muted", "title": "Holding Charter", "subtitle": "Found a group with many subsidiaries", "tag": "Needs Serial Entrepreneur", "tag_color": "muted" }
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "workstation",
+          "label": "Workstation",
+          "icon": "desktop",
+          "group": "Founder",
+          "figures": [
+            { "caption": "Compile speed", "value": "+18%", "note": "From the processor", "value_color": "emerald" },
+            { "caption": "Graphics speed", "value": "+8%", "note": "From the graphics card", "value_color": "emerald" },
+            { "caption": "Power draw", "value": "420 W", "note": "Home desk" }
+          ],
+          "columns": [
+            [
+              {
+                "title": "Installed parts",
+                "rows": [
+                  { "icon": "cpu", "title": "AMX Ryzon 7", "subtitle": "Compile speed +18%", "tag": "Processor" },
+                  { "icon": "desktop", "title": "Gvidia ForceX 4070", "subtitle": "Graphics speed +8%, AI training +10%", "tag": "Graphics" }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "Empty slots",
+                "rows": [
+                  { "icon": "plus", "color": "muted", "title": "Memory", "subtitle": "Parts bought at Techware are installed here", "action": "Find parts" },
+                  { "icon": "plus", "color": "muted", "title": "Storage", "subtitle": "Faster builds and shorter loading", "action": "Find parts" }
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "company",
+          "label": "Company",
+          "icon": "building",
+          "group": "Company",
+          "figures": [
+            { "caption": "Cash", "value": "$84,200", "note": "+$6,100 this month", "value_color": "emerald", "note_color": "emerald" },
+            { "caption": "Monthly bills", "value": "$18,400", "note": "Due in 16 days" },
+            { "caption": "Reputation", "value": "37", "note": "+4 this month", "note_color": "emerald" },
+            { "caption": "Team", "value": "3 of 5", "note": "Desks used" }
+          ],
+          "columns": [
+            [
+              {
+                "title": "This month",
+                "rows": [
+                  { "icon": "coins", "color": "emerald", "title": "Sales", "progress": 90, "progress_color": "emerald", "value": "$24,500", "value_color": "emerald" },
+                  { "icon": "people", "color": "coral", "title": "Salaries", "progress": 52, "progress_color": "coral", "value": "-$14,200" },
+                  { "icon": "building", "color": "coral", "title": "Rent", "progress": 16, "progress_color": "coral", "value": "-$4,200" }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "Money",
+                "rows": [
+                  { "icon": "arrow_right_to_line", "title": "Invest your own money", "subtitle": "You have $12,480", "action": "Invest" },
+                  { "icon": "arrow_right_from_line", "title": "Pay yourself a dividend", "subtitle": "Taxed at 15%", "action": "Withdraw" }
+                ]
+              },
+              {
+                "title": "Trophies",
+                "rows": [
+                  { "icon": "trophy", "color": "amber", "title": "Best Indie", "subtitle": "The Pixel Awards, Year 1", "tag": "On display", "tag_color": "amber" }
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "projects",
+          "label": "Projects",
+          "icon": "rocketship",
+          "group": "Company",
+          "figures": [
+            { "caption": "In production", "value": "1", "note": "Starfall Tactics" },
+            { "caption": "Launched", "value": "2", "note": "1 still selling" },
+            { "caption": "Lifetime sales", "value": "$212,000", "note": "+$9,400 this month", "value_color": "emerald", "note_color": "emerald" }
+          ],
+          "columns": [
+            [
+              {
+                "title": "In production",
+                "rows": [
+                  {
+                    "icon": "controller",
+                    "title": "Starfall Tactics",
+                    "subtitle": "Strategy · AA · Vapor Store · 12 bugs",
+                    "progress": 38,
+                    "value": "38%",
+                    "value_color": "cyan",
+                    "action": "Open"
+                  },
+                  { "icon": "plus", "color": "muted", "title": "Start something new", "subtitle": "One free team of 3", "action": "New project", "primary": true }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "Launched",
+                "rows": [
+                  { "icon": "controller", "color": "emerald", "title": "Neon Drift", "subtitle": "Racing · score 81 · $9,400 this month", "tag": "Selling", "tag_color": "emerald" },
+                  { "icon": "controller", "color": "muted", "title": "Pocket Kingdom", "subtitle": "Puzzle · score 67 · sales ended", "tag": "Retired", "tag_color": "muted" }
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "staff",
+          "label": "Staff",
+          "icon": "people",
+          "group": "Company",
+          "figures": [
+            { "caption": "Payroll", "value": "$14,200", "note": "Every month", "value_color": "coral" },
+            { "caption": "Desks", "value": "3 of 5", "note": "Add more in build mode" },
+            { "caption": "Morale", "value": "71", "note": "Steady", "value_color": "emerald" }
+          ],
+          "columns": [
+            [
+              {
+                "title": "Your team",
+                "rows": [
+                  { "icon": "person", "title": "Maya Okafor", "subtitle": "Gameplay developer · skill 64", "tag": "Focused", "tag_color": "emerald" },
+                  { "icon": "person", "color": "amber", "title": "Leo Brandt", "subtitle": "Artist · skill 58", "tag": "Tired", "tag_color": "amber" },
+                  { "icon": "person", "color": "coral", "title": "Sam Whitlock", "subtitle": "Tester · skill 41", "tag": "Stressed", "tag_color": "coral" }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "Candidates · new ones every week",
+                "rows": [
+                  { "icon": "person_plus", "color": "muted", "title": "Ines Duarte", "subtitle": "Engine developer · skill 72", "value": "$6,400", "action": "Hire", "primary": true },
+                  { "icon": "person_plus", "color": "muted", "title": "Tom Reyes", "subtitle": "Sound designer · skill 49", "value": "$3,900", "action": "Hire", "primary": true }
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "releases",
+          "label": "Releases",
+          "icon": "calendar",
+          "group": "Company",
+          "figures": [
+            { "caption": "Your next launch", "value": "Month 6", "note": "Starfall Tactics" },
+            { "caption": "Rival launches", "value": "3", "note": "This quarter" },
+            { "caption": "Crowding", "value": "High", "note": "In Month 6", "value_color": "amber" }
+          ],
+          "columns": [
+            [
+              {
+                "title": "Coming up",
+                "rows": [
+                  { "icon": "calendar", "color": "coral", "title": "Grand Heist: Coastline", "subtitle": "Month 5 · Rockstone · hype 82", "tag": "Rival", "tag_color": "coral" },
+                  { "icon": "calendar", "title": "Starfall Tactics", "subtitle": "Month 6 · NovaGame Studios · hype 44", "tag": "Yours" },
+                  { "icon": "calendar", "color": "coral", "title": "Iron Vow", "subtitle": "Month 6 · FromSteel · hype 71", "tag": "Rival", "tag_color": "coral" }
+                ]
+              }
+            ],
+            [
+              {
+                "title": "The Pixel Awards",
+                "rows": [
+                  { "icon": "trophy", "color": "amber", "title": "Ceremony", "subtitle": "Month 12, Day 15 · Pixel Quarter auditorium", "tag": "In 9 months", "tag_color": "amber" },
+                  { "icon": "medal", "color": "amber", "title": "Best Indie", "subtitle": "Neon Drift is eligible", "tag": "Eligible", "tag_color": "emerald" }
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    "new_project": {
+      "name": "Starfall Tactics",
+      "kinds": [
+        { "label": "Game", "state": "active" },
+        { "label": "SaaS" }
+      ],
+      "genres": [
+        { "label": "Strategy", "state": "active" },
+        { "label": "RPG" },
+        { "label": "Racing" },
+        { "label": "Puzzle" },
+        { "label": "Sci-fi", "state": "active" },
+        { "label": "Fantasy" }
+      ],
+      "scopes": [
+        { "label": "Indie" },
+        { "label": "AA", "state": "active" },
+        { "label": "AAA", "state": "locked" }
+      ],
+      "platforms": [
+        { "label": "Vapor Store", "state": "active" },
+        { "label": "PlaySphere 5" },
+        { "label": "G-Box Series Z", "state": "locked" }
+      ],
+      "sliders": [
+        { "label": "Gameplay", "value": 35 },
+        { "label": "Art and graphics", "value": 20 },
+        { "label": "Engine and tech", "value": 15 },
+        { "label": "Narrative", "value": 20 },
+        { "label": "Audio and polish", "value": 10 }
+      ],
+      "fit": "Good fit for strategy",
+      "summary": [
+        { "label": "Team", "value": "3 developers" },
+        { "label": "Estimated cost", "value": "$48,000" },
+        { "label": "Estimated time", "value": "22 weeks" },
+        { "label": "Dev kit", "value": "Owned", "color": "emerald" },
+        { "label": "Launch month", "value": "Crowded", "color": "amber" }
+      ],
+      "warning": "Rockstone launches a strategy game the same month."
+    },
+    "awards": {
+      "title": "The Pixel Awards",
+      "subtitle": "Year 2",
+      "nominees": [
+        { "studio": "NovaGame Studios", "game": "Starfall Tactics", "score": 94, "winner": true },
+        { "studio": "Rockstone", "game": "Grand Heist", "score": 91 },
+        { "studio": "FromSteel", "game": "Iron Vow", "score": 88 },
+        { "studio": "UbiHard", "game": "Synthetic Oath", "score": 85 }
+      ],
+      "reviews": [
+        { "outlet": "IGNite", "score": "9.5", "quote": "A masterclass in tactical design.", "color": "cyan" },
+        { "outlet": "PixelSpot", "score": "9.2", "quote": "Deep, polished and hard to put down.", "color": "cyan" },
+        { "outlet": "HardcoreDev", "score": "94", "quote": "The engine work alone deserves a prize.", "color": "emerald" }
+      ]
+    },
+    "dialogue": {
+      "npc_id": "npc_priya_pitchford",
+      "founder_look_npc_id": "npc_nia_null",
+      "trust": 46,
+      "text": "You want fifty thousand for a studio with no shipped game. Convince me this is not a hobby with a logo.",
+      "choices": [
+        { "text": "Show the playable prototype", "check": "Engineering 30", "state": "pass" },
+        { "text": "Offer 8% equity instead of 5%" },
+        { "text": "Name the valuation and hold the line", "check": "Negotiation 45", "state": "locked" },
+        { "text": "Thank her and leave" }
+      ]
+    }
+  }
+}

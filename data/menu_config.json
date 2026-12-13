@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "loading": {
+    "min_seconds": 1.8,
+    "settle_frames": 4,
+    "tips": [
+      "Coffee restores focus. Sleep restores energy. Neither restores your weekend.",
+      "Tab takes out your phone. It shows everything and decides very little.",
+      "Press M to travel. The metro is cheap, the cab is everywhere.",
+      "Press B inside your office to furnish it. Desks first, arcade later.",
+      "Reviewers forgive an ugly product sooner than a buggy one.",
+      "Launching in the same week as a rival is brave. It is also expensive.",
+      "A happy team is a fast team. A sofa costs less than a resignation.",
+      "Nobody can hire more people than there are desks. Some have tried.",
+      "Autosaves are written on the first day of every month.",
+      "Burnout is not a personality. Go to bed."
+    ]
+  }
+}
