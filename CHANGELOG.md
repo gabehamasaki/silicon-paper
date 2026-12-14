@@ -2,6 +2,32 @@
 
 Todas as mudanças importantes do Silicon Paper ficam aqui. As versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/). O texto de cada versão vira a descrição da release no GitHub.
 
+## [1.3.0]
+
+A cidade agora é aberta, o desenvolvimento aparece em bolinhas de pontos e o celular ganhou conversas, com o Uncle Sam ensinando os primeiros passos.
+
+### Cidade
+
+- **Silicon Bay:** as duas ruas viraram uma cidade só, com seis regiões para explorar a pé, sem tela de carregamento: bairro de escritórios, centro antigo, parque, centro financeiro, praia e porto.
+- **Cidade viva:** carros circulam e freiam para quem está na rua, e pedestres passeiam. O movimento muda com a hora.
+- **Andar e olhar:** segure `Shift` para correr, gire a câmera com `Q` e `R` e aproxime com a roda do mouse. Prédios na frente do personagem ficam transparentes.
+- **Viagem:** a página mostra o mapa da cidade com a sua posição. O metrô agora tem quatro estações.
+
+### Desenvolvimento
+
+- **Bolinhas de pontos:** quem trabalha em um projeto solta pontos coloridos, que sobem até o painel. Cada cor é um tipo de trabalho, e cada produto precisa mais de uns do que de outros.
+- **Etapas:** escolha como trabalhar em cada etapa do produto.
+- **Painel em tempo real:** o progresso e os erros do projeto acompanham os pontos que chegam.
+
+### Celular
+
+- **Messages:** converse com as pessoas que você conhece na cidade. Elas escrevem, você responde, e o histórico fica guardado.
+- **Uncle Sam:** ele manda mensagem no começo do jogo e passa 11 missões, do primeiro contrato até organizar a equipe. Você pode pular missões, dispensar a ajuda e chamá-lo de volta.
+
+### Saves
+
+- Os saves antigos continuam funcionando. Quem salvou em uma das ruas antigas aparece em um ponto livre da cidade nova.
+
 ## [1.2.0]
 
 O escritório ganhou vida: agora você monta as salas, define a função de cada área e cuida de quem trabalha nelas.
