@@ -127,8 +127,8 @@ func test_group_through_the_game_scene() -> bool:
 	office.build_grid.select_item("rnd_lab")
 	check(office.build_grid.place_at(Vector2i(2, 8)), "The lab fits")
 	_root._set_build_mode(false)
-	_root.enter_location("district_street", "from_%s" % LOFT)
-	var facade_sign: BuildingSign = _root._scene_manager.get_location().find_child("ByteIncubator", true, false).get_node("Sign") as BuildingSign
+	_root.enter_location("city", "from_%s" % LOFT)
+	var facade_sign: BuildingSign = _root._scene_manager.get_location().get_node("Buildings/byte_incubator").get_node("Sign") as BuildingSign
 	check_equal(facade_sign.text, "Paper Group", "The street shows the naming rights")
 	_end_game()
 	return true

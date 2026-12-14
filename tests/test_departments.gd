@@ -107,7 +107,7 @@ func test_departments_survive_saving() -> bool:
 	_operations.departments.reorganize(_company)
 	_operations.hire_batch(ENGINEER, 10, _company)
 	_operations.hire_batch("product_designer", 5, _company)
-	var place: Dictionary = {"location_id": "district_street", "building_id": "", "floor_index": -1, "position": Vector3.ZERO}
+	var place: Dictionary = {"location_id": "city", "building_id": "", "floor_index": -1, "position": Vector3.ZERO}
 	check(SaveManager.save_game("slot_1", place), "Saving works: %s" % SaveManager.last_error)
 	var company_id: String = _company.company_id
 	SimulationClock.advance_minutes(40 * MINUTES_PER_DAY)

@@ -45,7 +45,10 @@ Você precisa do [Godot 4.8](https://godotengine.org/download), a versão usada 
 
 | Tecla | Ação |
 |---|---|
-| WASD ou setas | Andar |
+| WASD, setas ou clique | Andar |
+| Shift | Correr na cidade |
+| Q e R | Girar a câmera na cidade |
+| Roda do mouse | Aproximar ou afastar na cidade |
 | E | Interagir |
 | Tab | Abrir o celular |
 | B | Mobiliar o andar |

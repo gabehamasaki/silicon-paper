@@ -6,6 +6,8 @@ signal company_os_requested
 signal travel_requested
 signal chat_requested(contact_id: String)
 
+const HINT_INDOORS: String = "WASD or click to walk"
+const HINT_OUTDOORS: String = "WASD or click to walk, Shift to run, Q and R to turn, wheel to zoom"
 const TOAST_SECONDS: float = 4.5
 const MAX_TOASTS: int = 4
 const TOAST_WIDTH: float = 320.0
@@ -50,6 +52,7 @@ var _activity_panel: PanelContainer
 var _activity_label: Label
 var _activity_bar: ProgressBar
 var _toasts: BoxContainer
+var _walk_hint: Label
 var _travel_dock: BoxContainer
 var _phone_dock: PhoneDock
 ## Something changed since the last frame. Fast simulation changes things hundreds of times per frame.
@@ -114,6 +117,11 @@ func set_location_name(location_name: String) -> void:
 
 
 ## Says how many points are still on their way, see OrbDirector.get_waiting.
+## Outdoors there is room to run and a camera to turn.
+func set_outdoors(is_outdoors: bool) -> void:
+	_walk_hint.text = HINT_OUTDOORS if is_outdoors else HINT_INDOORS
+
+
 func set_points_in_flight(get_waiting: Callable) -> void:
 	_company_list.get_waiting = get_waiting
 
@@ -172,7 +180,8 @@ func _build_docks() -> void:
 	var travel: HudKeyButton = HudKeyButton.new("M", "Travel")
 	travel.pressed.connect(travel_requested.emit)
 	_travel_dock.add_child(travel)
-	var hint: Label = UiFactory.label("WASD or click to walk")
+	var hint: Label = UiFactory.label(HINT_INDOORS)
+	_walk_hint = hint
 	# It lies right on the world, which can be bright.
 	hint.add_theme_constant_override("outline_size", HINT_OUTLINE)
 	hint.add_theme_color_override("font_outline_color", HINT_OUTLINE_COLOR)

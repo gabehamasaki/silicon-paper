@@ -201,10 +201,10 @@ func test_stations_through_the_game_scene() -> bool:
 			company_os._select_tab(page_id)
 		company_os.close()
 	var street: WorldLocation = (
-		load(str(SceneManager.find_location("district_street")["scene"])) as PackedScene
+		load(str(SceneManager.find_location("city")["scene"])) as PackedScene
 	).instantiate() as WorldLocation
 	check(street.get_node_or_null("SpawnPoints/from_bank") != null, "The street has a way back from the bank")
-	check(street.get_node_or_null("Interactables/BankDoor") != null, "And a door to it")
+	check(street.get_node_or_null("Interactables/ledger_tower") != null, "And a door to it")
 	street.free()
 	SimulationClock.stop()
 	_root.free()

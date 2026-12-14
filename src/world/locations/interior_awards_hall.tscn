@@ -897,7 +897,7 @@ omni_range = 7.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0, -4.5)
 script = ExtResource("2_rgnna")
 interaction_type = "door"
-payload_id = "district_pixel_quarter/from_awards_hall"
+payload_id = "city/from_awards_hall"
 prompt = "Go outside"
 radius = 1.2
 

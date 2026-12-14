@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/world/city/city_location.gd" id="1_city"]
+[ext_resource type="Script" path="res://src/world/city/city_ground.gd" id="2_ground"]
+[ext_resource type="Script" path="res://src/world/city/city_traffic.gd" id="3_traffic"]
+[ext_resource type="Script" path="res://src/world/city/city_crowd.gd" id="4_crowd"]
+[ext_resource type="Script" path="res://src/world/city/city_fader.gd" id="5_fader"]
+[ext_resource type="Script" path="res://src/world/environment/day_night_cycle.gd" id="6_cycle"]
+
+[sub_resource type="Environment" id="Environment_city"]
+background_mode = 1
+background_color = Color(0.6117647, 0.7882353, 0.91764706, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7647059, 0.83137256, 0.91764706, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 1.5
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.03
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_window"]
+resource_local_to_scene = true
+albedo_color = Color(0.41960785, 0.6117647, 0.7529412, 1)
+metallic = 0.3
+roughness = 0.15
+emission_enabled = true
+emission = Color(1, 0.8509804, 0.6, 1)
+emission_energy_multiplier = 0.0
+
+[node name="City" type="Node3D"]
+script = ExtResource("1_city")
+location_id = "city"
+camera_follow_size = 13.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_city")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.90630776, 0.3140666, -0.2827868, 0, 0.66913056, 0.74314487, 0.42261827, -0.67351794, 0.6064382, 0, 0, 0)
+light_color = Color(1, 0.94509804, 0.8627451, 1)
+light_energy = 1.15
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 1
+directional_shadow_split_1 = 0.32
+directional_shadow_max_distance = 120.0
+
+[node name="Ground" type="Node3D" parent="."]
+script = ExtResource("2_ground")
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="NightLights" type="Node3D" parent="."]
+
+[node name="Crowd" type="Node3D" parent="."]
+script = ExtResource("4_crowd")
+
+[node name="Traffic" type="Node3D" parent="."]
+script = ExtResource("3_traffic")
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="NpcSpots" type="Node3D" parent="."]
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="Fader" type="Node" parent="."]
+script = ExtResource("5_fader")
+
+[node name="DayNightCycle" type="Node" parent="." node_paths=PackedStringArray("sun", "world_environment", "night_lights")]
+script = ExtResource("6_cycle")
+sun = NodePath("../Sun")
+world_environment = NodePath("../WorldEnvironment")
+night_lights = NodePath("../NightLights")
+window_material = SubResource("StandardMaterial3D_window")

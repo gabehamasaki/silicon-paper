@@ -15,46 +15,6 @@
     "blinkb": { "type": "blink", "period": 1.1, "shift": 0.5 }
   },
   "locations": {
-    "district_street": [
-      { "node": "Buildings/ApartmentBlock", "model": "apartment_block" },
-      { "node": "Buildings/ByteAndBrew", "model": "byte_and_brew", "colliders": [{ "size": [2.2, 1.0, 0.5], "center": [-2.45, 0.5, 0.25] }, { "size": [2.2, 1.0, 0.5], "center": [2.45, 0.5, 0.25] }] },
-      { "node": "Buildings/Techware", "model": "techware_store" },
-      { "node": "Buildings/University", "model": "university" },
-      { "node": "Buildings/FinancialTower", "model": "financial_tower" },
-      { "node": "Buildings/ByteIncubator", "model": "byte_incubator" },
-      { "node": "Buildings/SiliconTower", "model": "silicon_tower" },
-      {
-        "node": "BankEntrance", "model": "bank_entrance", "shift": [-0.2, 0.0, 0.5],
-        "colliders": [{ "size": [2.5, 3.0, 0.9], "center": [0.0, 1.5, -0.28] }]
-      },
-      { "node": "Props/MetroStation", "model": "metro_station", "keep": ["Map"] },
-      { "node": "Props/Lamp*", "model": "street_lamp" },
-      { "node": "Props/Tree*", "model": "street_tree" },
-      { "node": "Props/ParkTree*", "model": "park_tree" },
-      { "node": "Props/Bench*", "model": "park_bench" },
-      { "node": "Props/CafeTable*", "model": "cafe_parasol_table" },
-      { "node": "Traffic/CarCoral", "model": "car_coral" },
-      { "node": "Traffic/CarWhite", "model": "car_white" },
-      { "node": "Traffic/CarCyan", "model": "car_cyan", "yaw": 180 },
-      { "node": "Traffic/CarAmber", "model": "car_amber", "yaw": 180 }
-    ],
-    "district_pixel_quarter": [
-      { "node": "Buildings/CreativeStudios", "model": "creative_studios" },
-      { "node": "Buildings/Arcade", "model": "pixel_arcade" },
-      { "node": "Buildings/PixelHall", "model": "pixel_hall", "keep": ["CarpetRun"] },
-      { "node": "Buildings/PixelHall/Post*", "model": "rope_post", "offset": [0.0, -0.48, 0.0] },
-      { "node": "Buildings/PixelHall/Rope*", "model": "velvet_rope", "offset": [0.0, -0.82, -0.75] },
-      { "node": "Buildings/PixelHall/Rope*", "model": "velvet_rope", "offset": [0.0, -0.82, 0.75] },
-      { "node": "Buildings/GridDatacenter", "model": "grid_datacenter" },
-      { "node": "Props/MetroStation", "model": "metro_station", "keep": ["Map"] },
-      { "node": "Props/Lamp*", "model": "street_lamp" },
-      { "node": "Props/Tree*", "model": "street_tree" },
-      { "node": "Props/ParkTree*", "model": "park_tree" },
-      { "node": "Traffic/CarViolet", "model": "car_violet" },
-      { "node": "Traffic/CarWhite", "model": "car_white" },
-      { "node": "Traffic/CarMint", "model": "car_mint", "yaw": 180 },
-      { "node": "Props/Pixel1", "model": "pixel_sculpture", "offset": [0.3, -0.3, 0.0], "hide": ["Props/Pixel*"] }
-    ],
     "interior_apartment": [
       { "node": "Room/ExitDoor", "model": "exit_door_apartment", "keep": ["Mat"] },
       { "node": "Room/WindowFrame", "model": "wall_window", "hide": ["Room/WindowBar"] },

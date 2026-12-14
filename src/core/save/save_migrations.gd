@@ -21,6 +21,8 @@ static func migrate(content: Dictionary, from_version: int) -> void:
 		_to_version_4(content)
 	if from_version < 5:
 		_to_version_5(content)
+	if from_version < 6:
+		_to_version_6(content)
 
 
 ## Version 2 knows departments. Companies from before have none, and everybody has a name.
@@ -71,6 +73,20 @@ static func _to_version_5(content: Dictionary) -> void:
 	var engines: Variant = (state as Dictionary).get("engines") if state is Dictionary else null
 	if engines is Dictionary:
 		engines["story"] = {"is_from_before_chat": true}
+
+
+## Version 6 knows one open city instead of a street per district. Whoever was saved on one of the old
+## streets continues at a place of the city that was there as well.
+static func _to_version_6(content: Dictionary) -> void:
+	var place: Variant = content.get("place")
+	if not place is Dictionary:
+		return
+	for retired: Dictionary in DataLoader.get_entries(CityMap.CATALOG_NAME, "retired_locations"):
+		if (place as Dictionary).get("location_id") == retired["location_id"]:
+			var spot: Vector2 = CityMap.new().get_spawns()[retired["spawn_point_id"]]
+			place["location_id"] = CityMap.get_location_id()
+			place["position"] = Vector3(spot.x, 0.0, spot.y)
+			return
 
 
 static func _add_points(project: Dictionary) -> void:

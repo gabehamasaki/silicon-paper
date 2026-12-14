@@ -652,7 +652,7 @@ omni_range = 2.6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -2.5)
 script = ExtResource("2_1aena")
 interaction_type = "door"
-payload_id = "district_street/from_apartment"
+payload_id = "city/from_apartment"
 prompt = "Go outside"
 radius = 1.2
 

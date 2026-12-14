@@ -36,8 +36,7 @@
   "menu_scene": { "music": "calm", "ambience": "street" },
   "default_scene": { "music": "calm", "ambience": "room" },
   "scenes": {
-    "district_street": { "music": "busy", "ambience": "street" },
-    "district_pixel_quarter": { "music": "busy", "ambience": "street" },
+    "city": { "music": "busy", "ambience": "street" },
     "interior_byte_and_brew": { "music": "calm", "ambience": "cafe" },
     "interior_techware": { "music": "busy", "ambience": "room" },
     "interior_awards_hall": { "music": "busy", "ambience": "cafe" },

@@ -141,7 +141,7 @@ func test_the_first_missions_follow_the_first_days() -> bool:
 	_session.travel.arrive("interior_byte_and_brew", "", -1)
 	_story.update()
 	check(_story.missions.is_step_done("visit_cafe"), "A visit is ticked off")
-	_session.travel.arrive("district_street", "", -1)
+	_session.travel.arrive("city", "", -1)
 	_story.update()
 	check(_story.missions.is_step_done("visit_cafe"), "And stays that way")
 	var cash: float = _session.founder.personal_cash

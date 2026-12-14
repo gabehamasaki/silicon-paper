@@ -3,7 +3,7 @@ extends HeadlessTestCase
 
 const SCENE_PATH: String = "res://src/world/locations/%s.tscn"
 const LOCATIONS: Array[String] = [
-	"district_street", "district_pixel_quarter", "interior_apartment", "interior_byte_and_brew",
+	"interior_apartment", "interior_byte_and_brew",
 	"interior_techware", "interior_bank", "interior_awards_hall", "building_lobby"
 ]
 

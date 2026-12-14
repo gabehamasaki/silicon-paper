@@ -6,7 +6,7 @@ const LOFT: String = "bldg_starter_loft"
 const DESK: String = "desk_basic"
 const WALL: String = "wall_drywall"
 const DOOR: String = "door_wood"
-const PLACE: Dictionary = {"location_id": "district_street", "building_id": "", "floor_index": -1, "position": Vector3.ZERO}
+const PLACE: Dictionary = {"location_id": "city", "building_id": "", "floor_index": -1, "position": Vector3.ZERO}
 
 var _ops: CompanyOperations
 var _offices: OfficeOperations

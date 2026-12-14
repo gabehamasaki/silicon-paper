@@ -48,42 +48,13 @@ func test_every_rule_finds_its_boxes() -> bool:
 	return true
 
 
-func test_panes_follow_the_time_of_day() -> bool:
-	var street: WorldLocation = (load(SCENE_PATH % "district_street") as PackedScene).instantiate() as WorldLocation
-	tree.root.add_child(street)
-	await tree.process_frame
-	await tree.process_frame
-	var cycle: DayNightCycle = street.find_children("*", "DayNightCycle", true, false)[0] as DayNightCycle
-	var panes: Array[Node3D] = ModelDresser.find_nodes(street, "Buildings/*/Model_*/window")
-	check(panes.size() == 7, "Every building of the street has lit panes")
-	for pane: Node3D in panes:
-		check((pane as MeshInstance3D).material_override == cycle.window_material, "%s glows at night" % pane.get_parent().name)
-	street.free()
-	return true
-
-
-func test_nothing_is_modeled_twice() -> bool:
-	for location_id: String in ["district_street", "district_pixel_quarter"]:
-		var location: WorldLocation = (load(SCENE_PATH % location_id) as PackedScene).instantiate() as WorldLocation
-		tree.root.add_child(location)
-		await tree.process_frame
-		await tree.process_frame
-		var places: Dictionary = {}
-		for node: Node in location.find_children("%s*" % ModelDresser.MODEL_PREFIX, "Node3D", true, false):
-			var place: String = "%s %s" % [node.name.get_slice("_", 1), (node as Node3D).global_position.snapped(Vector3(0.5, 100.0, 0.5))]
-			check(not places.has(place), "%s stands once in %s" % [node.name, location_id])
-			places[place] = true
-		location.free()
-	return true
-
-
 func test_parts_move() -> bool:
 	var motions: Dictionary = DataLoader.get_section(ModelDresser.CATALOG_NAME, "motions")
 	for motion: String in motions:
 		check(ModelAnimator.AXES.has(str(motions[motion].get("axis", "y"))), "%s has a known axis" % motion)
-	var car: LoopingMover = LoopingMover.new()
-	var model: Node3D = ModelLibrary.create("car_coral")
-	car.add_child(model)
+	var car: CityCar = CityCar.create("car_coral", 3.7)
+	car.speed = 5.0
+	var model: Node3D = car.get_child(0) as Node3D
 	tree.root.add_child(car)
 	var wheels: Array[Node] = model.find_children("wheel*", "MeshInstance3D", true, false)
 	check(wheels.size() == 4, "A car has four wheels: %d" % wheels.size())

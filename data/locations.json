@@ -2,8 +2,7 @@
   "schema_version": 1,
   "start": { "location_id": "interior_apartment", "spawn_point_id": "start" },
   "locations": [
-    { "location_id": "district_street", "name": "Silicon Row", "scene": "res://src/world/locations/district_street.tscn", "open_hour": 0, "close_hour": 24 },
-    { "location_id": "district_pixel_quarter", "name": "Pixel Quarter", "scene": "res://src/world/locations/district_pixel_quarter.tscn", "open_hour": 0, "close_hour": 24 },
+    { "location_id": "city", "name": "Silicon Bay", "scene": "res://src/world/city/city.tscn", "open_hour": 0, "close_hour": 24 },
     { "location_id": "interior_apartment", "name": "Founder's Apartment", "scene": "res://src/world/locations/interior_apartment.tscn", "open_hour": 0, "close_hour": 24 },
     { "location_id": "interior_byte_and_brew", "name": "Byte & Brew", "scene": "res://src/world/locations/interior_byte_and_brew.tscn", "open_hour": 7, "close_hour": 23 },
     { "location_id": "interior_techware", "name": "Techware", "scene": "res://src/world/locations/interior_techware.tscn", "open_hour": 9, "close_hour": 20 },
@@ -13,11 +12,11 @@
     { "location_id": "interior_awards_hall", "name": "Pixel Hall", "scene": "res://src/world/locations/interior_awards_hall.tscn", "open_hour": 18, "close_hour": 23, "event_id": "the_pixel_awards" }
   ],
   "building_entrances": [
-    { "building_id": "bldg_starter_loft", "location_id": "district_street" },
-    { "building_id": "bldg_silicon_tower", "location_id": "district_street" },
-    { "building_id": "bldg_apex_monolith", "location_id": "district_street" },
-    { "building_id": "bldg_creative_studios", "location_id": "district_pixel_quarter" },
-    { "building_id": "bldg_grid_datacenter", "location_id": "district_pixel_quarter" }
+    { "building_id": "bldg_starter_loft", "location_id": "city", "area_id": "silicon_row" },
+    { "building_id": "bldg_silicon_tower", "location_id": "city", "area_id": "silicon_row" },
+    { "building_id": "bldg_apex_monolith", "location_id": "city", "area_id": "apex_financial_core" },
+    { "building_id": "bldg_creative_studios", "location_id": "city", "area_id": "pixel_quarter" },
+    { "building_id": "bldg_grid_datacenter", "location_id": "city", "area_id": "powergrid_park" }
   ],
   "workspaces": [
     { "workspace_id": "home_desk", "name": "Home Desk", "speed_mult": 1.0, "stress_mult": 1.0, "cost_per_hour": 0, "uses_hardware": true, "requires_computer": true, "station_id": "computer" },
@@ -26,6 +25,23 @@
   ],
   "notices": [
     { "notice_id": "university", "title": "University Campus", "text": "Enrollment opens later. The fountain is free, though." },
-    { "notice_id": "arcade", "title": "Pixel Arcade", "text": "Closed for a firmware update. It has been two years." }
+    { "notice_id": "arcade", "title": "Pixel Arcade", "text": "Closed for a firmware update. It has been two years." },
+    { "notice_id": "university_duck", "title": "The Debugging Duck", "text": "You explain your problem out loud. Halfway through, you know the answer. The duck nods." },
+    { "notice_id": "basketball", "title": "Basketball Court", "text": "You miss. A kid on the bench calls it a regression." },
+    { "notice_id": "pivot_partners", "title": "Pivot & Partners", "text": "The note says: We are a bakery now. Below it: We are a consultancy again." },
+    { "notice_id": "donut_shop", "title": "Debug & Donuts", "text": "Today's special has a hole in it. The baker says it is a known issue." },
+    { "notice_id": "townhouse", "title": "Nobody opens", "text": "The doorbell wants to pair with your phone before it rings." },
+    { "notice_id": "bakery", "title": "The Rising Edge", "text": "Fresh bread at every clock tick. It smells like a successful build." },
+    { "notice_id": "synergy_sons", "title": "Synergy & Sons", "text": "Wanted: junior intern with fifteen years of experience. Pay: exposure." },
+    { "notice_id": "surf_shop", "title": "Surf the Web", "text": "The boards are waxed, the owner is buffering. Back in five minutes." },
+    { "notice_id": "ice_cream", "title": "Cold Storage Ice Cream", "text": "Flavors: vanilla, dark mode and one that is still in beta. The machine is down." },
+    { "notice_id": "clock_tower", "title": "Old Town Clock", "text": "It has shown lunch time since 1987. Nobody in the market wants it fixed." },
+    { "notice_id": "market", "title": "Market Square", "text": "Organic, local and sorted by popularity." },
+    { "notice_id": "food_truck", "title": "Taco Bytes", "text": "Eight tacos make one order. The line is longer than your roadmap." },
+    { "notice_id": "news_kiosk", "title": "Headlines", "text": "Founder finds work-life balance, loses it again on the way home." },
+    { "notice_id": "fountain", "title": "Kernel Park Fountain", "text": "You throw in a coin and wish for product-market fit. The duck keeps the coin." },
+    { "notice_id": "sculpture", "title": "Untitled (Final) (2)", "text": "The plaque says it stands for growth. It cost more than your company." },
+    { "notice_id": "life_guard", "title": "Beach Rules", "text": "No diving, no laptops in the sand, no pitching before noon." },
+    { "notice_id": "lighthouse", "title": "The Lighthouse", "text": "It warns ships about the rocks and founders about the runway." }
   ]
 }

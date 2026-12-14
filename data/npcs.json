@@ -12,7 +12,7 @@
       "dialogue_id": "otto_kernel", "resting_animation": "idle",
       "appearance": { "skin_tone": "skin_light", "hair_style": "hair_short", "hair_color": "hair_silver", "glasses": "glasses_square", "top": "top_slate_hoodie", "bottom": "bottom_khaki", "shoes": "shoes_black" },
       "schedule": [
-        { "from_hour": 8, "to_hour": 12, "location_id": "district_street", "spot_id": "bench" },
+        { "from_hour": 8, "to_hour": 12, "location_id": "city", "spot_id": "bench" },
         { "from_hour": 12, "to_hour": 19, "location_id": "interior_byte_and_brew", "spot_id": "window_table" }
       ]
     },
@@ -23,7 +23,7 @@
       "schedule": [
         { "from_hour": 9, "to_hour": 13, "location_id": "interior_bank", "spot_id": "desk" },
         { "from_hour": 13, "to_hour": 17, "location_id": "interior_byte_and_brew", "spot_id": "lounge" },
-        { "from_hour": 17, "to_hour": 21, "location_id": "district_street", "spot_id": "tower_plaza" }
+        { "from_hour": 17, "to_hour": 21, "location_id": "city", "spot_id": "tower_plaza" }
       ]
     },
     {
@@ -37,7 +37,7 @@
       "dialogue_id": "nia_null", "resting_animation": "burnout",
       "appearance": { "skin_tone": "skin_light", "hair_style": "hair_long", "hair_color": "hair_black", "top": "top_slate_hoodie", "bottom": "bottom_denim" },
       "schedule": [
-        { "from_hour": 13, "to_hour": 19, "location_id": "district_street", "spot_id": "lamp" },
+        { "from_hour": 13, "to_hour": 19, "location_id": "city", "spot_id": "lamp" },
         { "from_hour": 19, "to_hour": 23, "location_id": "interior_byte_and_brew", "spot_id": "window_table" }
       ]
     },

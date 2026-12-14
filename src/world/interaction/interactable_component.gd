@@ -18,16 +18,19 @@ const TYPE_LOBBY_EXIT: String = "lobby_exit"
 const TYPE_CEREMONY: String = "ceremony"
 ## A desk or terminal that opens the pages of one station of data/access_rules.json.
 const TYPE_STATION: String = "station"
+## A metro station. Opens the travel page of the phone.
+const TYPE_TRAVEL: String = "travel"
 const TYPES: Array[String] = [
 	TYPE_DOOR, TYPE_NPC, TYPE_WORKSPACE, TYPE_BED, TYPE_RELAX, TYPE_SHOP, TYPE_NOTICE,
-	TYPE_BUILDING, TYPE_ELEVATOR, TYPE_LOBBY_EXIT, TYPE_CEREMONY, TYPE_STATION
+	TYPE_BUILDING, TYPE_ELEVATOR, TYPE_LOBBY_EXIT, TYPE_CEREMONY, TYPE_STATION, TYPE_TRAVEL
 ]
 
 const DOOR_SEPARATOR: String = "/"
 const USE_POINT_NODE: String = "UsePoint"
 
 @export_enum(
-	"door", "npc", "workspace", "bed", "relax", "shop", "notice", "building", "elevator", "lobby_exit", "ceremony", "station"
+	"door", "npc", "workspace", "bed", "relax", "shop", "notice", "building", "elevator", "lobby_exit", "ceremony", "station",
+	"travel"
 ) var interaction_type: String = TYPE_NOTICE
 ## Id of the target. Doors use "location_id/spawn_point_id".
 @export var payload_id: String = ""

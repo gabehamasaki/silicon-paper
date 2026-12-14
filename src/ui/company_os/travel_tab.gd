@@ -10,6 +10,9 @@ var request_travel: Callable
 
 func build(column: BoxContainer) -> void:
 	var travel: TravelEngine = GameSession.current.travel
+	var map: CityMapView = CityMapView.new()
+	map.marker = travel.get_map_place()
+	column.add_child(map)
 	_add_hint(column, "You arrive at once, but the clock moves on and the fare is yours to pay.")
 	for mode: Dictionary in travel.get_modes():
 		var mode_id: String = mode["mode_id"]

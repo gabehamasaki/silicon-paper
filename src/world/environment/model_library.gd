@@ -6,6 +6,9 @@ extends RefCounted
 const MODEL_PATH: String = "res://assets/models/%s.glb"
 const WINDOW_MESH: String = "window"
 
+## Models stay in memory once they were used: reading those of the city again takes seconds.
+static var _scenes: Dictionary[String, PackedScene] = {}
+
 
 static func has_model(model_id: String) -> bool:
 	return ResourceLoader.exists(MODEL_PATH % model_id, "PackedScene")
@@ -13,11 +16,13 @@ static func has_model(model_id: String) -> bool:
 
 ## Returns null when there is no such model. Copies share their meshes and materials.
 static func create(model_id: String) -> Node3D:
-	if not has_model(model_id):
-		return null
-	var scene: PackedScene = load(MODEL_PATH % model_id) as PackedScene
-	if scene == null:
-		return null
-	var model: Node3D = scene.instantiate() as Node3D
+	if not _scenes.has(model_id):
+		if not has_model(model_id):
+			return null
+		var scene: PackedScene = load(MODEL_PATH % model_id) as PackedScene
+		if scene == null:
+			return null
+		_scenes[model_id] = scene
+	var model: Node3D = _scenes[model_id].instantiate() as Node3D
 	ModelAnimator.attach(model)
 	return model

@@ -48,7 +48,7 @@ lanes:
     deliverables:
       - "CameraController3D (FOLLOW_PLAYER, BUILD_OVERVIEW, DIALOGUE_FOCUS)"
       - "BaseActor3D SubViewport -> Sprite3D billboard pipeline + AppearanceApplier"
-      - "InteractableComponent & SceneManager (district street + multi-floor elevator transitions)"
+      - "InteractableComponent & SceneManager (open city + multi-floor elevator transitions)"
       - "BuildGrid3D per owned/rented floor"
       - "Interior scenes including interior_awards_hall.tscn"
 

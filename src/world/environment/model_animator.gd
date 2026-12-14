@@ -12,7 +12,7 @@ var _rest: Array[Transform3D] = []
 ## Gives neighbouring models a rhythm of their own.
 var _phase: float = 0.0
 var _time: float = 0.0
-var _mover: LoopingMover
+var _car: CityCar
 
 
 ## Adds an animator to the model when one of its parts can move.
@@ -43,7 +43,7 @@ static func get_motion(part_name: String) -> String:
 
 func _ready() -> void:
 	var model: Node3D = get_parent() as Node3D
-	_mover = model.get_parent() as LoopingMover
+	_car = model.get_parent() as CityCar
 	_phase = absf(model.global_position.x * 0.73 + model.global_position.z * 0.41)
 
 
@@ -64,7 +64,7 @@ func _animate(part: MeshInstance3D, rule: Dictionary, rest: Transform3D, delta: 
 	match str(rule["type"]):
 		"roll":
 			# Rolling towards +x turns a wheel backwards around z.
-			var speed: float = absf(_mover.speed) if _mover != null else 0.0
+			var speed: float = absf(_car.speed) if _car != null else 0.0
 			part.rotate_object_local(axis, -speed / float(rule["radius"]) * delta)
 		"spin":
 			part.rotate_object_local(axis, deg_to_rad(float(rule["degrees_per_second"])) * delta)

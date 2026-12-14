@@ -7,7 +7,7 @@ const OLD_SAVE: String = "res://tests/support/save_version_1.save"
 const POINTLESS_SAVE: String = "res://tests/support/save_version_3.save"
 const MINUTES_PER_DAY: int = 1440
 
-var _place: Dictionary = {"location_id": "district_street", "building_id": "", "floor_index": -1, "position": Vector3(1.5, 0.0, -2.0)}
+var _place: Dictionary = {"location_id": "city", "building_id": "", "floor_index": -1, "position": Vector3(1.5, 0.0, -2.0)}
 
 
 func before_each() -> void:
@@ -72,8 +72,8 @@ func test_broken_files_are_refused() -> bool:
 	var content: String = FileAccess.get_file_as_string(path)
 	for broken: String in [
 		"", "nonsense", content.substr(0, content.length() >> 1), content.get_slice("\n", 0),
-		content.get_slice("\n", 0) + "\n{}", content.replace('"save_version":5', '"save_version":999'),
-		content.replace('"save_version":5', '"save_version":0'),
+		content.get_slice("\n", 0) + "\n{}", content.replace('"save_version":6', '"save_version":999'),
+		content.replace('"save_version":6', '"save_version":0'),
 	]:
 		var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 		file.store_string(broken)
@@ -97,7 +97,7 @@ func test_older_saves_are_migrated() -> bool:
 	for company: CompanyData in GameState.holding.companies:
 		check(not company.is_departmental and company.departments.is_empty(), "%s starts without departments" % company.company_name)
 	check(SaveManager.save_game(SLOT, _place), "It can be saved again")
-	check(FileAccess.get_file_as_string(SaveManager.get_slot_path(SLOT)).contains('"save_version":5,'), "In the current format")
+	check(FileAccess.get_file_as_string(SaveManager.get_slot_path(SLOT)).contains('"save_version":6,'), "In the current format")
 	SaveMigrations.migrate({}, 1)
 	SaveMigrations.migrate({"state": {"holding": {"companies": "nonsense"}}}, 1)
 	return true

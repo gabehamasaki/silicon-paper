@@ -12,6 +12,11 @@ const KIND_OFFICE: String = "office"
 var location_id: String = ""
 var building_id: String = ""
 var floor_index: int = -1
+## Part of the city the founder walks in. Only means something outdoors.
+var area_id: String = ""
+## Where the founder walks on the plan of the city. Infinite before the first walk. Use get_map_place to
+## include interiors.
+var map_place: Vector2 = Vector2.INF
 
 var _rules: Dictionary
 var _session: GameSession
@@ -28,6 +33,13 @@ func arrive(new_location_id: String, new_building_id: String, new_floor_index: i
 	floor_index = new_floor_index
 
 
+## Position of the founder on the plan of the city. Indoors it is the door to the street.
+func get_map_place() -> Vector2:
+	if location_id == CityMap.get_location_id():
+		return map_place
+	return CityMap.find_door(location_id, building_id)
+
+
 func get_modes() -> Array[Dictionary]:
 	return DataLoader.get_entries("travel_rules", "modes")
 
@@ -36,17 +48,17 @@ func get_mode(mode_id: String) -> Dictionary:
 	return DataLoader.find_entry("travel_rules", "modes", "mode_id", mode_id)
 
 
-## Every stop of one mode. Keys: destination_id, kind, label, street_id, location_id, spawn_point_id,
+## Every stop of one mode. Keys: destination_id, kind, label, area_id, location_id, spawn_point_id,
 ## building_id and floor_index.
 func get_destinations(mode_id: String) -> Array[Dictionary]:
 	var destinations: Array[Dictionary] = []
 	if not bool(get_mode(mode_id)["is_door_to_door"]):
-		for station: Dictionary in _rules["stations"]:
-			destinations.append(_create_destination(KIND_STATION, str(station["label"]), station, str(station["location_id"])))
+		for station: Dictionary in DataLoader.get_entries(CityMap.CATALOG_NAME, "stations"):
+			destinations.append(_create_station(station))
 		return destinations
 	for place: Dictionary in _rules["places"]:
 		var location: Dictionary = DataLoader.find_entry("locations", "locations", "location_id", str(place["location_id"]))
-		destinations.append(_create_destination(KIND_PLACE, str(location["name"]), place, str(place["street_id"])))
+		destinations.append(_create_place(str(location["name"]), place))
 	for building: BuildingData in GameState.real_estate.buildings.values():
 		for slot: FloorSlot in building.floors:
 			if slot.occupant_company_id != FloorSlot.NO_OCCUPANT:
@@ -102,10 +114,18 @@ static func is_open(target_location_id: String, hour: int) -> bool:
 	return not entry.has("event_id") or GameSession.current.operations.is_event_active(str(entry["event_id"]))
 
 
-func _create_destination(kind: String, label: String, entry: Dictionary, street_id: String) -> Dictionary:
+func _create_station(station: Dictionary) -> Dictionary:
 	return {
-		"destination_id": "%s/%s" % [kind, entry["location_id"]], "kind": kind, "label": label, "street_id": street_id,
-		"location_id": entry["location_id"], "spawn_point_id": entry["spawn_point_id"], "building_id": "", "floor_index": -1,
+		"destination_id": "%s/%s" % [KIND_STATION, station["area_id"]], "kind": KIND_STATION, "label": station["label"],
+		"area_id": station["area_id"], "location_id": CityMap.get_location_id(),
+		"spawn_point_id": CityMap.get_station_spawn_id(str(station["area_id"])), "building_id": "", "floor_index": -1,
+	}
+
+
+func _create_place(label: String, entry: Dictionary) -> Dictionary:
+	return {
+		"destination_id": "%s/%s" % [KIND_PLACE, entry["location_id"]], "kind": KIND_PLACE, "label": label,
+		"area_id": entry["area_id"], "location_id": entry["location_id"], "spawn_point_id": entry["spawn_point_id"], "building_id": "", "floor_index": -1,
 	}
 
 
@@ -115,32 +135,34 @@ func _create_office(building: BuildingData, slot: FloorSlot) -> Dictionary:
 		"label": "%s  (%s, floor %d)" % [
 			_session.operations.get_entity_name(slot.occupant_company_id), building.building_name, slot.floor_index + 1
 		],
-		"street_id": _get_building_street(building.building_id),
+		"area_id": _get_building_area(building.building_id),
 		"location_id": _rules["office_location_id"], "spawn_point_id": _rules["office_spawn_point_id"],
 		"building_id": building.building_id, "floor_index": slot.floor_index,
 	}
 
 
-func _get_building_street(target_building_id: String) -> String:
-	return str(DataLoader.find_entry("locations", "building_entrances", "building_id", target_building_id)["location_id"])
+func _get_building_area(target_building_id: String) -> String:
+	return str(DataLoader.find_entry("locations", "building_entrances", "building_id", target_building_id)["area_id"])
 
 
-## The street outside of where the founder is.
-func _get_current_street() -> String:
+## The part of the city outside of where the founder is.
+func get_current_area() -> String:
 	if not building_id.is_empty():
-		return _get_building_street(building_id)
+		return _get_building_area(building_id)
 	for place: Dictionary in _rules["places"]:
 		if place["location_id"] == location_id:
-			return place["street_id"]
-	return location_id
+			return place["area_id"]
+	return area_id
 
 
-## Streets to cross. Zero within the same district.
+## Ways to other parts of the city cost extra.
 func _count_zones(destination: Dictionary) -> int:
-	return 0 if destination["street_id"] == _get_current_street() else 1
+	return 0 if destination["area_id"] == get_current_area() else 1
 
 
 func _is_here(destination: Dictionary) -> bool:
+	if destination["kind"] == KIND_STATION:
+		return location_id == destination["location_id"] and area_id == destination["area_id"]
 	return (
 		destination["location_id"] == location_id and destination["building_id"] == building_id
 		and (building_id.is_empty() or int(destination["floor_index"]) == floor_index)

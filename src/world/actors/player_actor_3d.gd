@@ -8,9 +8,14 @@ const ARRIVAL_DISTANCE: float = 0.15
 ## Click-to-walk gives up when the actor covers less than this share of the expected distance.
 const STUCK_SPEED_RATIO: float = 0.15
 const STUCK_SECONDS: float = 0.35
+## Read directly, because the input map belongs to the locked project file.
+const RUN_KEY: Key = KEY_SHIFT
 
 var is_input_enabled: bool = false:
 	set = set_input_enabled
+
+## Pace while the run key is held. 1.0 where there is no room to run.
+var run_multiplier: float = 1.0
 
 var _camera_controller: CameraController3D
 var _nearest_interactable: InteractableComponent
@@ -19,6 +24,7 @@ var _stuck_time: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
+	pace = run_multiplier if is_input_enabled and Input.is_physical_key_pressed(RUN_KEY) else 1.0
 	set_move_direction(_get_wanted_direction(delta) if is_input_enabled else Vector3.ZERO)
 	super(delta)
 	_update_nearest_interactable()

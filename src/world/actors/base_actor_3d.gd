@@ -15,6 +15,9 @@ const MIN_FACING_SPEED: float = 0.05
 @export_range(0.1, 10.0, 0.1, "suffix:m/s") var move_speed: float = 2.6
 @export_range(0.5, 3.0, 0.01, "suffix:m") var body_height: float = 1.75
 
+## Share of the normal walking speed. Runners also move their legs faster.
+var pace: float = 1.0
+
 var _rig: Node2D
 var _animation_player: AnimationPlayer
 var _move_direction: Vector3 = Vector3.ZERO
@@ -30,8 +33,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	velocity.x = _move_direction.x * move_speed
-	velocity.z = _move_direction.z * move_speed
+	velocity.x = _move_direction.x * move_speed * pace
+	velocity.z = _move_direction.z * move_speed * pace
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
@@ -129,6 +132,7 @@ func _update_animation() -> void:
 	if _animation_player == null:
 		return
 	var target: StringName = resting_animation if _move_direction.is_zero_approx() else walk_animation
+	_animation_player.speed_scale = pace if target == walk_animation else 1.0
 	if _animation_player.current_animation == target:
 		return
 	if not _animation_player.has_animation(target):

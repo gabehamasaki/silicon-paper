@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "location_id": "city",
+  "retired_locations": [
+    { "location_id": "district_street", "spawn_point_id": "from_apartment" },
+    { "location_id": "district_pixel_quarter", "spawn_point_id": "from_metro_pixel_quarter" }
+  ],
+  "areas": [
+    { "area_id": "silicon_row", "name": "Silicon Row", "bounds": [-72, -62, -21, 21], "color": "#38BDF8" },
+    { "area_id": "old_town", "name": "Old Town", "bounds": [-21, -62, 21, -17], "color": "#F59E0B" },
+    { "area_id": "kernel_park", "name": "Kernel Park", "bounds": [-21, -17, 21, 21], "color": "#4ADE80" },
+    { "area_id": "apex_financial_core", "name": "Apex Financial Core", "bounds": [21, -62, 76, 21], "color": "#A7F3D0" },
+    { "area_id": "pixel_quarter", "name": "Pixel Quarter", "bounds": [-72, 21, 18, 76], "color": "#A78BFA" },
+    { "area_id": "powergrid_park", "name": "PowerGrid Park", "bounds": [18, 21, 76, 76], "color": "#F97316" }
+  ],
+  "bounds": [-70, -58.5, 74, 74],
+  "player": { "run_multiplier": 1.8 },
+  "camera": {
+    "follow_size": 13.0, "smallest_size": 8.0, "largest_size": 24.0, "zoom_step": 1.5, "distance": 70.0,
+    "turn_degrees": 90.0, "faded_transparency": 0.88, "fade_seconds": 0.25
+  },
+  "road_depth": 0.07,
+  "grounds": [
+    { "surface": "grass", "color": "#6FAA6A", "rect": [-150, -150, 74, 54], "y": -0.12 },
+    { "surface": "paving", "color": "#A3ADBB", "rect": [-70, -58.5, 66, -54], "kind": "slab" },
+    { "surface": "paving", "color": "#A3ADBB", "rect": [-70, -54, -66, 24], "kind": "slab" },
+    { "surface": "paving", "color": "#A9B3C1", "rect": [66, -58.5, 74, 24], "kind": "slab" },
+    { "surface": "paving", "color": "#A3ADBB", "rect": [-70, 24, 18, 45], "kind": "slab" },
+    { "surface": "concrete", "color": "#9AA5B4", "rect": [18, 24, 74, 54], "kind": "slab" },
+    { "surface": "paving", "color": "#A3ADBB", "rect": [-60, -48, -24, -20], "kind": "slab" },
+    { "surface": "paving", "color": "#A3ADBB", "rect": [-60, -14, -24, 18], "kind": "slab" },
+    { "surface": "paving", "color": "#B3A99B", "rect": [-18, -48, 18, -20], "kind": "slab" },
+    { "surface": "paving", "color": "#A3ADBB", "rect": [-18, -14, 18, 18], "kind": "slab" },
+    { "surface": "paving", "color": "#A9B3C1", "rect": [24, -48, 60, 18], "kind": "slab" },
+    { "surface": "wood_planks", "color": "#C49A6C", "rect": [-70, 45, 18, 54], "kind": "slab" },
+    { "surface": "concrete", "color": "#F0DDB0", "rect": [-70, 54, -22, 62], "kind": "slab" },
+    { "surface": "concrete", "color": "#F0DDB0", "rect": [-18, 54, 18, 62], "kind": "slab" },
+    { "surface": "concrete", "color": "#E2CD9C", "rect": [-70, 62, -22, 68], "kind": "slope", "drop": 1.4 },
+    { "surface": "concrete", "color": "#E2CD9C", "rect": [-18, 62, 18, 68], "kind": "slope", "drop": 1.4 },
+    { "surface": "wood_planks", "color": "#B58A5E", "rect": [-22, 54, -18, 74], "kind": "slab" },
+
+    { "surface": "grass", "color": "#76B56F", "rect": [-47.5, -10, -36.5, 2.5] },
+    { "surface": "grass", "color": "#76B56F", "rect": [-56.5, 1.5, -48.5, 6.8] },
+    { "surface": "concrete", "color": "#3F7CA8", "rect": [-57, -9.5, -47.8, 0.5] },
+    { "surface": "concrete", "color": "#C2566B", "rect": [-54.2, -9.3, -50.6, -5.4] },
+    { "surface": "concrete", "color": "#CBD5E1", "rect": [-46, 10, -40, 14.4] },
+
+    { "surface": "asphalt", "color": "#4B5566", "rect": [-57.5, -46, -38, -35] },
+    { "surface": "concrete", "color": "#C7D2E0", "rect": [-43, -27, -27.5, -20.5] },
+    { "surface": "grass", "color": "#76B56F", "rect": [-46.5, -33.5, -43, -24] },
+
+    { "surface": "office_tile", "color": "#D8C3A2", "rect": [-16, -36, 16, -23.5] },
+    { "surface": "grass", "color": "#76B56F", "rect": [-16.5, -47, 16.5, -44] },
+
+    { "surface": "grass", "color": "#6DB267", "rect": [-15, -11, 15, 15] },
+    { "surface": "concrete", "color": "#E6D5B5", "rect": [-1.5, -14, 1.5, 18] },
+    { "surface": "concrete", "color": "#E6D5B5", "rect": [-18, 0.5, 18, 3.5] },
+    { "surface": "paving", "color": "#D9C9AA", "circle": [0, 2, 6.4] },
+    { "surface": "concrete", "color": "#E8D8B0", "circle": [-9.5, 10.5, 4.2] },
+    { "surface": "concrete", "color": "#E6D5B5", "circle": [-10, -6.5, 3.2] },
+    { "surface": "concrete", "color": "#E6D5B5", "rect": [-10.8, -4, -9.2, 1.5] },
+    { "surface": "concrete", "color": "#E6D5B5", "rect": [-10.2, 2.5, -8.8, 7] },
+
+    { "surface": "office_tile", "color": "#D7E0EA", "rect": [27.5, -30, 56.5, -12] },
+    { "surface": "grass", "color": "#76B56F", "rect": [28, -10, 56, 5] },
+    { "surface": "concrete", "color": "#E6D5B5", "rect": [40.8, -12, 43.2, 18] },
+    { "surface": "concrete", "color": "#E6D5B5", "rect": [28, -3.7, 56, -1.3] },
+    { "surface": "paving", "color": "#D9C9AA", "circle": [42, -2.5, 3.6] },
+    { "surface": "grass", "color": "#76B56F", "rect": [28, -46, 56, -39] },
+
+    { "surface": "grass", "color": "#76B56F", "rect": [-56, 29, -10, 33.5] },
+    { "surface": "carpet", "color": "#F43F5E", "rect": [-13.1, 40, -10.9, 45] },
+    { "surface": "concrete", "color": "#55D6C2", "rect": [-34.5, 37, -32.5, 45] },
+
+    { "surface": "asphalt", "color": "#5B6675", "rect": [42, 41.5, 66, 46.5] },
+    { "surface": "grass", "color": "#76B56F", "rect": [27, 29, 40, 33] }
+  ],
+  "roads": [
+    { "rect": [-66, -54, -60, 24], "axis": "z" },
+    { "rect": [-24, -54, -18, 24], "axis": "z" },
+    { "rect": [18, -54, 24, 24], "axis": "z" },
+    { "rect": [60, -54, 66, 24], "axis": "z" },
+    { "rect": [-66, -54, 66, -48], "axis": "x" },
+    { "rect": [-66, -20, 24, -14], "axis": "x" },
+    { "rect": [-66, 18, 66, 24], "axis": "x" }
+  ],
+  "road_look": {
+    "color": "#3B4252", "mark_color": "#F1F5F9", "curb_color": "#E2E8F0", "mark_size": [1.6, 0.12], "mark_every": 4.0,
+    "stripe_size": [0.5, 2.6], "stripe_every": 0.95, "curb_width": 0.22
+  },
+  "crosswalks": [
+    { "at": [-21, -46], "across": "x" }, { "at": [-21, -22], "across": "x" }, { "at": [-21, -12], "across": "x" }, { "at": [-21, 16], "across": "x" },
+    { "at": [21, -46], "across": "x" }, { "at": [21, -22], "across": "x" }, { "at": [21, -12], "across": "x" }, { "at": [21, 16], "across": "x" },
+    { "at": [63, -22], "across": "x" }, { "at": [63, 16], "across": "x" }, { "at": [-63, -22], "across": "x" }, { "at": [-63, 16], "across": "x" },
+    { "at": [-58, -17], "across": "z" }, { "at": [-26, -17], "across": "z" }, { "at": [-16, -17], "across": "z" }, { "at": [16, -17], "across": "z" },
+    { "at": [-58, 21], "across": "z" }, { "at": [-26, 21], "across": "z" }, { "at": [-16, 21], "across": "z" }, { "at": [16, 21], "across": "z" },
+    { "at": [26, 21], "across": "z" }, { "at": [58, 21], "across": "z" },
+    { "at": [-26, -51], "across": "z" }, { "at": [16, -51], "across": "z" }, { "at": [58, -51], "across": "z" }
+  ],
+  "waters": [
+    { "rect": [-150, 62, 160, 160], "y": -0.45 },
+    { "rect": [18, 54, 74, 62], "y": -0.45 },
+    { "rect": [74, -150, 160, 62], "y": -0.45 }
+  ],
+  "pond": { "center": [9, -6], "radius": [4.4, 3.1], "color": "#57B6DB", "rim_color": "#CBB98F" },
+  "quays": [
+    { "from": [18, 54], "to": [74, 54], "depth": 1.6 },
+    { "from": [74, 54], "to": [74, -60], "depth": 1.6 },
+    { "from": [18, 68], "to": [18, 54], "depth": 1.6 }
+  ],
+  "barriers": [
+    [-72, -60, 76, -58.5], [-72, -60, -70, 64], [73.7, -60, 76, 54], [18, 53.7, 76, 56], [18, 54, 19, 64],
+    [-70, 61.5, -22, 64], [-18, 61.5, 18, 64], [-24, 64, -21.8, 76], [-18.2, 64, -16, 76], [-22, 73.8, -18, 76],
+    [5.4, -8.4, 12.6, -3.6]
+  ],
+
+  "solids": {
+    "apartment_block": { "size": [8, 11.5, 7], "center": [0, -3.5], "fades": true },
+    "byte_and_brew": { "size": [7.5, 6.2, 7], "center": [0, -3.5], "fades": true },
+    "techware_store": { "size": [7.5, 7.8, 7], "center": [0, -3.5], "fades": true },
+    "university": { "size": [8.5, 12, 7], "center": [0, -3.5], "fades": true },
+    "financial_tower": { "size": [9, 26, 7], "center": [0, -3.5], "fades": true },
+    "ledger_tower": { "size": [9, 13.5, 7], "center": [0, -3.5], "fades": true },
+    "byte_incubator": { "size": [8, 8.5, 7], "center": [0, -3.5], "fades": true },
+    "silicon_tower": { "size": [9, 17, 7], "center": [0, -3.5], "fades": true },
+    "creative_studios": { "size": [9, 11, 7], "center": [0, -3.5], "fades": true },
+    "pixel_arcade": { "size": [7, 8, 7], "center": [0, -3.5], "fades": true },
+    "pixel_hall": { "size": [10, 9, 7], "center": [0, -3.5], "fades": true },
+    "grid_datacenter": { "size": [8.5, 13, 7], "center": [0, -3.5], "fades": true },
+    "townhouse": { "size": [6, 10.6, 7], "center": [0, -3.5], "fades": true },
+    "corner_shop": { "size": [7, 6, 7], "center": [0, -3.5], "fades": true },
+    "office_block": { "size": [9, 13, 7], "center": [0, -3.5], "fades": true },
+    "warehouse": { "size": [10, 7.5, 7], "center": [0, -3.5], "fades": true },
+    "clock_tower": { "size": [3.9, 15, 3.9], "fades": true },
+    "lighthouse": { "size": [3.6, 10, 3.6], "fades": true },
+    "harbor_crane": { "size": [5.4, 9, 5.2], "fades": true },
+    "metro_station": { "size": [3.7, 3, 0.5], "center": [0, -0.85], "fades": true },
+    "gazebo": { "size": [4.2, 4, 0.3], "center": [0, -1.9], "fades": true },
+    "fountain": { "size": [4.4, 2.4, 4.4] },
+    "pixel_sculpture": { "size": [1.3, 1.4, 0.8] },
+    "duck_statue": { "size": [0.8, 1.2, 0.8] },
+    "news_kiosk": { "size": [2.9, 3.4, 2.2], "fades": true },
+    "food_truck": { "size": [5, 3.2, 2.1], "fades": true },
+    "market_stall": { "size": [2.6, 2.4, 1.5], "fades": true },
+    "playground": { "size": [2.4, 2.6, 1.2], "center": [-1.2, 0] },
+    "basketball_hoop": { "size": [0.5, 3, 0.5], "center": [0, -0.6] },
+    "cargo_container": { "size": [5.1, 2.4, 2.2], "fades": true },
+    "life_guard_tower": { "size": [2.2, 3.6, 2.2], "fades": true },
+    "street_lamp": { "size": [0.3, 3, 0.3] },
+    "street_tree": { "size": [0.5, 3, 0.5], "fades": true },
+    "park_tree": { "size": [0.5, 3.4, 0.5], "fades": true },
+    "pine_tree": { "size": [0.5, 4, 0.5], "fades": true },
+    "palm_tree": { "size": [0.4, 4, 0.4] },
+    "traffic_light": { "size": [0.3, 3, 0.3] },
+    "sign_post": { "size": [0.3, 3, 0.3] },
+    "park_bench": { "size": [1.8, 0.9, 0.6] },
+    "cafe_parasol_table": { "size": [1.3, 1, 1.2] },
+    "picnic_table": { "size": [1.8, 0.8, 1.7] },
+    "snack_table": { "size": [1.6, 1, 0.7] },
+    "ping_pong_table": { "size": [2.6, 0.9, 1.5] },
+    "fire_hydrant": { "size": [0.4, 0.7, 0.4] },
+    "mail_box": { "size": [0.6, 1.3, 0.5] },
+    "trash_bin": { "size": [0.6, 1, 0.6] },
+    "recycling_bins": { "size": [0.9, 0.9, 0.6] },
+    "snack_machine": { "size": [0.9, 1.9, 0.8] },
+    "bike_rack": { "size": [2.2, 1, 1.5] },
+    "flower_bed": { "size": [2.4, 0.6, 0.9] },
+    "hedge": { "size": [2, 1, 0.6] },
+    "rock_cluster": { "size": [1.3, 0.6, 1] },
+    "rail": { "size": [2, 1.1, 0.2] },
+    "beach_umbrella": { "size": [0.3, 2, 0.3] },
+    "pallet_stack": { "size": [1.1, 0.9, 1.1] },
+    "bollard": { "size": [0.5, 0.6, 0.5] },
+    "rope_post": { "size": [0.3, 1, 0.3] },
+    "car_amber": { "size": [3.7, 1.4, 1.7] }, "car_coral": { "size": [3.7, 1.4, 1.7] }, "car_cyan": { "size": [3.7, 1.4, 1.7] },
+    "car_mint": { "size": [3.7, 1.4, 1.7] }, "car_violet": { "size": [3.7, 1.4, 1.7] }, "car_white": { "size": [3.7, 1.4, 1.7] }
+  },
+
+  "buildings": [
+    {
+      "building_key": "byte_and_brew", "model": "byte_and_brew", "at": [-28, -6, 90],
+      "sign": { "text": "BYTE & BREW", "color": "#FBBF24", "pixel_size": 0.0062 }, "picture": { "art": "brands/byte_and_brew", "x": -2.55 },
+      "door": { "type": "door", "payload": "interior_byte_and_brew/from_street", "prompt": "Enter Byte & Brew", "spawn": "from_byte_and_brew" }
+    },
+    {
+      "building_key": "loopback_lofts", "model": "apartment_block", "at": [-28, 2.9, 90],
+      "sign": { "text": "LOOPBACK LOFTS", "color": "#FDE68A", "pixel_size": 0.0052 },
+      "door": { "type": "door", "payload": "interior_apartment/from_street", "prompt": "Enter your apartment", "spawn": "from_apartment" }
+    },
+    {
+      "building_key": "techware", "model": "techware_store", "at": [-32.2, 14.4, 0],
+      "sign": { "text": "TECHWARE", "color": "#38BDF8", "pixel_size": 0.0068 }, "picture": { "art": "brands/techware", "x": -2.55 },
+      "door": { "type": "door", "payload": "interior_techware/from_street", "prompt": "Enter Techware", "spawn": "from_techware" }
+    },
+    {
+      "building_key": "university", "model": "university", "at": [-43, 10, 0],
+      "sign": { "text": "SILICON ROW UNIVERSITY", "color": "#E2E8F0", "pixel_size": 0.0043 },
+      "door": { "type": "notice", "payload": "university", "prompt": "University Campus", "spawn": "from_university" }
+    },
+    {
+      "building_key": "byte_incubator", "model": "byte_incubator", "at": [-53.5, 14.4, 0],
+      "sign": { "text": "BYTE INCUBATOR", "color": "#5EEAD4", "pixel_size": 0.0055, "building_id": "bldg_starter_loft" },
+      "door": { "type": "building", "payload": "bldg_starter_loft", "prompt": "Enter Byte Incubator Annex", "spawn": "from_bldg_starter_loft" }
+    },
+    {
+      "building_key": "silicon_tower", "model": "silicon_tower", "at": [-37, -27, 0],
+      "sign": { "text": "SILICON TOWER", "color": "#7DD3FC", "pixel_size": 0.0062, "building_id": "bldg_silicon_tower" },
+      "door": { "type": "building", "payload": "bldg_silicon_tower", "prompt": "Enter Silicon Tower", "spawn": "from_bldg_silicon_tower" }
+    },
+    {
+      "building_key": "pivot_partners", "model": "office_block_slate", "at": [-52, -24, 0],
+      "sign": { "text": "PIVOT & PARTNERS", "color": "#E2E8F0", "pixel_size": 0.0056 },
+      "door": { "type": "notice", "payload": "pivot_partners", "prompt": "Read the note on the door" }
+    },
+    {
+      "building_key": "donut_shop", "model": "corner_shop_violet", "at": [-28, -39, 90],
+      "sign": { "text": "DEBUG & DONUTS", "color": "#FDE68A", "pixel_size": 0.0052 },
+      "door": { "type": "notice", "payload": "donut_shop", "prompt": "Look at the donuts" }
+    },
+
+    { "building_key": "townhouse_a", "model": "townhouse_coral", "at": [-13.5, -36, 0] },
+    { "building_key": "townhouse_b", "model": "townhouse_sand", "at": [-7.4, -36, 0] },
+    {
+      "building_key": "townhouse_c", "model": "townhouse_mint", "at": [-1.3, -36, 0],
+      "door": { "type": "notice", "payload": "townhouse", "prompt": "Ring the bell" }
+    },
+    { "building_key": "townhouse_d", "model": "townhouse_sky", "at": [4.8, -36, 0] },
+    {
+      "building_key": "bakery", "model": "corner_shop_amber", "at": [12.5, -36, 0],
+      "sign": { "text": "THE RISING EDGE", "color": "#FDE68A", "pixel_size": 0.0052 },
+      "door": { "type": "notice", "payload": "bakery", "prompt": "Smell the bread" }
+    },
+
+    {
+      "building_key": "apex_monolith", "model": "financial_tower", "at": [42, -30, 0],
+      "sign": { "text": "APEX MONOLITH", "color": "#A7F3D0", "pixel_size": 0.0062, "building_id": "bldg_apex_monolith" },
+      "door": { "type": "building", "payload": "bldg_apex_monolith", "prompt": "Enter Apex Monolith", "spawn": "from_bldg_apex_monolith" }
+    },
+    {
+      "building_key": "ledger_tower", "model": "ledger_tower", "at": [31.9, -30, 0],
+      "sign": { "text": "LEDGER TOWER", "color": "#FDE68A", "pixel_size": 0.0062 }, "picture": { "art": "brands/interior_bank", "x": -3.1 },
+      "door": { "type": "door", "payload": "interior_bank/from_street", "prompt": "Enter Ledger Tower", "spawn": "from_bank" }
+    },
+    {
+      "building_key": "synergy_sons", "model": "office_block_sand", "at": [52.1, -30, 0],
+      "sign": { "text": "SYNERGY & SONS", "color": "#FDE68A", "pixel_size": 0.0058 },
+      "door": { "type": "notice", "payload": "synergy_sons", "prompt": "Read the job ad" }
+    },
+    {
+      "building_key": "legacy_systems", "model": "office_block_teal", "at": [52, 14.4, 0],
+      "sign": { "text": "LEGACY SYSTEMS", "color": "#E2E8F0", "pixel_size": 0.006 }
+    },
+    {
+      "building_key": "middle_managers", "model": "office_block_slate", "at": [37.5, 14.4, 0],
+      "sign": { "text": "MIDDLE MANAGERS", "color": "#E2E8F0", "pixel_size": 0.0056 }
+    },
+
+    {
+      "building_key": "creative_studios", "model": "creative_studios", "at": [-52, 42, 0],
+      "sign": { "text": "CREATIVE STUDIOS", "color": "#F0ABFC", "pixel_size": 0.0055, "building_id": "bldg_creative_studios" },
+      "door": { "type": "building", "payload": "bldg_creative_studios", "prompt": "Enter Creative Studios", "spawn": "from_bldg_creative_studios" }
+    },
+    {
+      "building_key": "arcade", "model": "pixel_arcade", "at": [-38.5, 42, 0],
+      "sign": { "text": "PIXEL ARCADE", "color": "#F472B6", "pixel_size": 0.0054 }, "picture": { "art": "furniture/arcade_cabinet", "x": -2.35 },
+      "door": { "type": "notice", "payload": "arcade", "prompt": "Pixel Arcade" }
+    },
+    {
+      "building_key": "surf_shop", "model": "corner_shop_mint", "at": [-27.5, 42, 0],
+      "sign": { "text": "SURF THE WEB", "color": "#A7F3D0", "pixel_size": 0.006 },
+      "door": { "type": "notice", "payload": "surf_shop", "prompt": "Look at the surfboards" }
+    },
+    {
+      "building_key": "pixel_hall", "model": "pixel_hall", "at": [-12, 40, 0],
+      "sign": { "text": "PIXEL HALL", "color": "#FDE047", "pixel_size": 0.0075 },
+      "door": { "type": "door", "payload": "interior_awards_hall/from_street", "prompt": "Enter Pixel Hall", "spawn": "from_awards_hall" }
+    },
+    {
+      "building_key": "ice_cream", "model": "corner_shop_coral", "at": [-0.5, 42, 0],
+      "sign": { "text": "COLD STORAGE ICE CREAM", "color": "#FECDD3", "pixel_size": 0.0036 },
+      "door": { "type": "notice", "payload": "ice_cream", "prompt": "Order an ice cream" }
+    },
+    { "building_key": "townhouse_e", "model": "townhouse_coral", "at": [8.5, 42, 0] },
+
+    {
+      "building_key": "grid_datacenter", "model": "grid_datacenter", "at": [34, 41, 0],
+      "sign": { "text": "POWERGRID DATACENTER", "color": "#FDBA74", "pixel_size": 0.0046, "building_id": "bldg_grid_datacenter" },
+      "door": { "type": "building", "payload": "bldg_grid_datacenter", "prompt": "Enter PowerGrid Datacenter", "spawn": "from_bldg_grid_datacenter" }
+    },
+    {
+      "building_key": "warehouse_a", "model": "warehouse_steel", "at": [47.5, 40, 0],
+      "sign": { "text": "BOXES & REGRETS", "color": "#FDE68A", "pixel_size": 0.0052, "position": [-1.6, 4.85, 0.35] }
+    },
+    {
+      "building_key": "warehouse_b", "model": "warehouse_rust", "at": [59.5, 40, 0],
+      "sign": { "text": "LAST MILE, FIRST EXCUSE", "color": "#F8FAFC", "pixel_size": 0.0036, "position": [-1.6, 4.85, 0.35] }
+    },
+
+    { "building_key": "north_1", "model": "office_block_teal", "at": [-63, -58.6, 0] },
+    { "building_key": "north_2", "model": "townhouse_sky", "at": [-54.5, -58.6, 0] },
+    { "building_key": "north_3", "model": "townhouse_mint", "at": [-48, -58.6, 0] },
+    { "building_key": "north_4", "model": "office_block_sand", "at": [-39, -58.6, 0] },
+    { "building_key": "north_5", "model": "corner_shop_amber", "at": [-29.5, -58.6, 0], "sign": { "text": "LOOP LAUNDRY", "color": "#BAE6FD", "pixel_size": 0.0058 } },
+    { "building_key": "north_6", "model": "townhouse_coral", "at": [-18, -58.6, 0] },
+    { "building_key": "north_7", "model": "townhouse_sand", "at": [-11.7, -58.6, 0] },
+    { "building_key": "north_8", "model": "townhouse_sky", "at": [-5.4, -58.6, 0] },
+    { "building_key": "north_9", "model": "corner_shop_mint", "at": [3, -58.6, 0], "sign": { "text": "INFINITE SCROLL BOOKS", "color": "#A7F3D0", "pixel_size": 0.0038 } },
+    { "building_key": "north_10", "model": "townhouse_mint", "at": [13, -58.6, 0] },
+    { "building_key": "north_11", "model": "office_block_slate", "at": [23, -58.6, 0] },
+    { "building_key": "north_12", "model": "office_block_teal", "at": [34.5, -58.6, 0], "sign": { "text": "QUARTERLY CHEESE", "color": "#FDE68A", "pixel_size": 0.0054 } },
+    { "building_key": "north_13", "model": "corner_shop_coral", "at": [44.5, -58.6, 0], "sign": { "text": "SUIT YOURSELF", "color": "#FECDD3", "pixel_size": 0.0056 } },
+    { "building_key": "north_14", "model": "office_block_sand", "at": [55.5, -58.6, 0] },
+    { "building_key": "north_15", "model": "townhouse_coral", "at": [65.5, -58.6, 0] },
+    { "building_key": "west_1", "model": "townhouse_sand", "at": [-70.1, -44, 90] },
+    { "building_key": "west_2", "model": "townhouse_coral", "at": [-70.1, -37.6, 90] },
+    { "building_key": "west_3", "model": "corner_shop_violet", "at": [-70.1, -28, 90], "sign": { "text": "CACHE & CARRY", "color": "#DDD6FE", "pixel_size": 0.0056 } },
+    { "building_key": "west_4", "model": "office_block_teal", "at": [-70.1, -16, 90] },
+    { "building_key": "west_5", "model": "townhouse_sky", "at": [-70.1, -5.5, 90] },
+    { "building_key": "west_6", "model": "townhouse_mint", "at": [-70.1, 0.9, 90] },
+    { "building_key": "west_7", "model": "office_block_slate", "at": [-70.1, 12, 90] },
+    { "building_key": "west_8", "model": "townhouse_coral", "at": [-70.1, 24, 90] },
+    { "building_key": "west_9", "model": "corner_shop_amber", "at": [-70.1, 34, 90], "sign": { "text": "PAWN TO KING", "color": "#FDE68A", "pixel_size": 0.0056 } }
+  ],
+
+  "stations": [
+    { "area_id": "silicon_row", "label": "Silicon Row Station", "sign": "SILICON ROW", "at": [-29.7, -24.6, 0] },
+    { "area_id": "apex_financial_core", "label": "Apex Financial Core Station", "sign": "APEX CORE", "at": [30.2, -14.2, 0] },
+    { "area_id": "pixel_quarter", "label": "Pixel Quarter Station", "sign": "PIXEL QUARTER", "at": [-45, 43.4, 0] },
+    { "area_id": "powergrid_park", "label": "PowerGrid Park Station", "sign": "POWERGRID", "at": [22.5, 43, 0] }
+  ],
+
+  "npc_spots": [
+    { "spot_id": "bench", "at": [5.6, 7.2] },
+    { "spot_id": "tower_plaza", "at": [38.6, -24.5] },
+    { "spot_id": "lamp", "at": [-26, 9] }
+  ],
+
+  "verges": {
+    "rects": [[-60, -48, -24, -20], [-60, -14, -24, 18], [-18, -48, 18, -20], [-18, -14, 18, 18], [24, -48, 60, 18]],
+    "models": ["street_lamp", "street_tree"], "inset": 0.8, "spacing": 5.6, "corner_gap": 5.0
+  },
+  "rows": [
+    { "models": ["street_lamp", "street_tree"], "from": [-56, -54.8], "to": [58, -54.8], "count": 20, "yaw": 0 },
+    { "models": ["street_tree", "street_lamp"], "from": [-66.8, -44], "to": [-66.8, 14], "count": 11, "yaw": 90 },
+    { "models": ["street_lamp", "palm_tree"], "from": [67, -46], "to": [67, 12], "count": 11, "yaw": 270 },
+    { "models": ["street_lamp", "street_tree"], "from": [-50, 24.8], "to": [8, 24.8], "count": 11, "yaw": 180 },
+    { "models": ["street_lamp"], "from": [32, 24.8], "to": [52, 24.8], "count": 3, "yaw": 180 },
+    { "models": ["rail"], "from": [73.4, -57], "to": [73.4, 39], "count": 49, "yaw": 90 },
+    { "models": ["rail"], "from": [-22, 63], "to": [-22, 73], "count": 6, "yaw": 90 },
+    { "models": ["rail"], "from": [-18, 63], "to": [-18, 73], "count": 6, "yaw": 90 },
+    { "models": ["street_lamp", "palm_tree"], "from": [-64, 53.2], "to": [-25, 53.2], "count": 8, "yaw": 180 },
+    { "models": ["palm_tree", "street_lamp"], "from": [-15, 53.2], "to": [14, 53.2], "count": 6, "yaw": 180 },
+    { "models": ["bollard"], "from": [30, 53.2], "to": [72, 53.2], "count": 8, "yaw": 0 },
+    { "models": ["rail"], "from": [19.2, 52.9], "to": [27.2, 52.9], "count": 5, "yaw": 0 },
+    { "models": ["pine_tree", "park_tree"], "from": [-80, -72], "to": [72, -72], "count": 27, "yaw": 0 },
+    { "models": ["park_tree", "pine_tree"], "from": [-76, -78], "to": [70, -78], "count": 22, "yaw": 40 },
+    { "models": ["pine_tree", "park_tree"], "from": [-84, -60], "to": [-84, 50], "count": 20, "yaw": 0 },
+    { "models": ["park_tree", "pine_tree"], "from": [-90, -56], "to": [-90, 46], "count": 16, "yaw": 70 },
+    { "models": ["hedge"], "from": [-56, -34.6], "to": [-47, -34.6], "count": 5, "yaw": 0 },
+    { "models": ["flower_bed"], "from": [-12, -45.5], "to": [12, -45.5], "count": 7, "yaw": 0 },
+    { "models": ["park_tree"], "from": [-9, -45.5], "to": [9, -45.5], "count": 4, "yaw": 20 }
+  ],
+
+  "props": [
+    { "model": "duck_statue", "at": [[-43, 13, 0, 1.5]], "interaction": { "type": "notice", "payload": "university_duck", "prompt": "Ask the duck", "radius": 1.8 } },
+    { "model": "flower_bed", "at": [[-45.9, 12.4, 90], [-40.1, 12.4, 90], [-41, -22.4], [-33.4, -22.4], [-46.2, 36.6, 90], [5, 4.9, 90], [36, -16, 0], [48, -16, 0], [37, -24, 0], [47, -24, 0], [4.2, 44.2], [-31.5, 44.2, 0]] },
+    { "model": "basketball_hoop", "at": [[-52.4, -9.2, 0], [-52.4, 0.2, 180]], "interaction": { "type": "notice", "payload": "basketball", "prompt": "Take a shot", "radius": 2.0 } },
+    { "model": "picnic_table", "at": [[-44.5, -6, 10], [-40, -2.5, 100], [-39.5, -8, 20], [6, 12.5, 15], [11.5, 10.5, 80], [32, -7.5, 5], [51, 2, 95]] },
+    { "model": "park_tree", "at": [[-46.5, -2.5], [-42, 1, 50], [-37.5, -5.4, 100], [-46.8, -9.4, 20], [-56.2, 6.6, 70], [-49.2, 5.6, 10], [-45, -26, 30], [-44.6, -31.5, 120],
+      [-13.5, -9.5, 10], [-5, -9.5, 60], [4.5, -9.8, 110], [13.6, -9.6, 30], [-13.6, -2, 80], [-5.6, -5, 15], [13.5, 6.5, 40], [4.6, 9.2, 95], [8.6, 13.6, 20], [-4, 8.6, 70], [-4.2, 13.6, 33], [-13.9, 13.8, 120], [13.8, 13.4, 55],
+      [30, -8.6, 20], [36.6, -7.8, 70], [48, -8.2, 110], [54.5, -8.8, 15], [30, 3.2, 45], [38, 3.4, 85], [46, 3.2, 5], [54.6, 3, 60], [30.5, -42, 5], [42, -41.5, 60], [53.6, -42.5, 100],
+      [-53, 31, 10], [-41, 30.5, 60], [-31, 31.5, 110], [-19, 30.8, 30], [28.6, 30.6, 5], [38.6, 30.4, 60]] },
+    { "model": "pine_tree", "at": [[-9.4, -10.2], [0.5, -9.4, 0, 0.9], [14.2, -2.2, 40], [-14.2, 6.4, 20, 0.9], [36, -42.4, 10], [47.6, -42.8, 50], [33.8, -6.2, 0, 0.8], [50.6, -5.8, 20, 0.8], [-47, 31, 10, 0.9], [-25, 30.6, 50, 0.9], [33.6, 31, 0, 0.9]] },
+    { "model": "park_bench", "at": [[-40, -22.2, 0], [-34.2, -22.2, 0], [-5.6, 5.8, 50], [5.6, 5.8, -50], [-5.6, -1.8, 130], [5.6, -1.8, 230], [-16.2, -2, 90], [16.2, 6, 270], [42, -7.4, 0], [39, -0.2, 130], [45, -0.2, 230], [36, -26.6, 0], [48, -26.6, 0],
+      [-8, -23.9, 180], [8, -23.9, 180], [-56, 52.4, 0], [-44.5, 52.4, 0], [-30, 52.4, 0], [-0.5, 52.4, 0], [70.6, -40, 90], [70.6, -24, 90], [70.6, -6, 90], [70.6, 10, 90], [-41, -10.8, 180]],
+      "interaction": { "type": "relax", "payload": "", "prompt": "Sit down for a while", "radius": 1.3, "use_at": [0, 0.75] } },
+    { "model": "cafe_parasol_table", "at": [[-25.6, -9.2, 0], [-25.6, -2.8, 0], [4, -33.2, 0], [8.6, -32.6, 40], [13, -32.4, 10], [-27, 47, 0], [0.5, 45.8, 30], [4, 47.2, 70]] },
+    { "model": "bike_rack", "at": [[-47.6, 14.5, 0], [-46.6, -25.4, 90], [-12.6, 14.2, 0], [34.2, -27, 0], [-61, 43.4, 0]] },
+    { "model": "fire_hydrant", "at": [[-24.9, -32], [-24.9, 11.6], [-17.1, -30], [17.1, 4], [24.9, -34], [59.1, -10], [-36, 25], [40, 25]] },
+    { "model": "mail_box", "at": [[-27.6, -33.6, 90], [-27.6, 7.1, 90], [-17, -34, 270], [25.4, -27, 270], [14.6, 43.6, 0], [26.6, 40.4, 0]] },
+    { "model": "trash_bin", "at": [[-25, -12.2], [-25, 5.4], [-42.6, -22.2], [-16.8, 8.2], [4, -25], [-10.6, -25], [16.8, -6], [40, -27], [44, -12.8], [-39.6, 52.4], [-27.6, 52.4], [7.6, 52.4], [70.6, -32], [70.6, 2], [26.4, 34]] },
+    { "model": "recycling_bins", "at": [[-47.4, -33.6], [-57, 32.4, 90], [42.2, 31, 0]] },
+    { "model": "snack_machine", "at": [[-46.6, -9.9, 0], [-33.9, 41, 0], [39.8, 40.4, 0]] },
+    { "model": "car_mint", "at": [[-54.5, -43, 90], [-43.5, -38, 90]] },
+    { "model": "car_white", "at": [[-51.5, -43, 270], [-49, -38, 270]] },
+    { "model": "car_coral", "at": [[-45.5, -43, 90]] },
+    { "model": "car_violet", "at": [[-40, -43, 90], [-54.8, -38, 90]] },
+
+    { "model": "clock_tower", "at": [[-1, -29.4, 0]], "interaction": { "type": "notice", "payload": "clock_tower", "prompt": "Look at the clock", "radius": 3.6 } },
+    { "model": "market_stall_red", "at": [[-12.6, -30, 90], [6.6, -27.2, 0]] },
+    { "model": "market_stall_green", "at": [[-12.6, -26.6, 90], [9.8, -27.2, 0]], "interaction": { "type": "notice", "payload": "market", "prompt": "Browse the market", "radius": 1.8 } },
+    { "model": "market_stall_blue", "at": [[-8, -31.4, 0], [13, -27.2, 0]] },
+    { "model": "food_truck_coral", "at": [[-53, 4.2, 0], [6, 50.6, 180]] },
+    { "model": "food_truck_teal", "at": [[54, -14.4, 180], [-7.4, -27.4, 0]], "interaction": { "type": "notice", "payload": "food_truck", "prompt": "Read the menu", "radius": 2.6 } },
+    { "model": "news_kiosk", "at": [[12.6, -24.4, 0], [27.2, -20, 0]], "interaction": { "type": "notice", "payload": "news_kiosk", "prompt": "Read the headlines", "radius": 2.2 } },
+
+    { "model": "fountain", "at": [[0, 2, 0]], "interaction": { "type": "notice", "payload": "fountain", "prompt": "Throw in a coin", "radius": 3.6 } },
+    { "model": "gazebo", "at": [[-10, -6.5, 0]] },
+    { "model": "playground", "at": [[-10.8, 10.5, 0]] },
+    { "model": "pond_duck", "y": -0.02, "at": [[7.6, -6.4, 40], [9.6, -5, 160], [10.9, -6.9, 250], [8.8, -7.6, 300]] },
+    { "model": "reeds", "at": [[5.2, -7.6], [12.6, -7.4, 60], [6.4, -3.6, 130], [12.4, -4, 200]] },
+    { "model": "rock_cluster", "at": [[4.8, -4.8], [13.2, -5.8, 90], [9, -2.4, 30], [20.6, 50.4, 0], [-66, 58, 40], [12.8, 58.6, 120]] },
+    { "model": "hedge", "at": [[-3, -12.2], [-6, -12.2], [-9, -12.2], [3, -12.2], [6, -12.2], [9, -12.2], [12, -12.2], [-3, 16.4], [-6, 16.4], [3, 16.4], [6, 16.4], [9, 16.4],
+      [-14.6, -8, 90], [-14.6, 12.2, 90], [14.6, -8, 90], [14.6, 10.2, 90], [38, -11, 0], [35, -11, 0], [46, -11, 0], [49, -11, 0]] },
+    { "model": "ping_pong_table", "at": [[-4.4, 11.2, 90]] },
+
+    { "model": "pixel_sculpture", "at": [[42, -20, 0, 2.6]], "interaction": { "type": "notice", "payload": "sculpture", "prompt": "Interpret the art", "radius": 2.6 } },
+    { "model": "duck_statue", "at": [[42, -2.5, 0, 2.2]] },
+    { "model": "snack_table", "at": [[50.6, -17.4, 0], [56, -18, 90]] },
+
+    { "model": "rope_post", "at": [[-13.35, 41], [-13.35, 42.5], [-13.35, 44], [-10.65, 41], [-10.65, 42.5], [-10.65, 44]] },
+    { "model": "velvet_rope", "at": [[-13.35, 41.75], [-13.35, 43.25], [-10.65, 41.75], [-10.65, 43.25]] },
+    { "model": "beach_umbrella_coral", "at": [[-60, 57, 10], [-34, 58, 340], [4, 57.4, 20]] },
+    { "model": "beach_umbrella_blue", "at": [[-53, 58.6, 350], [-28.6, 56.6, 15], [-4.6, 58.8, 0]] },
+    { "model": "beach_umbrella_yellow", "at": [[-47, 56.8, 0], [-40, 59, 20], [10, 59.2, 340]] },
+    { "model": "life_guard_tower", "at": [[-10.6, 58, 0]], "interaction": { "type": "notice", "payload": "life_guard", "prompt": "Read the beach rules", "radius": 3.4 } },
+    { "model": "palm_tree", "at": [[-64, 55.6, 40], [-50, 55.4, 120], [-37, 55.8, 200], [-25, 55.4, 80], [-14, 55.6, 10], [0, 55.4, 150], [8, 55.8, 60]] },
+    { "model": "lighthouse", "at": [[-20, 71.6, 0]], "interaction": { "type": "notice", "payload": "lighthouse", "prompt": "Look at the lighthouse", "radius": 3.2 } },
+
+    { "model": "cargo_container_orange", "at": [[46, 49.4, 0], [56.6, 49.4, 0]] },
+    { "model": "cargo_container_blue", "at": [[46, 51.8, 0], [57, 31, 0]] },
+    { "model": "cargo_container_green", "at": [[51.3, 51.8, 0], [51, 28.6, 0]] },
+    { "model": "cargo_container_red", "at": [[56.6, 51.8, 0], [62.4, 28.6, 0]] },
+    { "model": "cargo_container_red", "y": 2.36, "at": [[47, 51.8, 0]] },
+    { "model": "cargo_container_orange", "y": 2.36, "at": [[55.4, 51.6, 4]] },
+    { "model": "cargo_container_blue", "y": 2.36, "at": [[51.2, 28.6, 0]] },
+    { "model": "harbor_crane", "at": [[65.2, 50.3, 0]] },
+    { "model": "pallet_stack", "at": [[40.6, 42.6, 10], [41.4, 48.6, 40], [53.6, 41.6, 80], [60.8, 50.6, 20], [66.4, 38.4, 5], [67, 30, 60]] },
+    { "model": "sign_post", "at": [[-25.2, -21.2], [-16.6, 14.8], [25.2, 14.6], [-16, 44.2]] },
+    { "model": "traffic_light", "at": [[-24.6, -13.2, 180], [-17.4, -20.8, 0], [17.4, -13.2, 180], [24.6, -20.8, 0]] },
+
+    { "model": "cargo_ship", "y": -0.5, "at": [[57, 59.6, 0]] },
+    { "model": "sail_boat", "y": -0.42, "at": [[78, -38, 100], [77.6, -18, 80], [78.4, 4, 95], [78, 26, 265], [-34, 72, 20], [-52, 78, 200], [2, 74, 170], [12, 86, 10]] }
+  ],
+
+  "sign_boards": [
+    { "at": [-25.2, -21.2], "boards": [{ "text": "Old Town", "yaw": 0 }, { "text": "Campus", "yaw": 270 }] },
+    { "at": [-16.6, 14.8], "boards": [{ "text": "Kernel Park", "yaw": 0 }, { "text": "Beach", "yaw": 270 }] },
+    { "at": [25.2, 14.6], "boards": [{ "text": "Harbor", "yaw": 0 }, { "text": "Big Money", "yaw": 270 }] },
+    { "at": [-16, 44.2], "boards": [{ "text": "Lighthouse", "yaw": 0 }, { "text": "Pixel Hall", "yaw": 270 }] }
+  ],
+
+  "lamp": { "models": ["street_lamp"], "offset": [0, 3.0, 0.5], "color": "#FFD28A", "energy": 2.6, "range": 6.5 },
+  "extra_lights": [
+    { "at": [-20, 8.42, 71.6], "color": "#FEF3C7", "energy": 6.0, "range": 16.0 },
+    { "at": [-1, 6.0, -25.5], "color": "#FFE2B0", "energy": 3.0, "range": 10.0 },
+    { "at": [0, 3.2, 2], "color": "#BAE6FD", "energy": 2.6, "range": 8.0 },
+    { "at": [-10, 2.4, -6.5], "color": "#FFD28A", "energy": 2.2, "range": 5.0 },
+    { "at": [42, 4.0, -22], "color": "#A7F3D0", "energy": 2.6, "range": 9.0 },
+    { "at": [-12, 3.6, 42.5], "color": "#FDE68A", "energy": 2.6, "range": 8.0 },
+    { "at": [-38.5, 3.4, 43.6], "color": "#F472B6", "energy": 2.6, "range": 7.0 },
+    { "at": [52, 5.0, 45], "color": "#FFD28A", "energy": 3.0, "range": 13.0 },
+    { "at": [64, 6.0, 44], "color": "#FFD28A", "energy": 3.0, "range": 13.0 }
+  ],
+
+  "traffic": {
+    "speed": 5.5, "acceleration": 5.0, "braking": 14.0, "gap": 3.2, "look_ahead": 4.2, "lane_half_width": 1.25, "car_length": 3.7,
+    "models": ["car_coral", "car_white", "car_cyan", "car_amber", "car_violet", "car_mint"],
+    "share_by_hour": [0.25, 0.2, 0.2, 0.2, 0.3, 0.5, 0.8, 1.0, 1.0, 1.0, 0.8, 0.8, 1.0, 0.9, 0.8, 0.8, 0.9, 1.0, 1.0, 1.0, 0.8, 0.6, 0.5, 0.35],
+    "loops": [
+      { "rect": [-61.5, -49.5, -22.5, -18.5], "radius": 1.5, "is_clockwise": true, "cars": 4 },
+      { "rect": [-61.5, -15.5, -22.5, 19.5], "radius": 1.5, "is_clockwise": true, "cars": 4 },
+      { "rect": [-19.5, -49.5, 19.5, -18.5], "radius": 1.5, "is_clockwise": true, "cars": 4 },
+      { "rect": [-19.5, -15.5, 19.5, 19.5], "radius": 1.5, "is_clockwise": true, "cars": 4 },
+      { "rect": [22.5, -49.5, 61.5, 19.5], "radius": 1.5, "is_clockwise": true, "cars": 6 },
+      { "rect": [-64.5, -52.5, 64.5, 22.5], "radius": 4.0, "is_clockwise": false, "cars": 10 }
+    ]
+  },
+
+  "crowd": {
+    "walk_speed": 1.35, "speed_spread": 0.35, "side_spread": 0.45,
+    "share_by_hour": [0.1, 0.05, 0.05, 0.05, 0.1, 0.25, 0.5, 0.8, 1.0, 0.9, 0.8, 0.9, 1.0, 1.0, 0.9, 0.9, 1.0, 1.0, 1.0, 0.9, 0.7, 0.5, 0.35, 0.2],
+    "looks": [
+      { "skin_tone": "skin_brown", "hair_style": "hair_curly", "hair_color": "hair_black", "top": "top_cyan_tee", "bottom": "bottom_denim", "prop": "prop_phone" },
+      { "skin_tone": "skin_light", "hair_style": "hair_bun", "hair_color": "hair_copper", "top": "top_emerald_polo", "bottom": "bottom_charcoal" },
+      { "skin_tone": "skin_deep", "hair_style": "hair_buzz", "hair_color": "hair_black", "glasses": "glasses_round", "top": "top_coral_sweater", "bottom": "bottom_khaki" },
+      { "skin_tone": "skin_warm", "hair_style": "hair_long", "hair_color": "hair_dark_brown", "top": "top_slate_hoodie", "bottom": "bottom_denim", "prop": "prop_coffee_mug" },
+      { "skin_tone": "skin_light", "hair_style": "hair_short", "hair_color": "hair_silver", "glasses": "glasses_square", "top": "top_coral_sweater", "bottom": "bottom_charcoal" },
+      { "skin_tone": "skin_deep", "hair_style": "hair_long", "hair_color": "hair_black", "top": "top_emerald_polo", "bottom": "bottom_khaki", "shoes": "shoes_black" },
+      { "skin_tone": "skin_warm", "hair_style": "hair_none", "glasses": "glasses_round", "top": "top_cyan_tee", "bottom": "bottom_charcoal", "shoes": "shoes_white" },
+      { "skin_tone": "skin_light", "hair_style": "hair_curly", "hair_color": "hair_dark_brown", "top": "top_slate_hoodie", "bottom": "bottom_khaki", "shoes": "shoes_white" }
+    ],
+    "routes": [
+      { "people": 7, "is_loop": true, "points": [[-58, -22], [16, -22], [16, -46], [-58, -46]] },
+      { "people": 7, "is_loop": true, "points": [[-58, -12], [16, -12], [16, 16], [-58, 16]] },
+      { "people": 6, "is_loop": true, "points": [[-58, -46], [-26.9, -46], [-26.9, 16], [-58, 16]] },
+      { "people": 5, "is_loop": true, "points": [[-16, -22], [-16, 16], [16, 16], [16, -22]] },
+      { "people": 7, "is_loop": true, "points": [[16, -46], [58, -46], [58, 16], [16, 16]] },
+      { "people": 6, "is_loop": true, "points": [[-58, 16], [-58, 48.6], [13.6, 48.6], [13.6, 34], [16, 34], [16, 16]] },
+      { "people": 5, "is_loop": true, "points": [[26, 16], [26, 47.4], [69.4, 47.4], [69.4, -22], [58, -22], [58, 16]] },
+      { "people": 6, "is_loop": false, "points": [[69, -56.4], [-68, -56.4], [-68, 26.4], [14, 26.4]] },
+      { "people": 4, "is_loop": false, "points": [[-60, 50.6], [-20, 50.6], [-20, 68]] },
+      { "people": 4, "is_loop": false, "points": [[-11, -25], [2.4, -25], [2.4, -33.2], [-10, -33.8]] },
+      { "people": 4, "is_loop": false, "points": [[-0.9, 17], [-0.9, 7.6], [-5.2, 3.6], [-16, 2.6]] },
+      { "people": 4, "is_loop": false, "points": [[0.9, -13], [0.9, -3.8], [5.4, 0.6], [16.6, 1.4]] },
+      { "people": 4, "is_loop": false, "points": [[33, -23], [39, -16], [46, -21.5], [57.4, -21.5], [57.4, -12.8]] }
+    ],
+    "standing": [
+      {
+        "animation": "talk", "appearance": { "skin_tone": "skin_warm", "hair_style": "hair_curly", "hair_color": "hair_copper", "top": "top_cyan_tee", "bottom": "bottom_khaki" },
+        "at": [[6.6, -25.6], [-36.6, -21.4], [3.4, 6.2], [49.4, -16.2], [-30.6, 46.4], [-11.4, -28.4], [53.4, -16.2]]
+      },
+      {
+        "animation": "coffee", "appearance": { "skin_tone": "skin_brown", "hair_style": "hair_short", "hair_color": "hair_black", "glasses": "glasses_round", "top": "top_slate_hoodie", "bottom": "bottom_denim", "prop": "prop_coffee_mug" },
+        "at": [[-35.4, -21.2], [10.8, -33.6], [-24.9, -7.6], [50.8, -15.8], [-20.4, 66], [2, 45.4]]
+      },
+      {
+        "animation": "idle", "appearance": { "skin_tone": "skin_light", "hair_style": "hair_bun", "hair_color": "hair_dark_brown", "top": "top_emerald_polo", "bottom": "bottom_charcoal" },
+        "at": [[7.8, -25.4], [4.4, 5.4], [-50.6, -5.8], [-29.4, 46.8], [-10.6, -27.2], [42.4, 43.4], [5.4, 47]]
+      }
+    ]
+  },
+
+  "map_view": {
+    "land": "#1E293B", "block": "#334155", "road": "#0F172A", "water": "#0C3B57", "sand": "#8B7B52", "park": "#2F5D46",
+    "building": "#64748B", "marker": "#F43F5E", "station": "#38BDF8"
+  }
+}

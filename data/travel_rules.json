@@ -12,16 +12,12 @@
       "base_minutes": 4, "minutes_per_zone": 6, "from_hour": 0, "to_hour": 24
     }
   ],
-  "stations": [
-    { "location_id": "district_street", "spawn_point_id": "from_metro", "label": "Silicon Row Station" },
-    { "location_id": "district_pixel_quarter", "spawn_point_id": "from_metro", "label": "Pixel Quarter Station" }
-  ],
   "places": [
-    { "location_id": "interior_apartment", "spawn_point_id": "from_street", "street_id": "district_street" },
-    { "location_id": "interior_byte_and_brew", "spawn_point_id": "from_street", "street_id": "district_street" },
-    { "location_id": "interior_techware", "spawn_point_id": "from_street", "street_id": "district_street" },
-    { "location_id": "interior_bank", "spawn_point_id": "from_street", "street_id": "district_street" },
-    { "location_id": "interior_awards_hall", "spawn_point_id": "from_street", "street_id": "district_pixel_quarter" }
+    { "location_id": "interior_apartment", "spawn_point_id": "from_street", "area_id": "silicon_row" },
+    { "location_id": "interior_byte_and_brew", "spawn_point_id": "from_street", "area_id": "silicon_row" },
+    { "location_id": "interior_techware", "spawn_point_id": "from_street", "area_id": "silicon_row" },
+    { "location_id": "interior_bank", "spawn_point_id": "from_street", "area_id": "apex_financial_core" },
+    { "location_id": "interior_awards_hall", "spawn_point_id": "from_street", "area_id": "pixel_quarter" }
   ],
   "office_location_id": "office_floor",
   "office_spawn_point_id": "from_elevator"

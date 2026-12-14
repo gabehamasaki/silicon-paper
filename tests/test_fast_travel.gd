@@ -29,15 +29,15 @@ func test_every_stop_exists() -> bool:
 
 func test_a_trip_costs_time_and_money() -> bool:
 	_session.founder.personal_cash = 100.0
-	var destination: Dictionary = _session.travel.get_destination("metro", "station/district_pixel_quarter")
+	var destination: Dictionary = _session.travel.get_destination("metro", "station/pixel_quarter")
 	var minutes: int = _session.travel.get_minutes("metro", destination)
 	var cost: float = _session.travel.get_cost("metro", destination)
 	var before: int = GameState.world_clock.hour * 60 + GameState.world_clock.minute
-	check(_session.travel_to("metro", "station/district_pixel_quarter"), "The metro leaves")
+	check(_session.travel_to("metro", "station/pixel_quarter"), "The metro leaves")
 	check_equal(GameState.world_clock.hour * 60 + GameState.world_clock.minute, before + minutes, "The clock moves on")
 	check(is_equal_approx(_session.founder.personal_cash, 100.0 - cost), "The fare is paid")
-	var near: Dictionary = _session.travel.get_destination("cab", "place/interior_bank")
-	var far: Dictionary = _session.travel.get_destination("cab", "place/interior_awards_hall")
+	var near: Dictionary = _session.travel.get_destination("cab", "place/interior_techware")
+	var far: Dictionary = _session.travel.get_destination("cab", "place/interior_bank")
 	check(_session.travel.get_cost("cab", far) > _session.travel.get_cost("cab", near), "Another district costs more")
 	return true
 
@@ -51,7 +51,7 @@ func test_blocked_trips_change_nothing() -> bool:
 	_session.founder.personal_cash = 1000.0
 	_wait_until(3)
 	var cash: float = _session.founder.personal_cash
-	check(not _session.travel_to("metro", "station/district_street"), "The metro sleeps at night")
+	check(not _session.travel_to("metro", "station/silicon_row"), "The metro sleeps at night")
 	check(not _session.travel_to("cab", "place/interior_bank"), "The bank sleeps as well")
 	check_equal(GameState.world_clock.hour, 3, "No time passed")
 	check_equal(_session.founder.personal_cash, cash, "No money was spent")
@@ -86,8 +86,13 @@ func test_the_phone_moves_the_founder() -> bool:
 		check_equal(root.get_place()["location_id"], expected["location_id"], "Arrived at %s" % destination_id)
 		check_equal(root.get_place()["building_id"], expected["building_id"], "In the right building")
 		check_equal(GameSession.current.travel.get_blocker("cab", expected), "You are here.", "The phone knows it")
-	root._travel("metro", "station/district_pixel_quarter")
-	check_equal(root.get_place()["location_id"], "district_pixel_quarter", "The metro arrives as well")
+	root._travel("metro", "station/pixel_quarter")
+	check_equal(root.get_place()["location_id"], "city", "The metro arrives as well")
+	check_equal(GameSession.current.travel.get_current_area(), "pixel_quarter", "In the right part of the city")
+	check_equal(
+		GameSession.current.travel.get_blocker("metro", GameSession.current.travel.get_destination("metro", "station/pixel_quarter")),
+		"You are here.", "And does not go there again"
+	)
 	root.free()
 	return true
 

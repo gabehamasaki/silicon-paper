@@ -2,6 +2,12 @@ class_name CameraController3D
 extends Node3D
 ## Isometric camera rig. This node is the focus point; its Camera3D child looks at it from a distance.
 
+## Read directly, because the input map belongs to the locked project file.
+const TURN_LEFT_KEY: Key = KEY_Q
+const TURN_RIGHT_KEY: Key = KEY_R
+## How far behind the focus point things are still drawn.
+const DEPTH_BEHIND_FOCUS: float = 130.0
+
 enum CameraMode { FOLLOW_PLAYER, BUILD_OVERVIEW, DIALOGUE_FOCUS }
 
 @export var follow_target: Node3D
@@ -27,6 +33,16 @@ var follow_anchor: Vector3 = Vector3.ZERO
 var follow_anchor_weight: float = 0.0
 
 var mode: CameraMode = CameraMode.FOLLOW_PLAYER
+## Turning and zooming. Only listens while the founder may walk.
+var is_input_enabled: bool = false
+
+## Rules of a place with a free view, see the camera section of data/city_map.json. Empty indoors.
+var _free_view: Dictionary = {}
+var _fixed_yaw: float = 0.0
+var _fixed_distance: float = 0.0
+## What the player chose last time, kept for the next walk through the city.
+var _chosen_turn: float = 0.0
+var _chosen_size: float = 0.0
 
 var _dialogue_partner: Node3D
 
@@ -35,6 +51,8 @@ var _dialogue_partner: Node3D
 
 func _ready() -> void:
 	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	_fixed_yaw = angle_yaw
+	_fixed_distance = camera_distance
 	_camera.position = Vector3(0.0, 0.0, camera_distance)
 	EventBus.build_mode_toggled.connect(_on_build_mode_toggled)
 	EventBus.dialogue_ended.connect(_on_dialogue_ended)
@@ -43,6 +61,49 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_blend_to_target(1.0 - exp(-smoothing * delta))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_input_enabled or _free_view.is_empty() or mode != CameraMode.FOLLOW_PLAYER:
+		return
+	var key: InputEventKey = event as InputEventKey
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if key != null and key.pressed and not key.echo:
+		if key.physical_keycode == TURN_LEFT_KEY:
+			turn(-1)
+		elif key.physical_keycode == TURN_RIGHT_KEY:
+			turn(1)
+	elif click != null and click.pressed:
+		if click.button_index == MOUSE_BUTTON_WHEEL_UP:
+			zoom(-1)
+		elif click.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			zoom(1)
+
+
+## Lets the player turn and zoom. An empty dictionary brings back the fixed view of the rooms.
+func set_free_view(rules: Dictionary) -> void:
+	_free_view = rules
+	var is_free: bool = not rules.is_empty()
+	angle_yaw = _fixed_yaw + (_chosen_turn if is_free else 0.0)
+	rotation.y = deg_to_rad(angle_yaw)
+	camera_distance = float(rules["distance"]) if is_free else _fixed_distance
+	_camera.position.z = camera_distance
+	_camera.far = camera_distance + DEPTH_BEHIND_FOCUS
+	if is_free and _chosen_size > 0.0:
+		size_follow = _chosen_size
+
+
+## Turns around the founder in steps: -1 to the left, 1 to the right.
+func turn(steps: int) -> void:
+	_chosen_turn = wrapf(_chosen_turn + steps * float(_free_view["turn_degrees"]), 0.0, 360.0)
+	angle_yaw = _fixed_yaw + _chosen_turn
+
+
+func zoom(steps: int) -> void:
+	_chosen_size = clampf(
+		size_follow + steps * float(_free_view["zoom_step"]), float(_free_view["smallest_size"]), float(_free_view["largest_size"])
+	)
+	size_follow = _chosen_size
 
 
 func follow(target: Node3D) -> void:
@@ -100,7 +161,7 @@ func _blend_to_target(weight: float) -> void:
 	var target_pitch: float = angle_overview_pitch if mode == CameraMode.BUILD_OVERVIEW else angle_pitch
 	global_position = global_position.lerp(get_target_focus(), weight)
 	rotation.x = lerp_angle(rotation.x, deg_to_rad(target_pitch), weight)
-	rotation.y = deg_to_rad(angle_yaw)
+	rotation.y = lerp_angle(rotation.y, deg_to_rad(angle_yaw), weight)
 	_camera.size = lerpf(_camera.size, get_target_size(), weight)
 
 

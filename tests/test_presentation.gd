@@ -35,7 +35,7 @@ func test_every_sound_has_a_file() -> bool:
 
 func test_sounds_follow_the_game() -> bool:
 	_add_director()
-	_director.enter_location("district_street")
+	_director.enter_location("city")
 	var street: String = _director.get_track_id("Ambience")
 	_director.enter_location("interior_byte_and_brew")
 	check(_director.get_track_id("Ambience") != street, "The cafe sounds different from the street")

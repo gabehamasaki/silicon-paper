@@ -74,7 +74,7 @@
     "company_with_office": "Read only. Go to the office of %s and use the terminal by the elevator. A CEO for this company would take your calls instead.",
     "Group": "Read only. The group is run from the boardroom terminal at headquarters, or at Ledger Tower. A Group CFO would take your calls instead.",
     "Executives": "Read only. Executives are hired and directed at the boardroom terminal of your headquarters.",
-    "Finance": "Read only. Investors and the exchange are at Ledger Tower on Silicon Row. A Group CFO would take your calls instead.",
+    "Finance": "Read only. Investors and the exchange are at Ledger Tower in Apex Financial Core. A Group CFO would take your calls instead.",
     "Market": "Read only. Takeovers are decided at the boardroom terminal of your headquarters. A Chief Legal Officer would take your calls instead."
   }
 }

@@ -122,11 +122,13 @@ func _process(delta: float) -> void:
 			SimulationClock.stop()
 	if is_free != _player.is_input_enabled:
 		_player.is_input_enabled = is_free
+		_camera_controller.is_input_enabled = is_free
 		_hud.set_dock_visible(is_free)
 		_update_prompt()
 	if session.activity != null and not is_interrupted:
 		_advance_activity(delta, session)
 	_update_player(session)
+	_update_city(session)
 	_seconds_since_story += delta
 	if _seconds_since_story >= STORY_SECONDS and not _is_transitioning:
 		_seconds_since_story = 0.0
@@ -203,6 +205,7 @@ func enter_location(
 	_camera_controller.size_follow = location.camera_follow_size
 	_camera_controller.follow_anchor = location.global_position
 	_camera_controller.follow_anchor_weight = location.camera_anchor_weight
+	_visit_city(location as CityLocation)
 	_camera_controller.follow(_player)
 	_camera_controller.snap_to_target()
 	if location is OfficeFloor:
@@ -336,6 +339,10 @@ func _update_player(session: GameSession) -> void:
 		DataLoader.get_section("simulation_config", "founder")["burnout"]["move_speed_mult"]
 	)
 	_player.move_speed = _base_move_speed * (burnout_speed if is_burned_out else 1.0)
+	var can_run: bool = _scene_manager.get_location() is CityLocation and not is_burned_out
+	_player.run_multiplier = (
+		float(DataLoader.get_section(CityMap.CATALOG_NAME, "player")["run_multiplier"]) if can_run else 1.0
+	)
 	var animation: StringName = &"burnout" if is_burned_out else &"idle"
 	var is_sleeping: bool = false
 	if session.activity != null:
@@ -351,6 +358,31 @@ func _update_player(session: GameSession) -> void:
 func _update_prompt() -> void:
 	var interactable: InteractableComponent = _player.get_nearest_interactable()
 	_hud.set_prompt(interactable.prompt if interactable != null and _player.is_input_enabled else "")
+
+
+## Outdoors there is room to run, and the view can be turned. Null is every other place.
+func _visit_city(city: CityLocation) -> void:
+	var plan: Dictionary = DataLoader.get_catalog(CityMap.CATALOG_NAME)
+	_camera_controller.set_free_view(plan["camera"] if city != null else {})
+	_hud.set_outdoors(city != null)
+	if city == null:
+		return
+	city.visitor = _player
+	city.area_changed.connect(_on_area_changed)
+	_update_city(GameSession.current)
+	GameSession.current.travel.area_id = CityMap.get_area_id(city.get_visitor_place())
+
+
+## The map of the travel page shows where the founder walks.
+func _update_city(session: GameSession) -> void:
+	var city: CityLocation = _scene_manager.get_location() as CityLocation
+	if city != null and city.visitor != null:
+		session.travel.map_place = city.get_visitor_place()
+
+
+func _on_area_changed(area_id: String) -> void:
+	GameSession.current.travel.area_id = area_id
+	_hud.set_location_name(CityMap.get_area_name(area_id))
 
 
 ## Screen position right above the head of the founder.
@@ -427,6 +459,8 @@ func _on_interaction_requested(interaction_type: String, payload_id: String, sou
 			_open_station(payload_id)
 		InteractableComponent.TYPE_CEREMONY:
 			_awards_panel.open_ceremony()
+		InteractableComponent.TYPE_TRAVEL:
+			_open_travel()
 		InteractableComponent.TYPE_NOTICE:
 			var notice: Dictionary = DataLoader.find_entry("locations", "notices", "notice_id", payload_id)
 			EventBus.market_alert_posted.emit(GameSession.SEVERITY_INFO, str(notice["title"]), str(notice["text"]))
@@ -490,6 +524,8 @@ func _get_current_floor() -> int:
 
 
 func _describe_location(location_id: String, building_id: String, floor_index: int) -> String:
+	if location_id == CityMap.get_location_id():
+		return CityMap.get_area_name(GameSession.current.travel.area_id)
 	if building_id.is_empty():
 		return str(SceneManager.find_location(location_id)["name"])
 	var building_name: String = GameState.real_estate.get_building(building_id).building_name

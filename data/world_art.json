@@ -15,52 +15,6 @@
     "fabric": 0.8
   },
   "locations": {
-    "district_street": {
-      "hidden": ["Ground/Joint*"],
-      "surfaces": [
-        { "node": "Ground/*Sidewalk", "surface": "paving" },
-        { "node": "Ground/Curb", "surface": "concrete" },
-        { "node": "Ground/Road", "surface": "asphalt" },
-        { "node": "Ground/Lawn", "surface": "grass" },
-        { "node": "Ground/BackLot", "surface": "grass" },
-        { "node": "Buildings/*/Base", "surface": "concrete" },
-        { "node": "Buildings/ApartmentBlock/Body", "surface": "brick" },
-        { "node": "Buildings/ByteAndBrew/Body", "surface": "brick" },
-        { "node": "Buildings/Techware/Body", "surface": "metal_panel" },
-        { "node": "Buildings/University/Body", "surface": "brick" },
-        { "node": "Buildings/FinancialTower/Body", "surface": "concrete" },
-        { "node": "Buildings/ByteIncubator/Body", "surface": "plaster" },
-        { "node": "Buildings/SiliconTower/Body", "surface": "metal_panel" },
-        { "node": "Props/MetroStation/Floor", "surface": "office_tile" }
-      ],
-      "pictures": [
-        { "node": "Props/MetroStation/Map", "face": "+z", "art": "decor/metro_map" },
-        { "parent": "Buildings/ByteAndBrew", "position": [-2.55, 3.05, 0.15], "size": [0.7, 0.7], "face": "+z", "art": "brands/byte_and_brew", "glow": 0.35 },
-        { "parent": "Buildings/Techware", "position": [-2.55, 3.05, 0.15], "size": [0.7, 0.7], "face": "+z", "art": "brands/techware", "glow": 0.35 },
-        { "parent": "BankEntrance", "position": [0.0, 3.4, 0.05], "size": [0.75, 0.75], "face": "+z", "art": "brands/interior_bank", "glow": 0.35 }
-      ]
-    },
-    "district_pixel_quarter": {
-      "hidden": ["Ground/Joint*"],
-      "surfaces": [
-        { "node": "Ground/*Sidewalk", "surface": "paving" },
-        { "node": "Ground/Curb", "surface": "concrete" },
-        { "node": "Ground/Road", "surface": "asphalt" },
-        { "node": "Ground/Lawn", "surface": "grass" },
-        { "node": "Ground/BackLot", "surface": "grass" },
-        { "node": "Buildings/*/Base", "surface": "concrete" },
-        { "node": "Buildings/CreativeStudios/Body", "surface": "brick" },
-        { "node": "Buildings/Arcade/Body", "surface": "plaster" },
-        { "node": "Buildings/PixelHall/Body", "surface": "concrete" },
-        { "node": "Buildings/PixelHall/CarpetRun", "surface": "carpet" },
-        { "node": "Buildings/GridDatacenter/Body", "surface": "metal_panel" },
-        { "node": "Props/MetroStation/Floor", "surface": "office_tile" }
-      ],
-      "pictures": [
-        { "node": "Props/MetroStation/Map", "face": "+z", "art": "decor/metro_map" },
-        { "parent": "Buildings/Arcade", "position": [-2.35, 3.05, 0.15], "size": [0.74, 0.74], "face": "+z", "art": "furniture/arcade_cabinet", "glow": 0.35 }
-      ]
-    },
     "interior_apartment": {
       "hidden": ["Room/Seam*", "Room/RugStripe", "Room/Poster"],
       "surfaces": [

@@ -44,7 +44,7 @@ omni_range = 7.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3)
 script = ExtResource("2_inter")
 interaction_type = "door"
-payload_id = "district_street/from_bank"
+payload_id = "city/from_bank"
 prompt = "Go outside"
 radius = 1.2
 

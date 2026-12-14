@@ -241,7 +241,7 @@ Cada fase termina com uma partida de teste do dono antes da próxima.
 ### 11.1 Regras Implementadas na Fase 5
 * **Departamentos (`department_rules.json`):** quando mais de 35 pessoas trabalham no mesmo andar, a empresa passa a ter departamentos: a melhor pessoa de cada cargo vira chefe e mantém o nome, e o resto é simulado como uma pessoa média vezes o número de funcionários. Acima de 35 pessoas no total, o jogador também pode reorganizar antes, na página Staff. Contratações e demissões passam a ser em grupo. No andar, só 12 pessoas têm rosto próprio.
 * **Fast Travel (`travel_rules.json`):** tecla M ou o celular. O metrô é barato, só vai às estações e fecha à noite. O táxi leva a qualquer porta aberta e aos andares do grupo. Toda viagem gasta tempo e dinheiro.
-* **Saves:** formato versão 2. `SaveMigrations` atualiza arquivos antigos passo a passo. Ao mudar o formato, suba `save_version` e acrescente um passo.
+* **Saves:** o formato tem versão. `SaveMigrations` atualiza arquivos antigos passo a passo. Ao mudar o formato, suba `save_version` e acrescente um passo.
 * **Som e preferências (`audio_config.json`, `settings_config.json`):** os arquivos de `assets/audio` são gerados por `tools/build_audio.gd`. Volumes, efeitos e tela cheia ficam no menu (Esc) e pertencem ao computador, não ao save.
 * **Gate:** qualquer erro de script durante um teste reprova o teste, mesmo dentro de um sinal.
 
@@ -401,3 +401,32 @@ O celular tem o aplicativo **Messages**. Nele ficam os contatos do jogador, e um
 * **Save antigo no começo do jogo:** o tutor se apresenta e continua de onde o jogador está. O que já foi feito conta, sem pagar recompensa.
 * **Save avançado** (produto lançado, escritório ou mais de uma empresa): uma mensagem curta, sem missão na tela. O jogador pode pedir a lista se quiser, e o começo já aparece como feito.
 * Se o escritor apagar uma missão, um contato ou uma conversa, o save continua abrindo: o histórico fica e as referências quebradas somem.
+
+## 15. A Cidade Aberta
+
+As duas ruas retas deram lugar a uma cidade só, **Silicon Bay**, com cerca de 140 por 130 metros. Dá para ir a pé de qualquer ponto a qualquer outro sem tela de carregamento.
+
+### 15.1 Regiões
+
+| Região | O que tem |
+|---|---|
+| Silicon Row | apartamento, café, Techware, universidade e os primeiros escritórios |
+| Old Town | praça do relógio, feira e casas |
+| Kernel Park | parque central com lago, fonte e parquinho |
+| Apex Financial Core | banco, Apex Monolith e a praça do coração |
+| Pixel Quarter | fliperama, Pixel Hall, calçadão, praia e píer |
+| PowerGrid Park | datacenter, galpões e porto |
+
+### 15.2 Regras
+* **Planta em dados:** ruas, prédios, portas, objetos, carros e pedestres ficam em `data/city_map.json`. `CityMap` (core) lê a planta e `CityLocation` monta a cena. Coordenadas: `[leste, sul, giro, escala]`.
+* **Andar:** `Shift` corre na cidade. `Q` e `R` giram a câmera um quarto de volta, e a roda do mouse aproxima. Interiores mantêm a vista fixa e o passo normal.
+* **Nada esconde o fundador:** o que fica entre ele e a câmera se torna transparente.
+* **Carros** seguem circuitos, mantêm distância e freiam para quem está na rua. **Pedestres** andam em rotas fixas. A quantidade dos dois muda com a hora.
+* **Viagem:** o metrô liga quatro estações; o táxi para em qualquer lugar conhecido. A página `Travel` mostra o mapa com a posição do jogador.
+* **Regiões** têm nome na tela e contam para o preço da viagem, mas não são cenas separadas.
+
+### 15.3 Saves
+* Formato 6. Quem salvou em uma das ruas antigas aparece em um ponto livre da cidade. Quem salvou em um interior fica onde estava.
+
+### 15.4 Testes
+* `test_city.gd` confere a planta: nada se sobrepõe nem invade a rua, e toda porta, ponto de personagem e rota pode ser alcançada a pé. Rode depois de qualquer mudança em `city_map.json`.

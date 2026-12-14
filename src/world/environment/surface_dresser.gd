@@ -26,6 +26,22 @@ static func dress(location: Node3D, location_id: String) -> void:
 		dresser._hang(picture)
 
 
+## A material for ground and walls that are built by code.
+static func create_material(surface_id: String, color: Color, roughness: float) -> StandardMaterial3D:
+	var material: StandardMaterial3D = StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = roughness
+	_set_surface(material, surface_id)
+	return material
+
+
+## Hangs one picture onto a node. Same keys as the pictures with a "parent" in data/world_art.json.
+static func hang_picture(parent: Node3D, picture: Dictionary) -> void:
+	var dresser: SurfaceDresser = SurfaceDresser.new()
+	dresser._location = parent
+	dresser._hang(picture)
+
+
 func _dress_meshes(surfaces: Array, hidden: Array) -> void:
 	for node: Node in _location.find_children("*", "GeometryInstance3D", true, false):
 		var path: String = str(_location.get_path_to(node))
@@ -48,14 +64,18 @@ func _apply_surface(mesh: MeshInstance3D, surface_id: String) -> void:
 	var key: String = "%d %s" % [source.get_instance_id(), surface_id]
 	if not _materials.has(key):
 		var material: StandardMaterial3D = source.duplicate() as StandardMaterial3D
-		material.albedo_texture = load(ART_PATH % ("surfaces/%s" % surface_id)) as Texture2D
-		# World space mapping needs no UVs and keeps the scale equal on boxes of any size.
-		material.uv1_triplanar = true
-		material.uv1_world_triplanar = true
-		material.uv1_scale = Vector3.ONE / float(DataLoader.get_section(CATALOG_NAME, "surface_sizes")[surface_id])
-		material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+		_set_surface(material, surface_id)
 		_materials[key] = material
 	mesh.material_override = _materials[key]
+
+
+static func _set_surface(material: StandardMaterial3D, surface_id: String) -> void:
+	material.albedo_texture = load(ART_PATH % ("surfaces/%s" % surface_id)) as Texture2D
+	# World space mapping needs no UVs and keeps the scale equal on boxes of any size.
+	material.uv1_triplanar = true
+	material.uv1_world_triplanar = true
+	material.uv1_scale = Vector3.ONE / float(DataLoader.get_section(CATALOG_NAME, "surface_sizes")[surface_id])
+	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 
 
 ## A picture either covers one face of the meshes matching "node" or hangs freely below "parent".
