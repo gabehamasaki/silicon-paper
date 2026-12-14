@@ -546,8 +546,14 @@ func hire(employee_id: String, target: CompanyData = company) -> bool:
 	var fee: float = get_hiring_fee(candidate, target)
 	if not can_company_afford(fee, target):
 		return false
-	staff.hire(target, candidate, _session.get_day_number())
 	move_cash(target.company_id, -fee, "recruiting")
+	welcome(candidate, target)
+	return true
+
+
+## The first day of somebody who already agreed to everything.
+func welcome(candidate: EmployeeData, target: CompanyData) -> void:
+	staff.hire(target, candidate, _session.get_day_number())
 	_session.post_alert(
 		GameSession.SEVERITY_SUCCESS, "Welcome aboard", "%s joins %s." % [candidate.employee_name, target.company_name]
 	)
@@ -556,7 +562,6 @@ func hire(employee_id: String, target: CompanyData = company) -> bool:
 		departments.reorganize(target)
 	else:
 		_reorganize_if_crowded(target)
-	return true
 
 
 ## Lets somebody go and pays what they earned this month.
@@ -566,6 +571,7 @@ func dismiss(employee_id: String, target: CompanyData = company) -> bool:
 		return false
 	move_cash(target.company_id, -get_salary_due(employee, GameState.world_clock.day - 1), "salaries")
 	staff.dismiss(target, employee)
+	_session.people.update_jobs()
 	return true
 
 

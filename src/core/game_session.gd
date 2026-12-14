@@ -23,6 +23,10 @@ var operations: CompanyOperations
 var travel: TravelEngine
 ## Contacts, messages and the missions of the tutor.
 var story: StoryOperations
+## The residents of the city and the contacts of the founder.
+var people: PeopleEngine
+## Meetings of the communities.
+var communities: CommunityEngine
 ## The conversation in progress, or null.
 var dialogue: DialogueEngine
 ## The activity in progress, or null while the founder is free.
@@ -104,7 +108,7 @@ static func restore_state(state: Dictionary) -> GameSession:
 		SaveCodec.restore(saved_engines[engine_id] as Object, engines.get(engine_id, {}))
 	# Saves from before the stock market existed carry no tickers.
 	session.operations.market.sync_listings()
-	session._rebuild_effects()
+	session.rebuild_effects()
 	session.operations.relink_projects()
 	session.operations.offices.reset()
 	session.story.after_load()
@@ -118,7 +122,7 @@ func _get_saved_engines() -> Dictionary:
 		"press": operations.press, "calendar": operations.calendar, "awards": operations.awards,
 		"executives": operations.group.executives, "autopilot": operations.group.autopilot,
 		"market": operations.market, "stock": operations.market.stock, "rival_ai": operations.market.rival_ai,
-		"story": story, "chat": story.chat, "missions": story.missions,
+		"story": story, "chat": story.chat, "missions": story.missions, "people": people, "communities": communities,
 	}
 
 
@@ -143,7 +147,9 @@ func _init(random_seed: int) -> void:
 	freelance = FreelanceEngine.new(DataLoader.get_catalog("freelance_contracts"), random_seed)
 	for npc: Dictionary in DataLoader.get_entries("npcs", "npcs"):
 		GameState.world_clock.npc_trust[npc["npc_id"]] = int(npc["starting_trust"])
-	_rebuild_effects()
+	people = PeopleEngine.new(self)
+	communities = CommunityEngine.new(self)
+	rebuild_effects()
 	_refresh_contract_board()
 	EventBus.minute_passed.connect(_on_minute_passed)
 	EventBus.day_passed.connect(_on_day_passed)
@@ -298,7 +304,7 @@ func get_hours_until_deadline() -> float:
 func unlock_perk(perk_id: String) -> bool:
 	if not research.unlock_player_perk(founder, perk_id):
 		return false
-	_rebuild_effects()
+	rebuild_effects()
 	EventBus.research_unlocked.emit(ResearchEngine.LAYER_PLAYER, FOUNDER_ENTITY_ID, perk_id, "")
 	return true
 
@@ -340,10 +346,15 @@ func buy_hardware(item_id: String) -> bool:
 func start_dialogue(npc_id: String) -> bool:
 	if dialogue != null or activity != null:
 		return false
-	var npc: Dictionary = DataLoader.find_entry("npcs", "npcs", "npc_id", npc_id)
-	if npc.is_empty():
+	var character: Dictionary = people.get_character(npc_id)
+	if character.is_empty():
 		return false
-	var graph: Dictionary = DataLoader.get_catalog("dialogues/%s" % npc["dialogue_id"])
+	var graph: Dictionary = {}
+	if people.is_resident(npc_id):
+		graph = people.create_dialogue(npc_id)
+		people.meet(npc_id)
+	else:
+		graph = DataLoader.get_catalog("dialogues/%s" % character["dialogue_id"])
 	dialogue = DialogueEngine.new(graph, founder, GameState.world_clock.npc_trust, _day_number)
 	EventBus.dialogue_started.emit(dialogue.dialogue_id, npc_id)
 	return true
@@ -352,7 +363,10 @@ func start_dialogue(npc_id: String) -> bool:
 func choose_dialogue_option(index: int) -> void:
 	if dialogue == null:
 		return
-	apply_effects(dialogue.npc_id, dialogue.choose(index))
+	var npc_id: String = dialogue.npc_id
+	var chosen: Dictionary = dialogue.choose(index)
+	apply_effects(npc_id, chosen)
+	people.apply(npc_id, chosen)
 	if dialogue != null and dialogue.is_finished():
 		end_dialogue()
 
@@ -516,8 +530,11 @@ func apply_effects(npc_id: String, dialogue_effects: Dictionary, cash_reason: St
 	if dialogue_effects.has("perk_points"):
 		founder.perk_points += int(dialogue_effects["perk_points"])
 		post_alert(SEVERITY_SUCCESS, "Perk point earned", "Spend it on your phone.")
-	if dialogue_effects.has("stress"):
-		_change_vitals(0.0, 0.0, float(dialogue_effects["stress"]))
+	var energy: float = float(dialogue_effects.get("energy", 0.0))
+	var focus: float = float(dialogue_effects.get("focus", 0.0))
+	var stress: float = float(dialogue_effects.get("stress", 0.0))
+	if energy != 0.0 or focus != 0.0 or stress != 0.0:
+		_change_vitals(energy, focus, stress)
 
 
 ## Adds to a career counter and completes the milestones it reaches.
@@ -537,8 +554,8 @@ func _refresh_contract_board() -> void:
 	freelance.refresh_board(founder, GameState.world_clock.npc_trust, effects)
 
 
-## Personal effects that always apply: background and perks.
-func _rebuild_effects() -> void:
+## Personal effects that always apply: background, perks and who the founder knows.
+func rebuild_effects() -> void:
 	effects = _create_personal_effects()
 
 
@@ -561,6 +578,9 @@ func _create_personal_effects() -> EffectSet:
 	result.add_source(background["passive_effects"])
 	for perk_effects: Dictionary in research.get_unlocked_effects(founder):
 		result.add_source(perk_effects)
+	result.add_source(people.get_network_effects())
+	for community_effects: Dictionary in communities.get_effects():
+		result.add_source(community_effects)
 	return result
 
 
@@ -573,3 +593,4 @@ func _disconnect_clock() -> void:
 	EventBus.day_passed.disconnect(_on_day_passed)
 	operations.disconnect_clock()
 	story.disconnect_clock()
+	communities.disconnect_clock()

@@ -26,7 +26,10 @@ enum CameraMode { FOLLOW_PLAYER, BUILD_OVERVIEW, DIALOGUE_FOCUS }
 @export_group("Orthographic Size", "size_")
 @export_range(1.0, 60.0, 0.1, "suffix:m") var size_follow: float = 7.5
 @export_range(1.0, 60.0, 0.1, "suffix:m") var size_overview: float = 13.0
-@export_range(1.0, 60.0, 0.1, "suffix:m") var size_dialogue: float = 3.6
+@export_range(1.0, 60.0, 0.1, "suffix:m") var size_dialogue: float = 5.0
+
+## Share of the screen by which a conversation moves up, because the dialogue covers the lower half.
+@export_range(0.0, 0.5, 0.01) var dialogue_lift: float = 0.21
 
 ## While following, the focus is pulled from the target towards this point by follow_anchor_weight.
 var follow_anchor: Vector3 = Vector3.ZERO
@@ -138,7 +141,9 @@ func get_target_focus() -> Vector3:
 	if not is_instance_valid(follow_target):
 		return global_position
 	if mode == CameraMode.DIALOGUE_FOCUS and is_instance_valid(_dialogue_partner):
-		return follow_target.global_position.lerp(_dialogue_partner.global_position, 0.5) + look_offset
+		var screen_up: Vector3 = Basis.from_euler(Vector3(deg_to_rad(angle_pitch), deg_to_rad(angle_yaw), 0.0)).y
+		var middle: Vector3 = follow_target.global_position.lerp(_dialogue_partner.global_position, 0.5)
+		return middle + look_offset - screen_up * size_dialogue * dialogue_lift
 	return follow_target.global_position.lerp(follow_anchor, follow_anchor_weight) + look_offset
 
 

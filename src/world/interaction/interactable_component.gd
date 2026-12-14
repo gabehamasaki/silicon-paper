@@ -20,9 +20,11 @@ const TYPE_CEREMONY: String = "ceremony"
 const TYPE_STATION: String = "station"
 ## A metro station. Opens the travel page of the phone.
 const TYPE_TRAVEL: String = "travel"
+## A meeting of a community. The payload is the id of the event.
+const TYPE_COMMUNITY: String = "community"
 const TYPES: Array[String] = [
 	TYPE_DOOR, TYPE_NPC, TYPE_WORKSPACE, TYPE_BED, TYPE_RELAX, TYPE_SHOP, TYPE_NOTICE,
-	TYPE_BUILDING, TYPE_ELEVATOR, TYPE_LOBBY_EXIT, TYPE_CEREMONY, TYPE_STATION, TYPE_TRAVEL
+	TYPE_BUILDING, TYPE_ELEVATOR, TYPE_LOBBY_EXIT, TYPE_CEREMONY, TYPE_STATION, TYPE_TRAVEL, TYPE_COMMUNITY
 ]
 
 const DOOR_SEPARATOR: String = "/"
@@ -30,7 +32,7 @@ const USE_POINT_NODE: String = "UsePoint"
 
 @export_enum(
 	"door", "npc", "workspace", "bed", "relax", "shop", "notice", "building", "elevator", "lobby_exit", "ceremony", "station",
-	"travel"
+	"travel", "community"
 ) var interaction_type: String = TYPE_NOTICE
 ## Id of the target. Doors use "location_id/spawn_point_id".
 @export var payload_id: String = ""
@@ -49,7 +51,7 @@ func interact() -> void:
 
 
 func is_in_reach(world_position: Vector3) -> bool:
-	return get_ground_distance(world_position) <= radius
+	return is_visible_in_tree() and get_ground_distance(world_position) <= radius
 
 
 func get_ground_distance(world_position: Vector3) -> float:

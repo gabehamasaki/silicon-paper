@@ -19,7 +19,7 @@ var _body: BoxContainer
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_backdrop = ColorRect.new()
 	_backdrop.color = BACKDROP_COLOR
 	_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)

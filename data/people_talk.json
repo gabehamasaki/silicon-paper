@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "questions": {
+    "about": "So what do you do all day?",
+    "shop_talk": "Talk shop about {skill}.",
+    "small_talk": "Nice day, isn't it?",
+    "joke": "Tell your best joke about {role}s.",
+    "community": "Where do people like you meet?",
+    "contact": "Can I have your number?",
+    "offer": "Come and work at {company}.",
+    "bye": "See you around.",
+    "back": "Let's talk about something else.",
+    "accept": "Deal. Welcome to {company}.",
+    "bargain": "What about {bargain} a month?",
+    "decline": "Let me think about it."
+  },
+  "wrap": {
+    "contact": "Saved. Find me in your contacts.",
+    "hired": "Then I'll see you at the office. Which floor has the good coffee?",
+    "busy": "I'd like to, but: {blocker}"
+  },
+  "joke_lines": [
+    "A {role} walks into a bar. Then into it again, to see if it happens every time.",
+    "How many {role}s change a light bulb? None. It works on their machine.",
+    "A {role} said it takes five minutes. That was in March.",
+    "I asked a {role} for a short answer. We are still in the meeting."
+  ],
+  "personalities": {
+    "warm": {
+      "first": [
+        "Hi! I don't think we've met. I'm {name}.",
+        "Oh, hello! You look like somebody with a half-finished product. I'm {name}."
+      ],
+      "again": [
+        "{founder}! Good to see you.",
+        "Hey, {founder}. I was just telling somebody about you."
+      ],
+      "colleague": [
+        "Boss! Don't worry, I'm on my break. Probably.",
+        "{founder}! The office is quiet today. I don't trust it."
+      ],
+      "hub": [
+        "What else is new?",
+        "I have time. My next thing is imaginary."
+      ],
+      "shop_talk": [
+        "Yes! That is exactly the part nobody writes down.",
+        "I do it the other way around, but now I want to try yours."
+      ],
+      "small_talk": [
+        "It is! I nearly left my laptop at home. Nearly.",
+        "I love this city when the build is green."
+      ],
+      "joke_good": "Ha! I'm stealing that. I'll say it was you. Maybe.",
+      "joke_bad": "Aw. You can't win them all.",
+      "offer": "Really? I'd love that. {salary} a month and I'm yours.",
+      "offer_low": "For you? Fine. {bargain}. But I pick my chair."
+    },
+    "shy": {
+      "first": [
+        "Oh. Hi. I'm {name}. Sorry, were you talking to me?",
+        "Hello. I'm {name}. I was just... standing."
+      ],
+      "again": [
+        "Oh, {founder}. Hi. I hoped it was you.",
+        "Hi, {founder}. You remembered me."
+      ],
+      "colleague": [
+        "Hi. I finished the thing. The other thing too.",
+        "Oh, {founder}. Is this about work? It can be. It's fine."
+      ],
+      "hub": [
+        "I don't mind staying a bit.",
+        "You can ask. I'll think of something."
+      ],
+      "shop_talk": [
+        "I... actually have a lot to say about this. Is that all right?",
+        "That's a good question. Nobody asks me that one."
+      ],
+      "small_talk": [
+        "It is. The light is nice. I like the light.",
+        "Yes. I counted the ducks. All there."
+      ],
+      "joke_good": "That was good. I laughed on the inside.",
+      "joke_bad": "Oh. Was that... about me?",
+      "offer": "Me? Are you sure? I'd need {salary} a month. If that's all right.",
+      "offer_low": "{bargain}? Yes. Yes, that's fine. Thank you."
+    },
+    "blunt": {
+      "first": [
+        "{name}. You're in my way, but politely.",
+        "I'm {name}. You have one minute, make it a good one."
+      ],
+      "again": [
+        "{founder}. Still in business, I see.",
+        "You again. Good. The last person I met sold candles."
+      ],
+      "colleague": [
+        "{founder}. The estimate was wrong. Not mine. Yours.",
+        "Work question or weather question? One of them costs overtime."
+      ],
+      "hub": [
+        "Next question.",
+        "Go on. I'm still here."
+      ],
+      "shop_talk": [
+        "Correct. Most people get that wrong for years.",
+        "You know what you're talking about. That's rare on this street."
+      ],
+      "small_talk": [
+        "It's weather. It happens every day.",
+        "Fine day. We can stop now."
+      ],
+      "joke_good": "Hm. That was efficient.",
+      "joke_bad": "No.",
+      "offer": "{salary} a month. I don't do ping pong and I don't do surprises.",
+      "offer_low": "{bargain}. You negotiate better than you dress."
+    },
+    "dreamer": {
+      "first": [
+        "Do you ever look at a lamp post and see a whole company? I'm {name}.",
+        "Sorry, I was somewhere else. I'm {name}. Where are we?"
+      ],
+      "again": [
+        "{founder}! I had a dream about your product. It had wings.",
+        "Oh, {founder}. I was just thinking about beginnings."
+      ],
+      "colleague": [
+        "{founder}, what if we did the same thing, but as a lighthouse?",
+        "Boss! I have an idea. It needs a boat."
+      ],
+      "hub": [
+        "Ask me something impossible.",
+        "Where were we? Somewhere good, I think."
+      ],
+      "shop_talk": [
+        "Yes, and then imagine it works backwards!",
+        "You make it sound like music. I'm going to write that down."
+      ],
+      "small_talk": [
+        "The clouds are in version two today.",
+        "Every day is nice if you look at the right corner of it."
+      ],
+      "joke_good": "That's not a joke, that's a novel!",
+      "joke_bad": "Hm. I was imagining a different ending.",
+      "offer": "A whole new story! {salary} a month, and a window, if there is one.",
+      "offer_low": "{bargain} and the window. Deal."
+    }
+  },
+  "community_lines": {
+    "next": "With {community}. Next time: {event}, {when}, {place}. Come along!",
+    "today": "With {community}. We meet today: {event}, {place}, from {hour}:00. Come along!"
+  },
+  "phone": {
+    "hello": [
+      "Good to hear from you!",
+      "Ha, I was about to write to you.",
+      "In a meeting. Thank you for saving me.",
+      "Coffee soon?",
+      "All good here. The code compiles, so something is wrong."
+    ],
+    "hello_done": "You wrote today already.",
+    "meet_ok": "I'll be at {place} today until {hour}:00."
+  }
+}

@@ -10,6 +10,10 @@ const MARGIN: float = 0.35
 const VIEW_LENGTH: float = 60.0
 
 var visitor: Node3D
+## More places to keep in sight while the founder is close to them, like the stage of a meeting.
+var sights: PackedVector3Array = []
+## Meters between the founder and a sight that matters.
+var sight_reach: float = 0.0
 var faded_transparency: float = 0.8
 var fade_seconds: float = 0.25
 
@@ -45,21 +49,32 @@ func _process(delta: float) -> void:
 	advance(delta)
 
 
-## Finds out what hides the spot. The direction points to the camera.
+## Finds out what hides the spot or one of the sights close to it. The direction points to the camera.
 func look(spot: Vector3, to_camera: Vector3) -> void:
+	var spots: PackedVector3Array = [spot]
+	for sight: Vector3 in sights:
+		if sight.distance_to(spot) <= sight_reach:
+			spots.append(sight)
 	for index: int in range(_targets.size()):
 		var target: Node3D = _targets[index]
 		var box: AABB = _bounds[index]
 		var is_hiding: bool = false
-		# Nothing is in the way when it is further away than its shadow towards the camera could reach.
-		var reach: float = box.size.y / maxf(to_camera.y, 0.1) + box.size.x + box.size.z
-		if target.global_position.distance_squared_to(spot) < reach * reach:
-			var to_local: Transform3D = target.global_transform.affine_inverse()
-			for height: float in WATCHED_HEIGHTS:
-				var from: Vector3 = spot + Vector3.UP * height
-				if box.intersects_segment(to_local * from, to_local * (from + to_camera * VIEW_LENGTH)) != null:
-					is_hiding = true
+		for watched: Vector3 in spots:
+			is_hiding = is_hiding or _is_between(target, box, watched, to_camera)
 		_is_hiding[index] = 1 if is_hiding else 0
+
+
+func _is_between(target: Node3D, box: AABB, spot: Vector3, to_camera: Vector3) -> bool:
+	# Nothing is in the way when it is further away than its shadow towards the camera could reach.
+	var reach: float = box.size.y / maxf(to_camera.y, 0.1) + box.size.x + box.size.z
+	if target.global_position.distance_squared_to(spot) >= reach * reach:
+		return false
+	var to_local: Transform3D = target.global_transform.affine_inverse()
+	for height: float in WATCHED_HEIGHTS:
+		var from: Vector3 = spot + Vector3.UP * height
+		if box.intersects_segment(to_local * from, to_local * (from + to_camera * VIEW_LENGTH)) != null:
+			return true
+	return false
 
 
 func advance(delta: float) -> void:

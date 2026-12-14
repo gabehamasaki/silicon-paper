@@ -10,9 +10,13 @@ const LABEL_OUTLINE: int = 5
 const LABEL_OUTLINE_COLOR: Color = Color("#0B1120")
 const NARROW_WIDTH: float = 260.0
 const PULSE_SECONDS: float = 1.2
+const PIN_HEIGHT: float = 15.0
+const PIN_RADIUS: float = 7.0
 
 ## Place of the founder on the plan. Infinite when nobody knows.
 var marker: Vector2 = Vector2.INF
+## Places worth a visit. Entries: { "place": Vector2, "color": Color }.
+var pins: Array[Dictionary] = []
 
 var _plan: Dictionary = {}
 var _colors: Dictionary = {}
@@ -71,6 +75,12 @@ func _draw() -> void:
 		draw_circle(spot, STATION_RADIUS, _get_color("station"))
 	for area: Dictionary in _plan["areas"]:
 		_draw_name(area)
+	for pin: Dictionary in pins:
+		var tip: Vector2 = to_pixels(pin["place"])
+		var head: Vector2 = tip + Vector2.UP * PIN_HEIGHT
+		draw_colored_polygon([tip, head + Vector2.LEFT * PIN_RADIUS, head + Vector2.RIGHT * PIN_RADIUS], Color.WHITE)
+		draw_circle(head, PIN_RADIUS + 1.5, Color.WHITE)
+		draw_circle(head, PIN_RADIUS, pin["color"])
 	if marker.is_finite():
 		var pulse: float = fposmod(Time.get_ticks_msec() / 1000.0 / PULSE_SECONDS, 1.0)
 		var color: Color = _get_color("marker")

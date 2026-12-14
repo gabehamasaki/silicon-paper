@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "rules": {
+    "contact_trust": 10,
+    "hire_trust": {
+      "junior": 20,
+      "mid": 30,
+      "senior": 45,
+      "principal": 60
+    },
+    "shop_talk_skill": {
+      "junior": 4,
+      "mid": 10,
+      "senior": 18,
+      "principal": 28
+    },
+    "salary_mult": {
+      "looking": 1.0,
+      "freelancing": 1.1,
+      "employed": 1.25
+    },
+    "bargain_salary_mult": 0.9,
+    "bargain_skill": {
+      "junior": 8,
+      "mid": 14,
+      "senior": 24,
+      "principal": 36
+    },
+    "trust": {
+      "about": 4,
+      "shop_talk": 6,
+      "small_talk": 3,
+      "joke_works": 5,
+      "joke_fails": -1,
+      "hello": 2,
+      "let_go": -15,
+      "hired": 10,
+      "wave": 1
+    },
+    "shop_talk_xp": 18,
+    "notice_distance": 7.0,
+    "stop_distance": 2.1,
+    "stop_seconds": 6.0,
+    "stop_again_seconds": 14.0,
+    "jokes_liked_by": [
+      "warm",
+      "dreamer"
+    ],
+    "meeting_until_hour": 21,
+    "meeting_from_hour": 7,
+    "meeting_place": {
+      "label": "the fountain in Kernel Park",
+      "area_id": "kernel_park",
+      "at": [
+        3.2,
+        8.4
+      ]
+    }
+  },
+  "network_levels": [
+    {
+      "contacts": 0,
+      "label": "Nobody's plus one",
+      "effects": {}
+    },
+    {
+      "contacts": 3,
+      "label": "Familiar face",
+      "effects": {
+        "contract_value_mult": 1.03
+      }
+    },
+    {
+      "contacts": 8,
+      "label": "Well connected",
+      "effects": {
+        "contract_value_mult": 1.06,
+        "negotiation_bonus": 2
+      }
+    },
+    {
+      "contacts": 15,
+      "label": "Knows a guy",
+      "effects": {
+        "contract_value_mult": 1.1,
+        "negotiation_bonus": 4
+      }
+    },
+    {
+      "contacts": 25,
+      "label": "The guy people know",
+      "effects": {
+        "contract_value_mult": 1.15,
+        "negotiation_bonus": 8
+      }
+    }
+  ],
+  "statuses": {
+    "looking": "Looking for a job",
+    "freelancing": "Freelancing",
+    "employed": "Has a job, could be tempted"
+  },
+  "people": [
+    {"person_id": "resident_lena_loop", "name": "Lena Loop", "role_id": "software_engineer", "tier_id": "junior", "status": "looking", "personality": "warm", "community_id": "pixel_jammers", "route": 0, "about": "I made a game about a lonely semicolon. Eleven people played it. One of them finished it.", "appearance": {"skin_tone": "skin_deep", "hair_style": "hair_buzz", "hair_color": "hair_pink", "top": "top_navy_jacket", "bottom": "bottom_wine", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_toby_tile", "name": "Toby Tile", "role_id": "product_designer", "tier_id": "mid", "status": "freelancing", "personality": "dreamer", "community_id": "pixel_jammers", "route": 1, "about": "I draw levels on napkins. The cafe started charging me for them.", "appearance": {"skin_tone": "skin_tan", "hair_style": "hair_bun", "hair_color": "hair_copper", "top": "top_cyan_tee", "bottom": "bottom_olive", "shoes": "shoes_red", "glasses": "glasses_none"}},
+    {"person_id": "resident_suki_sprite", "name": "Suki Sprite", "role_id": "product_designer", "tier_id": "junior", "status": "looking", "personality": "shy", "community_id": "pixel_jammers", "route": 2, "about": "I animate idle poses. The moment before something happens is my favorite one.", "appearance": {"skin_tone": "skin_light", "hair_style": "hair_buzz", "hair_color": "hair_black", "top": "top_moss_shirt", "bottom": "bottom_olive", "shoes": "shoes_brown", "glasses": "glasses_none"}},
+    {"person_id": "resident_marco_mesh", "name": "Marco Mesh", "role_id": "software_engineer", "tier_id": "senior", "status": "employed", "personality": "blunt", "community_id": "pixel_jammers", "route": 3, "about": "I wrote the jump in three games you have played. Nobody writes to thank you for a jump.", "appearance": {"skin_tone": "skin_tan", "hair_style": "hair_short", "hair_color": "hair_dark_brown", "top": "top_slate_hoodie", "bottom": "bottom_charcoal", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_joss_jumpcut", "name": "Joss Jumpcut", "role_id": "producer", "tier_id": "mid", "status": "looking", "personality": "warm", "community_id": "pixel_jammers", "route": 4, "about": "I have shipped fourteen jam games. Two of them started on purpose.", "appearance": {"skin_tone": "skin_tan", "hair_style": "hair_short", "hair_color": "hair_pink", "top": "top_violet_hoodie", "bottom": "bottom_olive", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_ines_input", "name": "Ines Input", "role_id": "software_engineer", "tier_id": "mid", "status": "freelancing", "personality": "blunt", "community_id": "pixel_jammers", "route": 5, "about": "I fix controls. If you noticed my work, I did it wrong.", "appearance": {"skin_tone": "skin_brown", "hair_style": "hair_bun", "hair_color": "hair_black", "top": "top_cyan_tee", "bottom": "bottom_olive", "shoes": "shoes_red", "glasses": "glasses_round"}},
+    {"person_id": "resident_greta_grep", "name": "Greta Grep", "role_id": "systems_architect", "tier_id": "senior", "status": "employed", "personality": "blunt", "community_id": "kernel_club", "route": 6, "about": "I maintain a library that half the city runs on. The donations bought me one sandwich.", "appearance": {"skin_tone": "skin_tan", "hair_style": "hair_short", "hair_color": "hair_blonde", "top": "top_violet_hoodie", "bottom": "bottom_denim", "shoes": "shoes_red", "glasses": "glasses_none"}},
+    {"person_id": "resident_paz_pipeline", "name": "Paz Pipeline", "role_id": "software_engineer", "tier_id": "mid", "status": "looking", "personality": "warm", "community_id": "kernel_club", "route": 7, "about": "My last company deployed on Fridays. That is also how it ended.", "appearance": {"skin_tone": "skin_light", "hair_style": "hair_buzz", "hair_color": "hair_dark_brown", "top": "top_ivory_shirt", "bottom": "bottom_charcoal", "shoes": "shoes_red", "glasses": "glasses_round"}},
+    {"person_id": "resident_rolf_root", "name": "Rolf Root", "role_id": "systems_architect", "tier_id": "principal", "status": "freelancing", "personality": "blunt", "community_id": "kernel_club", "route": 8, "about": "I have been awake since the last big outage. It was in spring.", "appearance": {"skin_tone": "skin_light", "hair_style": "hair_short", "hair_color": "hair_black", "top": "top_coral_sweater", "bottom": "bottom_denim", "shoes": "shoes_white", "glasses": "glasses_round"}},
+    {"person_id": "resident_wanda_watchdog", "name": "Wanda Watchdog", "role_id": "software_engineer", "tier_id": "junior", "status": "looking", "personality": "shy", "community_id": "kernel_club", "route": 9, "about": "I answer bug reports. People are kinder when they learn there is a person here.", "appearance": {"skin_tone": "skin_brown", "hair_style": "hair_curly", "hair_color": "hair_black", "top": "top_ivory_shirt", "bottom": "bottom_charcoal", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_kenji_kilobyte", "name": "Kenji Kilobyte", "role_id": "software_engineer", "tier_id": "senior", "status": "employed", "personality": "dreamer", "community_id": "kernel_club", "route": 10, "about": "I got a whole operating system onto a doorbell. It still only rings.", "appearance": {"skin_tone": "skin_light", "hair_style": "hair_short", "hair_color": "hair_black", "top": "top_navy_jacket", "bottom": "bottom_olive", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_amara_assert", "name": "Amara Assert", "role_id": "researcher", "tier_id": "mid", "status": "freelancing", "personality": "warm", "community_id": "kernel_club", "route": 11, "about": "I write the tests nobody asked for. Then they ask for them.", "appearance": {"skin_tone": "skin_deep", "hair_style": "hair_buzz", "hair_color": "hair_silver", "top": "top_emerald_polo", "bottom": "bottom_olive", "shoes": "shoes_brown", "glasses": "glasses_none"}},
+    {"person_id": "resident_cleo_cashflow", "name": "Cleo Cashflow", "role_id": "producer", "tier_id": "senior", "status": "freelancing", "personality": "warm", "community_id": "founders_circle", "route": 12, "about": "I closed two companies and kept every friend from both. That was the hard part.", "appearance": {"skin_tone": "skin_deep", "hair_style": "hair_bun", "hair_color": "hair_silver", "top": "top_slate_hoodie", "bottom": "bottom_khaki", "shoes": "shoes_red", "glasses": "glasses_none"}},
+    {"person_id": "resident_basil_burnrate", "name": "Basil Burnrate", "role_id": "producer", "tier_id": "mid", "status": "looking", "personality": "dreamer", "community_id": "founders_circle", "route": 0, "about": "We had a rooftop, a mascot and no customers. The mascot still writes to me.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_long", "hair_color": "hair_teal", "top": "top_moss_shirt", "bottom": "bottom_stone", "shoes": "shoes_white", "glasses": "glasses_none"}},
+    {"person_id": "resident_nadia_networth", "name": "Nadia Networth", "role_id": "producer", "tier_id": "principal", "status": "employed", "personality": "blunt", "community_id": "founders_circle", "route": 1, "about": "I read four hundred pitches a year. I remember six.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_long", "hair_color": "hair_pink", "top": "top_amber_tee", "bottom": "bottom_charcoal", "shoes": "shoes_red", "glasses": "glasses_square"}},
+    {"person_id": "resident_hugo_hypeman", "name": "Hugo Hypeman", "role_id": "producer", "tier_id": "junior", "status": "looking", "personality": "dreamer", "community_id": "founders_circle", "route": 2, "about": "My startup is in stealth mode. So far it is also hiding from me.", "appearance": {"skin_tone": "skin_deep", "hair_style": "hair_short", "hair_color": "hair_dark_brown", "top": "top_cyan_tee", "bottom": "bottom_denim", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_sana_seedling", "name": "Sana Seedling", "role_id": "product_designer", "tier_id": "mid", "status": "freelancing", "personality": "warm", "community_id": "founders_circle", "route": 3, "about": "I help first-time founders. Mostly I tell them to sleep.", "appearance": {"skin_tone": "skin_tan", "hair_style": "hair_curly", "hair_color": "hair_auburn", "top": "top_moss_shirt", "bottom": "bottom_olive", "shoes": "shoes_black", "glasses": "glasses_round"}},
+    {"person_id": "resident_igor_invoice", "name": "Igor Invoice", "role_id": "software_engineer", "tier_id": "mid", "status": "looking", "personality": "shy", "community_id": "founders_circle", "route": 4, "about": "I built billing for nine companies. Three of them paid me.", "appearance": {"skin_tone": "skin_tan", "hair_style": "hair_long", "hair_color": "hair_teal", "top": "top_emerald_polo", "bottom": "bottom_stone", "shoes": "shoes_black", "glasses": "glasses_square"}},
+    {"person_id": "resident_vik_vector", "name": "Vik Vector", "role_id": "data_scientist", "tier_id": "senior", "status": "employed", "personality": "blunt", "community_id": "data_drinkers", "route": 5, "about": "Our model predicts when the printer breaks. The answer is always Monday.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_buzz", "hair_color": "hair_silver", "top": "top_coral_sweater", "bottom": "bottom_denim", "shoes": "shoes_black", "glasses": "glasses_round"}},
+    {"person_id": "resident_mina_median", "name": "Mina Median", "role_id": "data_scientist", "tier_id": "junior", "status": "looking", "personality": "shy", "community_id": "data_drinkers", "route": 6, "about": "I am exactly average height. I checked.", "appearance": {"skin_tone": "skin_light", "hair_style": "hair_buzz", "hair_color": "hair_blonde", "top": "top_coral_sweater", "bottom": "bottom_stone", "shoes": "shoes_brown", "glasses": "glasses_square"}},
+    {"person_id": "resident_otis_outlier", "name": "Otis Outlier", "role_id": "researcher", "tier_id": "mid", "status": "freelancing", "personality": "dreamer", "community_id": "data_drinkers", "route": 7, "about": "I collect numbers that do not fit. They have the best stories.", "appearance": {"skin_tone": "skin_deep", "hair_style": "hair_buzz", "hair_color": "hair_pink", "top": "top_amber_tee", "bottom": "bottom_wine", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_dana_dashline", "name": "Dana Dashline", "role_id": "data_scientist", "tier_id": "mid", "status": "looking", "personality": "warm", "community_id": "data_drinkers", "route": 8, "about": "I make charts people understand. It is less popular than you would think.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_long", "hair_color": "hair_pink", "top": "top_rust_sweater", "bottom": "bottom_stone", "shoes": "shoes_white", "glasses": "glasses_square"}},
+    {"person_id": "resident_tariq_theorem", "name": "Tariq Theorem", "role_id": "researcher", "tier_id": "principal", "status": "employed", "personality": "dreamer", "community_id": "data_drinkers", "route": 9, "about": "I proved something beautiful last year. Both readers agreed.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_long", "hair_color": "hair_black", "top": "top_cyan_tee", "bottom": "bottom_khaki", "shoes": "shoes_brown", "glasses": "glasses_round"}},
+    {"person_id": "resident_faye_forest", "name": "Faye Forest", "role_id": "data_scientist", "tier_id": "senior", "status": "freelancing", "personality": "warm", "community_id": "data_drinkers", "route": 10, "about": "I spent six months cleaning one table. We are very close now, the table and I.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_short", "hair_color": "hair_black", "top": "top_emerald_polo", "bottom": "bottom_khaki", "shoes": "shoes_red", "glasses": "glasses_none"}},
+    {"person_id": "resident_pia_pixelwise", "name": "Pia Pixelwise", "role_id": "product_designer", "tier_id": "senior", "status": "employed", "personality": "blunt", "community_id": "design_guild", "route": 11, "about": "That sign over there is two pixels off. Now you will see it every day as well.", "appearance": {"skin_tone": "skin_light", "hair_style": "hair_curly", "hair_color": "hair_copper", "top": "top_navy_jacket", "bottom": "bottom_khaki", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_leo_layout", "name": "Leo Layout", "role_id": "product_designer", "tier_id": "mid", "status": "looking", "personality": "warm", "community_id": "design_guild", "route": 12, "about": "I once removed a button and sales doubled. I have been looking for buttons ever since.", "appearance": {"skin_tone": "skin_light", "hair_style": "hair_bun", "hair_color": "hair_auburn", "top": "top_amber_tee", "bottom": "bottom_charcoal", "shoes": "shoes_white", "glasses": "glasses_none"}},
+    {"person_id": "resident_coco_contrast", "name": "Coco Contrast", "role_id": "product_designer", "tier_id": "principal", "status": "freelancing", "personality": "blunt", "community_id": "design_guild", "route": 0, "about": "I only wear colors I can defend in a meeting.", "appearance": {"skin_tone": "skin_deep", "hair_style": "hair_buzz", "hair_color": "hair_auburn", "top": "top_slate_hoodie", "bottom": "bottom_stone", "shoes": "shoes_black", "glasses": "glasses_square"}},
+    {"person_id": "resident_remy_rounded", "name": "Remy Rounded", "role_id": "product_designer", "tier_id": "junior", "status": "looking", "personality": "shy", "community_id": "design_guild", "route": 1, "about": "I like corners. Round ones. They are kinder.", "appearance": {"skin_tone": "skin_brown", "hair_style": "hair_short", "hair_color": "hair_pink", "top": "top_cyan_tee", "bottom": "bottom_olive", "shoes": "shoes_white", "glasses": "glasses_round"}},
+    {"person_id": "resident_zara_zindex", "name": "Zara Zindex", "role_id": "software_engineer", "tier_id": "mid", "status": "freelancing", "personality": "warm", "community_id": "design_guild", "route": 2, "about": "I turn drawings into screens. Both sides blame me, so I must be in the middle.", "appearance": {"skin_tone": "skin_tan", "hair_style": "hair_short", "hair_color": "hair_teal", "top": "top_ivory_shirt", "bottom": "bottom_wine", "shoes": "shoes_white", "glasses": "glasses_none"}},
+    {"person_id": "resident_milo_margin", "name": "Milo Margin", "role_id": "producer", "tier_id": "junior", "status": "looking", "personality": "dreamer", "community_id": "design_guild", "route": 3, "about": "I leave room for things. It is harder to bill than you think.", "appearance": {"skin_tone": "skin_light", "hair_style": "hair_short", "hair_color": "hair_dark_brown", "top": "top_amber_tee", "bottom": "bottom_olive", "shoes": "shoes_red", "glasses": "glasses_round"}},
+    {"person_id": "resident_rhea_relay", "name": "Rhea Relay", "role_id": "producer", "tier_id": "senior", "status": "employed", "personality": "warm", "community_id": "bay_runners", "route": 4, "about": "I run before work because nothing after it can surprise me then.", "appearance": {"skin_tone": "skin_tan", "hair_style": "hair_bun", "hair_color": "hair_pink", "top": "top_navy_jacket", "bottom": "bottom_wine", "shoes": "shoes_white", "glasses": "glasses_none"}},
+    {"person_id": "resident_finn_fiber", "name": "Finn Fiber", "role_id": "software_engineer", "tier_id": "junior", "status": "looking", "personality": "warm", "community_id": "bay_runners", "route": 5, "about": "I joined for the coffee afterwards. Now I own four pairs of shoes.", "appearance": {"skin_tone": "skin_brown", "hair_style": "hair_buzz", "hair_color": "hair_dark_brown", "top": "top_navy_jacket", "bottom": "bottom_charcoal", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_bo_bandwidth", "name": "Bo Bandwidth", "role_id": "systems_architect", "tier_id": "mid", "status": "freelancing", "personality": "shy", "community_id": "bay_runners", "route": 6, "about": "I talk more when I run. It is easier to finish a sentence when you are out of breath.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_curly", "hair_color": "hair_teal", "top": "top_amber_tee", "bottom": "bottom_denim", "shoes": "shoes_brown", "glasses": "glasses_none"}},
+    {"person_id": "resident_ayla_async", "name": "Ayla Async", "role_id": "software_engineer", "tier_id": "senior", "status": "looking", "personality": "dreamer", "community_id": "bay_runners", "route": 7, "about": "I start many things at once. Most of them come back when they are ready.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_bun", "hair_color": "hair_silver", "top": "top_moss_shirt", "bottom": "bottom_khaki", "shoes": "shoes_black", "glasses": "glasses_none"}},
+    {"person_id": "resident_dex_dashboard", "name": "Dex Dashboard", "role_id": "data_scientist", "tier_id": "mid", "status": "employed", "personality": "blunt", "community_id": "bay_runners", "route": 8, "about": "I have data on every step since I was nineteen. I do not recommend it.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_bun", "hair_color": "hair_auburn", "top": "top_slate_hoodie", "bottom": "bottom_stone", "shoes": "shoes_white", "glasses": "glasses_square"}},
+    {"person_id": "resident_gia_goodput", "name": "Gia Goodput", "role_id": "producer", "tier_id": "mid", "status": "freelancing", "personality": "warm", "community_id": "bay_runners", "route": 9, "about": "I plan marathons and software. Only one of them has a finish line.", "appearance": {"skin_tone": "skin_warm", "hair_style": "hair_short", "hair_color": "hair_pink", "top": "top_navy_jacket", "bottom": "bottom_khaki", "shoes": "shoes_black", "glasses": "glasses_round"}}
+  ]
+}

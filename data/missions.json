@@ -83,6 +83,18 @@
       "reward": { "cash": 150 }
     },
     {
+      "mission_id": "first_contact",
+      "title": "Get to know the city",
+      "messages": ["A company of one gets lonely. The people you pass on the street work in this business too, and some of them are looking for a job."],
+      "steps": [
+        { "step_id": "talk", "text": "Walk up to somebody with a speech bubble over their head and say hi.", "when": { "at_least": { "people_met": 1 } } },
+        { "step_id": "contact", "text": "Talk until they trust you a little, then ask for their number.", "when": { "at_least": { "contacts_saved": 1 } } },
+        { "step_id": "meeting", "text": "Join a community meeting. Events on your phone knows when and where.", "optional": true, "when": { "at_least": { "events_attended": 1 } } }
+      ],
+      "done_messages": ["That is how it starts. Whoever trusts you enough will work for you, without a fee for the recruiter."],
+      "reward": { "cash": 60 }
+    },
+    {
       "mission_id": "first_office",
       "title": "An office and a first hire",
       "messages": ["When the company can afford rent every month, it can have an office. There is no hurry. The company pays for all of this, not you."],

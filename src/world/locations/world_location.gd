@@ -40,6 +40,11 @@ func get_npc_actor(npc_id: String) -> BaseActor3D:
 	return _npc_actors.get(npc_id) as BaseActor3D
 
 
+## Everybody from data/npcs.json who is here right now, by id.
+func get_npc_actors() -> Dictionary:
+	return _npc_actors
+
+
 ## Adds and removes NPCs so that the scene matches data/npcs.json at the given hour.
 func refresh_npcs(hour: int) -> void:
 	for npc: Dictionary in DataLoader.get_entries("npcs", "npcs"):

@@ -15,7 +15,8 @@
       { "part_id": "skin_light", "color": "#F2C9AC" },
       { "part_id": "skin_warm", "color": "#D9A07A" },
       { "part_id": "skin_brown", "color": "#A66E4A" },
-      { "part_id": "skin_deep", "color": "#6B432E" }
+      { "part_id": "skin_deep", "color": "#6B432E" },
+      { "part_id": "skin_tan", "color": "#C58B5E" }
     ],
     "hair_style": [
       { "part_id": "hair_short", "texture": "res://assets/art/character/hair_short.png", "texture_scale": 0.5 },
@@ -29,7 +30,11 @@
       { "part_id": "hair_black", "color": "#24202A" },
       { "part_id": "hair_dark_brown", "color": "#4A3128" },
       { "part_id": "hair_copper", "color": "#B5562B" },
-      { "part_id": "hair_silver", "color": "#C3C8D1" }
+      { "part_id": "hair_silver", "color": "#C3C8D1" },
+      { "part_id": "hair_blonde", "color": "#D9B36C" },
+      { "part_id": "hair_auburn", "color": "#7A3B2E" },
+      { "part_id": "hair_teal", "color": "#2BA6A0" },
+      { "part_id": "hair_pink", "color": "#DB7FA8" }
     ],
     "glasses": [
       { "part_id": "glasses_none", "texture": "" },
@@ -40,16 +45,27 @@
       { "part_id": "top_slate_hoodie", "color": "#475569" },
       { "part_id": "top_cyan_tee", "color": "#38BDF8" },
       { "part_id": "top_emerald_polo", "color": "#10B981" },
-      { "part_id": "top_coral_sweater", "color": "#F43F5E" }
+      { "part_id": "top_coral_sweater", "color": "#F43F5E" },
+      { "part_id": "top_amber_tee", "color": "#F59E0B" },
+      { "part_id": "top_violet_hoodie", "color": "#8B5CF6" },
+      { "part_id": "top_ivory_shirt", "color": "#DAD7D0" },
+      { "part_id": "top_navy_jacket", "color": "#2B3F73" },
+      { "part_id": "top_rust_sweater", "color": "#B4532A" },
+      { "part_id": "top_moss_shirt", "color": "#5E7F45" }
     ],
     "bottom": [
       { "part_id": "bottom_charcoal", "color": "#1F2937" },
       { "part_id": "bottom_denim", "color": "#34507A" },
-      { "part_id": "bottom_khaki", "color": "#A08B62" }
+      { "part_id": "bottom_khaki", "color": "#A08B62" },
+      { "part_id": "bottom_olive", "color": "#565F3D" },
+      { "part_id": "bottom_wine", "color": "#6B2B3A" },
+      { "part_id": "bottom_stone", "color": "#8C93A0" }
     ],
     "shoes": [
       { "part_id": "shoes_white", "color": "#E5E7EB" },
-      { "part_id": "shoes_black", "color": "#111827" }
+      { "part_id": "shoes_black", "color": "#111827" },
+      { "part_id": "shoes_red", "color": "#C2413B" },
+      { "part_id": "shoes_brown", "color": "#6E4A2F" }
     ],
     "prop": [
       { "part_id": "prop_none", "texture": "" },

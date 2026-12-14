@@ -99,4 +99,8 @@ func _passes_checks(choice: Dictionary) -> bool:
 
 
 func _get_daily_flag(choice_index: int) -> String:
+	var choice: Dictionary = _nodes[_current_node_id]["choices"][choice_index]
+	# A topic can be brought up at several nodes, and still only once a day.
+	if choice.has("topic"):
+		return "%s%s:%s" % [DAILY_FLAG_PREFIX, dialogue_id, choice["topic"]]
 	return "%s%s:%s:%d" % [DAILY_FLAG_PREFIX, dialogue_id, _current_node_id, choice_index]

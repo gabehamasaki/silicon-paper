@@ -3,6 +3,8 @@ extends Control
 ## RPG conversation box with portrait, trust bar and skill-checked choices.
 
 const CHARACTERS_PER_SECOND: float = 70.0
+const TALK_ANIMATION: String = "talk"
+const LISTEN_ANIMATION: String = "listen"
 
 var _portrait: CharacterPortrait
 var _name_label: Label
@@ -32,6 +34,7 @@ func _process(delta: float) -> void:
 	_text_label.visible_characters = int(_visible_characters)
 	if _text_label.visible_characters >= _text_label.text.length():
 		_text_label.visible_characters = -1
+		_portrait.show_character(_npc["appearance"], LISTEN_ANIMATION)
 
 
 func _build() -> void:
@@ -79,6 +82,7 @@ func _refresh() -> void:
 	_text_label.text = dialogue.get_text()
 	_visible_characters = 0.0
 	_text_label.visible_characters = 0
+	_portrait.show_character(_npc["appearance"], TALK_ANIMATION)
 	UiFactory.clear(_choices)
 	for choice: Dictionary in dialogue.get_choices():
 		var text: String = choice["text"]
@@ -104,10 +108,9 @@ func _on_choice_pressed(index: int) -> void:
 
 
 func _on_dialogue_started(_dialogue_id: String, npc_id: String) -> void:
-	_npc = DataLoader.find_entry("npcs", "npcs", "npc_id", npc_id)
+	_npc = GameSession.current.people.get_character(npc_id)
 	_name_label.text = _npc["name"]
 	_role_label.text = _npc["role"]
-	_portrait.show_character(_npc["appearance"], "talk")
 	_refresh_trust(GameSession.current.get_trust(npc_id))
 	_refresh()
 	show()

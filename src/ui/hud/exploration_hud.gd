@@ -6,8 +6,8 @@ signal company_os_requested
 signal travel_requested
 signal chat_requested(contact_id: String)
 
-const HINT_INDOORS: String = "WASD or click to walk"
-const HINT_OUTDOORS: String = "WASD or click to walk, Shift to run, Q and R to turn, wheel to zoom"
+const HINT_INDOORS: String = "WASD or click to walk, Z X C V for gestures"
+const HINT_OUTDOORS: String = "WASD or click to walk, Shift to run, Q and R to turn, wheel to zoom, Z X C V for gestures"
 const TOAST_SECONDS: float = 4.5
 const MAX_TOASTS: int = 4
 const TOAST_WIDTH: float = 320.0

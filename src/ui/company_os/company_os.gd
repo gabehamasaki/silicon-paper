@@ -23,9 +23,12 @@ const TAB_FINANCE: String = "Finance"
 const TAB_MARKET: String = "Market"
 const TAB_TRAVEL: String = "Travel"
 const TAB_CHAT: String = "Messages"
+const TAB_CONTACTS: String = "Contacts"
+const TAB_EVENTS: String = "Events"
 const TABS: Array[String] = [
 	TAB_CONTRACTS, TAB_SKILLS, TAB_PERKS, TAB_WORKSTATION, TAB_COMPANY, TAB_PROJECTS, TAB_STAFF,
-	TAB_OFFICES, TAB_RESEARCH, TAB_RELEASES, TAB_GROUP, TAB_EXECUTIVES, TAB_FINANCE, TAB_MARKET, TAB_TRAVEL, TAB_CHAT
+	TAB_OFFICES, TAB_RESEARCH, TAB_RELEASES, TAB_GROUP, TAB_EXECUTIVES, TAB_FINANCE, TAB_MARKET, TAB_TRAVEL, TAB_CHAT,
+	TAB_CONTACTS, TAB_EVENTS
 ]
 const TAB_ICONS: Dictionary = {
 	TAB_CONTRACTS: "briefcase",
@@ -44,6 +47,8 @@ const TAB_ICONS: Dictionary = {
 	TAB_MARKET: "chart_line",
 	TAB_TRAVEL: "metro",
 	TAB_CHAT: "chat",
+	TAB_CONTACTS: "person_plus",
+	TAB_EVENTS: "megaphone",
 }
 const TAB_CAPTIONS: Dictionary = {TAB_WORKSTATION: "My PC"}
 const TAB_COLORS: Dictionary = {
@@ -63,6 +68,8 @@ const TAB_COLORS: Dictionary = {
 	TAB_MARKET: "#D97757",
 	TAB_TRAVEL: "#3F9A63",
 	TAB_CHAT: "#D946EF",
+	TAB_CONTACTS: "#0EA5A0",
+	TAB_EVENTS: "#EF5B5B",
 }
 ## Pages outside of the company pages that also depend on the chosen company.
 const EXTRA_COMPANY_TABS: Array[String] = [TAB_FINANCE, TAB_EXECUTIVES]
@@ -93,6 +100,8 @@ var _business_tabs: Dictionary = {
 	TAB_FINANCE: FinanceTab.new(),
 	TAB_MARKET: MarketTab.new(),
 	TAB_TRAVEL: TravelTab.new(),
+	TAB_CONTACTS: ContactsTab.new(),
+	TAB_EVENTS: EventsTab.new(),
 }
 
 
@@ -102,6 +111,8 @@ func _ready() -> void:
 		tab.refresh = _refresh_if_open
 		tab.request_new_project = new_project_requested.emit
 	(_business_tabs[TAB_TRAVEL] as TravelTab).request_travel = travel_requested.emit
+	(_business_tabs[TAB_EVENTS] as EventsTab).request_travel = travel_requested.emit
+	(_business_tabs[TAB_CONTACTS] as ContactsTab).request_chat = _show_contact
 	_phone = PhoneView.new()
 	add_child(_phone)
 	_phone.app_opened.connect(_select_tab)

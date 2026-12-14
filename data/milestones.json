@@ -23,6 +23,11 @@
     { "milestone_id": "first_building", "label": "Landlord", "stat": "buildings_bought", "threshold": 1, "perk_points": 3 },
     { "milestone_id": "first_round", "label": "Other People's Money", "stat": "funding_rounds", "threshold": 1, "perk_points": 1 },
     { "milestone_id": "first_ipo", "label": "Ticker Tape", "stat": "ipos_done", "threshold": 1, "perk_points": 3 },
-    { "milestone_id": "first_acquisition", "label": "Bigger Fish", "stat": "rivals_acquired", "threshold": 1, "perk_points": 3 }
+    { "milestone_id": "first_acquisition", "label": "Bigger Fish", "stat": "rivals_acquired", "threshold": 1, "perk_points": 3 },
+    { "milestone_id": "five_contacts", "label": "More Than a Business Card", "stat": "contacts_saved", "threshold": 5, "perk_points": 1 },
+    { "milestone_id": "fifteen_contacts", "label": "The Phone Book", "stat": "contacts_saved", "threshold": 15, "perk_points": 2 },
+    { "milestone_id": "first_street_hire", "label": "Hired on the Sidewalk", "stat": "street_hires", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "first_meeting", "label": "Name Tag", "stat": "events_attended", "threshold": 1, "perk_points": 1 },
+    { "milestone_id": "ten_meetings", "label": "Part of the Furniture", "stat": "events_attended", "threshold": 10, "perk_points": 2 }
   ]
 }

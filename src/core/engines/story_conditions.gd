@@ -16,6 +16,7 @@ const CAREER_STATS: Array[String] = [
 	"contracts_completed", "freelance_income", "outstanding_contracts", "hardware_bought", "trips_taken", "companies_founded",
 	"people_hired", "products_launched", "great_launches", "awards_won", "holdings_chartered", "buildings_bought",
 	"autopilots_enabled", "company_techs", "patents_filed", "funding_rounds", "ipos_done", "rivals_acquired",
+	"people_met", "contacts_saved", "street_hires", "events_attended",
 ]
 const STAT_WORK_MINUTES: String = "work_minutes"
 const STAT_REST_MINUTES: String = "rest_minutes"

@@ -190,7 +190,10 @@ func test_a_product_an_office_and_people() -> bool:
 	check(_story.missions.is_step_done("finish"), "Development is over")
 	operations.launch_project(operations.get_active_project().project_id)
 	_story.update()
-	check_equal(_story.missions.current_id, "first_office", "A launch leads to an office")
+	check_equal(_story.missions.current_id, "first_contact", "Before anybody is hired, the founder meets people")
+	_session.people.save_contact(str(_session.people.get_all()[0]["person_id"]))
+	_story.update()
+	check_equal(_story.missions.current_id, "first_office", "Then comes an office")
 
 	operations.rent_floor("bldg_creative_studios", 0)
 	_story.update()

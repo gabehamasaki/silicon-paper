@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "provisional": true,
+  "rules": {
+    "guests": 8,
+    "energy_floor": 8,
+    "reminder_hour": 9,
+    "days_shown": 10,
+    "notice_distance": 9.0,
+    "sight_reach": 9.0
+  },
+  "levels": [
+    { "standing": 0, "label": "Newcomer", "effects": {} },
+    { "standing": 25, "label": "Regular", "effects": { "negotiation_bonus": 1 } },
+    { "standing": 70, "label": "Insider", "effects": { "negotiation_bonus": 2, "contract_value_mult": 1.02 } },
+    { "standing": 140, "label": "Pillar", "effects": { "negotiation_bonus": 3, "contract_value_mult": 1.04 } }
+  ],
+  "communities": [
+    { "community_id": "pixel_jammers", "name": "Pixel Jammers", "color": "#F43F5E", "icon": "controller", "skill_id": "engineering", "about": "People who finish games in a weekend and sleep on Monday." },
+    { "community_id": "kernel_club", "name": "Open Kernel Club", "color": "#10B981", "icon": "code", "skill_id": "architecture", "about": "They build what everybody uses and nobody pays for." },
+    { "community_id": "founders_circle", "name": "Founders' Circle", "color": "#F59E0B", "icon": "rocketship", "skill_id": "negotiation", "about": "Runway, revenue and free breakfast. Mostly breakfast." },
+    { "community_id": "data_drinkers", "name": "Data Drinkers", "color": "#38BDF8", "icon": "chart_line", "skill_id": "ai_data", "about": "Statistics with lemonade. The average evening is above average." },
+    { "community_id": "design_guild", "name": "The Design Guild", "color": "#A78BFA", "icon": "palette", "skill_id": "product_ux", "about": "They will tell you the truth about your logo." },
+    { "community_id": "bay_runners", "name": "Bay Runners", "color": "#FB923C", "icon": "heart", "skill_id": "leadership", "about": "Five kilometers, then coffee. Nobody talks about work for the first kilometer." }
+  ],
+  "places": [
+    { "place_id": "beach", "label": "the beach next to the pier", "area_id": "pixel_quarter", "at": [-12, 56.6], "yaw": 0 },
+    { "place_id": "campus", "label": "the campus lawn", "area_id": "silicon_row", "at": [-52, -4.6], "yaw": 0 },
+    { "place_id": "apex_lawn", "label": "the lawn in front of the towers", "area_id": "apex_financial_core", "at": [32, -1], "yaw": 0 },
+    { "place_id": "park", "label": "the lawn east of the fountain", "area_id": "kernel_park", "station_area_id": "apex_financial_core", "at": [10, 5.2], "yaw": 0 },
+    { "place_id": "promenade", "label": "the west end of the promenade", "area_id": "pixel_quarter", "at": [-64, 36], "yaw": 0 },
+    { "place_id": "harbor_gate", "label": "the harbor gate", "area_id": "powergrid_park", "at": [21, 32], "yaw": 0 }
+  ],
+  "stage": {
+    "props": [
+      { "model": "projector_screen", "at": [0, -2.7, 0], "size": [2.4, 2.2, 0.3] },
+      { "model": "stage_podium", "at": [1.5, -2.0, 0], "size": [0.7, 1.1, 0.6] },
+      { "model": "snack_table", "at": [2.9, 0.3, 90], "size": [0.8, 0.9, 1.4] }
+    ],
+    "sign": { "at": [0, 3.1, -2.6], "pixel_size": 0.0042 },
+    "light": { "color": "#FFE2B0", "energy": 2.2, "range": 8.0, "offset": [0, 3.2, 0.4] },
+    "host_spot": [2.2, -2.0],
+    "spots": [[-1.8, -0.6], [-0.6, -0.9], [0.7, -0.7], [1.8, -0.2], [-2.3, 0.9], [-1.1, 0.7], [0.3, 0.8], [1.5, 1.3]],
+    "host_animation": "present",
+    "guest_animations": ["listen", "clap", "listen", "phone", "laugh", "listen", "think", "listen"],
+    "interact_at": [0, 1.6], "interact_radius": 2.6
+  },
+  "events": [
+    {
+      "event_id": "weekend_jam", "community_id": "pixel_jammers", "title": "Two-Hour Game Jam", "every_days": 9, "first_day": 3, "from_hour": 15, "to_hour": 21, "place_id": "beach",
+      "description": "One theme, two hours, no sleep debt. Today's theme is decided by a dice nobody can find.",
+      "activities": ["listen", "mingle", "jam", "showcase", "give_talk"], "animation": "cheer"
+    },
+    {
+      "event_id": "patch_night", "community_id": "kernel_club", "title": "Patch Night", "every_days": 9, "first_day": 4, "from_hour": 17, "to_hour": 22, "place_id": "campus",
+      "description": "Bring a laptop and a bug. Leave with two bugs and a friend.",
+      "activities": ["listen", "mingle", "patch", "showcase", "give_talk"], "animation": "clap"
+    },
+    {
+      "event_id": "pitch_breakfast", "community_id": "founders_circle", "title": "Pitch Breakfast", "every_days": 9, "first_day": 6, "from_hour": 8, "to_hour": 13, "place_id": "apex_lawn",
+      "description": "Three minutes, three questions, unlimited croissants.",
+      "activities": ["listen", "mingle", "pitch", "showcase", "give_talk"], "animation": "clap"
+    },
+    {
+      "event_id": "chart_evening", "community_id": "data_drinkers", "title": "Worst Chart Evening", "every_days": 9, "first_day": 7, "from_hour": 16, "to_hour": 22, "place_id": "park",
+      "description": "Everybody brings the worst chart of the month. The winner has three axes.",
+      "activities": ["listen", "mingle", "puzzle", "showcase", "give_talk"], "animation": "laugh"
+    },
+    {
+      "event_id": "open_critique", "community_id": "design_guild", "title": "Open Critique", "every_days": 9, "first_day": 9, "from_hour": 14, "to_hour": 20, "place_id": "promenade",
+      "description": "Show your work, hear the truth, get a sticker.",
+      "activities": ["listen", "mingle", "critique", "showcase", "give_talk"], "animation": "clap"
+    },
+    {
+      "event_id": "harbor_run", "community_id": "bay_runners", "title": "Harbor Run", "every_days": 9, "first_day": 10, "from_hour": 7, "to_hour": 12, "place_id": "harbor_gate",
+      "description": "Once around the harbor. The slowest one orders the coffee.",
+      "activities": ["listen", "mingle", "run_lap", "give_talk"], "animation": "cheer"
+    }
+  ],
+  "activities": [
+    { "activity_id": "listen", "label": "Listen to the talk", "details": "Learn something and be seen.", "minutes": 45, "energy": -4, "focus": -4, "stress": -2, "xp": 35, "standing": 5, "animation": "listen", "result": "You took two pages of notes. One of them is a drawing of a duck." },
+    { "activity_id": "mingle", "label": "Meet people", "details": "Get to know two people from the community.", "minutes": 40, "energy": -5, "focus": 0, "stress": -4, "xp": 10, "standing": 6, "introductions": 2, "guest_trust": 5, "animation": "laugh", "result": "You met {people}." },
+    { "activity_id": "jam", "label": "Build a game in two hours", "details": "Hard on focus, good for your engineering.", "minutes": 120, "energy": -18, "focus": -22, "stress": 3, "xp": 110, "standing": 14, "guest_trust": 3, "animation": "typing", "result": "It is about a crab who pays taxes. People queue to play it." },
+    { "activity_id": "patch", "label": "Fix a bug together", "details": "Quiet work next to people who know more.", "minutes": 100, "energy": -14, "focus": -20, "stress": 2, "xp": 100, "standing": 14, "guest_trust": 3, "animation": "typing", "result": "The bug was older than the person who found it. It is gone now." },
+    { "activity_id": "pitch", "label": "Pitch for the micro grant", "details": "The circle gives the best pitch a little money.", "minutes": 45, "energy": -10, "focus": -12, "stress": 6, "xp": 70, "standing": 12, "cash": 350, "reputation": 1.0, "skill": "negotiation", "min_skill": 10, "animation": "present", "result": "They laughed at the right places. The grant is yours." },
+    { "activity_id": "puzzle", "label": "Solve the data puzzle", "details": "One spreadsheet, one lie. Find it.", "minutes": 80, "energy": -10, "focus": -20, "stress": 2, "xp": 100, "standing": 14, "guest_trust": 3, "animation": "think", "result": "The lie was in the footnote. It always is." },
+    { "activity_id": "critique", "label": "Put your work on the wall", "details": "It hurts for a moment and helps for a year.", "minutes": 80, "energy": -10, "focus": -12, "stress": 6, "xp": 105, "standing": 14, "guest_trust": 3, "animation": "present", "result": "Eleven notes. Nine were right, and you know which nine." },
+    { "activity_id": "run_lap", "label": "Run around the harbor", "details": "Tiring, and the best thing against stress.", "minutes": 60, "energy": -20, "focus": 8, "stress": -18, "xp": 60, "standing": 14, "guest_trust": 4, "animation": "run", "result": "You did not come last. You ordered the coffee anyway." },
+    { "activity_id": "showcase", "label": "Show your latest product", "details": "The community talks about it, and people listen to the community.", "minutes": 50, "energy": -10, "focus": -8, "stress": 3, "xp": 40, "standing": 12, "reputation": 1.0, "company_reputation": 1.0, "guest_trust": 4, "needs_product": true, "animation": "present", "result": "Somebody asked if {product} can do that on purpose. You said yes." },
+    { "activity_id": "give_talk", "label": "Give the talk yourself", "details": "For people who know the topic and the crowd.", "minutes": 60, "energy": -14, "focus": -14, "stress": 6, "xp": 90, "standing": 20, "reputation": 2.0, "guest_trust": 7, "min_level": 1, "skill": "community", "min_skill": 20, "animation": "present", "result": "Nobody looked at their phone. Almost nobody." }
+  ],
+  "texts": {
+    "today": "{event}, {from}:00 to {to}:00, {place}.",
+    "first_hint": "Communities of the city meet every few days. Look at Events on your phone.",
+    "wrong_time": "There is nobody here right now.",
+    "too_late": "They are packing up. There is not enough time left.",
+    "done": "You already did this today.",
+    "too_tired": "You are too tired. Come back rested.",
+    "no_product": "Launch a product first.",
+    "level": "Only for people they know: become a {level}.",
+    "skill": "Needs {skill} {value}.",
+    "level_up": "{community} sees you as a {level} now."
+  }
+}

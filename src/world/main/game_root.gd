@@ -30,6 +30,8 @@ var _sound: SoundDirector = SoundDirector.new()
 var _celebration: Celebration = Celebration.new()
 var _orb_layer: OrbLayer = OrbLayer.new()
 var _orbs: OrbDirector = OrbDirector.new()
+var _social: SocialDirector = SocialDirector.new()
+var _community_panel: CommunityPanel = CommunityPanel.new()
 
 @onready var _scene_manager: SceneManager = $SceneManager
 @onready var _player: PlayerActor3D = $Player
@@ -67,6 +69,7 @@ func _ready() -> void:
 	_hud.hide()
 	_setup_presentation()
 	_setup_orbs()
+	_setup_social()
 	_hud.company_os_requested.connect(_toggle_company_os)
 	_hud.travel_requested.connect(_open_travel)
 	_hud.chat_requested.connect(_open_chat)
@@ -156,6 +159,8 @@ func _input(event: InputEvent) -> void:
 	elif _is_key(event, TRAVEL_KEY) and _is_typing_free() and (_can_open_panel() or _company_os.visible):
 		get_viewport().set_input_as_handled()
 		_open_travel()
+	elif event is InputEventKey and _can_gesture() and _is_gesture(event as InputEventKey):
+		get_viewport().set_input_as_handled()
 	elif OS.is_debug_build() and _is_key(event, DEBUG_KEY):
 		get_viewport().set_input_as_handled()
 		_toggle_debug_panel()
@@ -212,6 +217,7 @@ func enter_location(
 		_visit_office(building_id, floor_index)
 		_prepare_building(location as OfficeFloor)
 	_orbs.enter(location as OfficeFloor)
+	_social.enter()
 	_hud.set_location_name(_describe_location(location_id, building_id, floor_index))
 	_hud.refresh()
 
@@ -219,6 +225,7 @@ func enter_location(
 func _get_open_panel() -> ModalPanel:
 	for panel: ModalPanel in [
 		_review_panel, _awards_panel, _company_os, _shop_panel, _activity_menu, _building_panel, _new_project_panel,
+		_community_panel,
 		_debug_panel, _pause_menu
 	] as Array[ModalPanel]:
 		if panel.visible:
@@ -351,6 +358,7 @@ func _update_player(session: GameSession) -> void:
 			animation = &"typing"
 	_player.visible = not is_sleeping
 	_sleep_shade.color.a = SLEEP_SHADE_ALPHA if is_sleeping else 0.0
+	_social.set_founder_idle(animation == &"idle" and _player.is_input_enabled)
 	if _player.resting_animation != animation:
 		_player.set_resting_animation(animation)
 
@@ -415,6 +423,8 @@ func _talk_to(npc_id: String) -> void:
 	if not GameSession.current.start_dialogue(npc_id):
 		return
 	var actor: BaseActor3D = _scene_manager.get_location().get_npc_actor(npc_id)
+	if actor == null:
+		return
 	_player.face_towards(actor.global_position)
 	actor.face_towards(_player.global_position)
 	_camera_controller.focus_dialogue(actor)
@@ -461,6 +471,8 @@ func _on_interaction_requested(interaction_type: String, payload_id: String, sou
 			_awards_panel.open_ceremony()
 		InteractableComponent.TYPE_TRAVEL:
 			_open_travel()
+		InteractableComponent.TYPE_COMMUNITY:
+			_community_panel.open_event(payload_id)
 		InteractableComponent.TYPE_NOTICE:
 			var notice: Dictionary = DataLoader.find_entry("locations", "notices", "notice_id", payload_id)
 			EventBus.market_alert_posted.emit(GameSession.SEVERITY_INFO, str(notice["title"]), str(notice["text"]))
@@ -670,6 +682,29 @@ func _setup_orbs() -> void:
 	_orbs.play_sound = _sound.play
 	_hud.set_points_in_flight(_orbs.get_waiting)
 	_orb_layer.arrived.connect(func(_type_id: String) -> void: _hud.mark_outdated())
+
+
+## Gestures of the founder and the window of a community meeting.
+func _setup_social() -> void:
+	_social.name = "SocialDirector"
+	add_child(_social)
+	_social.get_location = _scene_manager.get_location
+	_social.setup(_player)
+	_community_panel.name = "CommunityPanel"
+	_community_panel.theme = _shop_panel.theme
+	$Ui.add_child(_community_panel)
+	$Ui.move_child(_community_panel, _shop_panel.get_index())
+	_community_panel.took_part.connect(
+		func(animation: StringName) -> void: _player.express(animation, CommunityPanel.GESTURE_SECONDS)
+	)
+
+
+func _can_gesture() -> bool:
+	return _can_open_panel() and _player.is_input_enabled and _is_typing_free()
+
+
+func _is_gesture(key: InputEventKey) -> bool:
+	return key.pressed and not key.echo and _social.handle_key(key.physical_keycode)
 
 
 func _apply_settings() -> void:

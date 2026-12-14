@@ -49,7 +49,8 @@ Você precisa do [Godot 4.8](https://godotengine.org/download), a versão usada 
 | Shift | Correr na cidade |
 | Q e R | Girar a câmera na cidade |
 | Roda do mouse | Aproximar ou afastar na cidade |
-| E | Interagir |
+| E | Interagir e conversar |
+| Z, X, C e V | Acenar, comemorar, dançar e rir |
 | Tab | Abrir o celular |
 | B | Mobiliar o andar |
 | M | Viajar de metrô ou táxi |

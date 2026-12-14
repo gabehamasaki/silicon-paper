@@ -34,14 +34,16 @@ func _init() -> void:
 	add_child(_viewport)
 	_rig = (load(RigContract.DEFAULT_RIG_PATH) as PackedScene).instantiate() as Node2D
 	_viewport.add_child(_rig)
+	RigAnimations.attach(_rig, _rig.find_child(RigContract.ANIMATION_PLAYER_NODE, true, false) as AnimationPlayer)
 	resized.connect(_update_framing)
 
 
 func show_character(appearance: Dictionary, animation_name: String) -> void:
 	AppearanceApplier.apply(_rig, appearance)
 	var player: AnimationPlayer = _rig.find_child(RigContract.ANIMATION_PLAYER_NODE, true, false) as AnimationPlayer
-	if player.current_animation != animation_name:
-		player.play(animation_name)
+	var target: StringName = RigAnimations.resolve(player, StringName(animation_name))
+	if player.current_animation != target:
+		player.play(target)
 	_update_framing()
 
 

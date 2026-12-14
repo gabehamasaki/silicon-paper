@@ -105,7 +105,10 @@ func test_proof_scene_camera_modes() -> bool:
 	controller.focus_dialogue(talker)
 	controller.snap_to_target()
 	var midpoint: Vector3 = (player.global_position + talker.global_position) * 0.5
-	check(is_equal_approx(controller.global_position.x, midpoint.x), "Dialogue frames both actors")
+	var view: Camera3D = controller.get_camera()
+	var seen: Vector3 = view.global_transform.affine_inverse() * (midpoint + Vector3.UP * controller.look_height)
+	check(is_zero_approx(snappedf(seen.x, 0.001)), "Dialogue frames both actors")
+	check(is_equal_approx(snappedf(seen.y / view.size, 0.001), controller.dialogue_lift), "Above the dialogue window")
 	EventBus.dialogue_ended.emit("test")
 	check_equal(controller.mode, CameraController3D.CameraMode.FOLLOW_PLAYER, "Camera returns after dialogue")
 	proof.free()

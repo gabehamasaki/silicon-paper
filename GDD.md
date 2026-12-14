@@ -385,13 +385,14 @@ O celular tem o aplicativo **Messages**. Nele ficam os contatos do jogador, e um
 | 5 | Open a company | fundar uma empresa | $100 |
 | 6 | Start a product | iniciar um produto e juntar 10 pontos; escolher como trabalhar na etapa é opcional | $100 |
 | 7 | Launch it | lançar um produto | $150 |
-| 8 | An office and a first hire | andar, mesa e primeira contratação | $150 |
-| 9 | Build a room | sala fechada com porta e uma área de trabalho | $150 |
-| 10 | A place to rest | área de descanso completa | $150 |
-| 11 | Give somebody a place | fixar uma pessoa em uma área | $150 |
+| 8 | Get to know the city | conversar com alguém na rua e salvar o contato; ir a um encontro é opcional | $60 |
+| 9 | An office and a first hire | andar, mesa e primeira contratação | $150 |
+| 10 | Build a room | sala fechada com porta e uma área de trabalho | $150 |
+| 11 | A place to rest | área de descanso completa | $150 |
+| 12 | Give somebody a place | fixar uma pessoa em uma área | $150 |
 
 * O produto vem antes do escritório porque o fundador consegue lançar o primeiro sozinho, e o aluguel depende de dinheiro da empresa.
-* **Dinheiro pessoal:** toda recompensa vai para a carteira do jogador, e o texto diz isso. As missões 5, 7 e 8 explicam o que sai da carteira pessoal e o que sai da empresa.
+* **Dinheiro pessoal:** toda recompensa vai para a carteira do jogador, e o texto diz isso. As missões 5, 7 e 9 explicam o que sai da carteira pessoal e o que sai da empresa.
 * **Feito antes conta:** a condição olha o estado do jogo, não a ordem. Uma missão já cumprida termina na hora, com a recompensa.
 * **Nada trava:** um passo cumprido fica cumprido, há passos opcionais, qualquer missão pode ser pulada (sem recompensa) e o jogo nunca espera uma missão.
 * A missão atual e o próximo passo ficam na tela do mundo, ao lado do celular aberto e embaixo do monitor dos computadores do jogo.
@@ -430,3 +431,32 @@ As duas ruas retas deram lugar a uma cidade só, **Silicon Bay**, com cerca de 1
 
 ### 15.4 Testes
 * `test_city.gd` confere a planta: nada se sobrepõe nem invade a rua, e toda porta, ponto de personagem e rota pode ser alcançada a pé. Rode depois de qualquer mudança em `city_map.json`.
+
+## 16. Pessoas, Contatos e Comunidades
+
+### 16.1 Gestos
+* Os gestos ficam em `data/animations.json` e entram no rig em tempo de jogo (`RigAnimations`). A cena do rig não muda.
+* Correr, acenar, rir, aplaudir, comemorar, usar o celular, olhar em volta, espreguiçar, pensar, ouvir, apresentar, dançar e sentar.
+* `Z`, `X`, `C` e `V` fazem o fundador acenar, comemorar, dançar e rir. Quem está perto responde. Nos diálogos, quem fala gesticula e o outro lado escuta.
+
+### 16.2 Moradores
+* 36 moradores com nome, profissão, personalidade e comunidade andam pela cidade (`data/people.json`). A mesma pessoa tem sempre as mesmas habilidades.
+* Um balão sobre a cabeça mostra quem é: desconhecido, conhecido, contato ou funcionário. Ao chegar perto, a pessoa para e olha para o fundador.
+* As conversas são montadas por `PeopleTalk` a partir de `data/people_talk.json`. Cada assunto rende confiança uma vez por dia. Piada agrada só a algumas personalidades, e falar de trabalho pede habilidade.
+
+### 16.3 Contatos
+* Com 10 de confiança a pessoa dá o número. O app **Contacts** mostra habilidades, salário, comunidade e onde encontrá-la, e permite mandar um oi, marcar um encontro no parque e remover.
+* O tamanho da rede dá nível e melhora os contratos.
+
+### 16.4 Contratar na rua
+* Quem confia o bastante (20 para júnior até 60 para principal) aceita uma proposta cara a cara ou na página **Staff** em um computador. Não há taxa de recrutamento, e quem negocia bem paga menos.
+* Valem as regras de sempre: é preciso ter empresa e mesa livre. Demitir custa confiança.
+
+### 16.5 Comunidades e encontros
+* Seis comunidades se reúnem a cada nove dias, cada uma no seu lugar e horário (`data/community_events.json`). O palco é montado na cidade, e os membros vão até lá.
+* No encontro o fundador escolhe atividades que gastam tempo e energia e rendem experiência, reputação, pessoas novas e reconhecimento. Quatro níveis: Newcomer, Regular, Insider e Pillar.
+* O app **Events** mostra a agenda, o mapa do dia, lembretes e o metrô.
+
+### 16.6 Saves e testes
+* O formato continua 6. Saves anteriores abrem sem contatos e com as comunidades no começo.
+* `test_people.gd` e `test_communities.gd`. `test_city.gd` confere se todo lugar de encontro está livre e se nenhuma rota atravessa objetos.

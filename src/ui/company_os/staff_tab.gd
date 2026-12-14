@@ -26,8 +26,9 @@ func build(column: BoxContainer) -> void:
 		_add_action(row, "Let go", operations.dismiss.bind(employee.employee_id), true)
 	if company.get_headcount() > 0:
 		_add_hint(column, "Researchers collect research points instead of working on products.")
-	column.add_child(UiFactory.label("Applicants  (new ones every week)", UiFactory.HEADING))
 	var blocker: String = operations.get_hiring_blocker()
+	_build_network(column, operations, blocker)
+	column.add_child(UiFactory.label("Applicants  (new ones every week)", UiFactory.HEADING))
 	if not blocker.is_empty():
 		_add_hint(column, blocker)
 	for candidate: EmployeeData in operations.staff.candidates:
@@ -36,6 +37,25 @@ func build(column: BoxContainer) -> void:
 			_describe(operations, candidate), UiFactory.money(candidate.monthly_salary)
 		])
 		_add_action(row, "Hire  (fee %s)" % UiFactory.money(fee), operations.hire.bind(candidate.employee_id), blocker.is_empty() and operations.can_company_afford(fee), true)
+
+
+## Contacts who trust the founder enough to join. Nobody has to pay a recruiter for a friend.
+func _build_network(column: BoxContainer, operations: CompanyOperations, blocker: String) -> void:
+	var people: PeopleEngine = GameSession.current.people
+	var willing: Array[Dictionary] = people.get_contacts().filter(func(person: Dictionary) -> bool:
+		var person_id: String = person["person_id"]
+		return people.get_employer(person_id) == null and GameSession.current.get_trust(person_id) >= people.get_trust_to_hire(person)
+	)
+	if willing.is_empty():
+		return
+	column.add_child(UiFactory.label("From your contacts", UiFactory.HEADING))
+	for person: Dictionary in willing:
+		var person_id: String = person["person_id"]
+		var candidate: EmployeeData = people.create_candidate(person_id)
+		var row: BoxContainer = _add_row_card(column, candidate.employee_name, "%s.  Wants %s a month." % [
+			_describe(operations, candidate), UiFactory.money(candidate.monthly_salary)
+		])
+		_add_action(row, "Hire  (no fee)", people.hire.bind(person_id), blocker.is_empty(), true)
 
 
 ## One card per role: who leads it, what it can do, and buttons for whole groups of people.

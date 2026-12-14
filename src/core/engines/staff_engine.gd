@@ -183,15 +183,31 @@ func create_person() -> EmployeeData:
 
 func _create_candidate(role: Dictionary, tier: Dictionary) -> EmployeeData:
 	var employee: EmployeeData = create_person()
+	_give_job(employee, role, tier, _rng)
+	return employee
+
+
+func _give_job(employee: EmployeeData, role: Dictionary, tier: Dictionary, generator: RandomNumberGenerator) -> void:
 	employee.role_id = role["role_id"]
 	employee.tier_id = tier["tier_id"]
 	employee.department_id = role["department_id"]
-	var level: int = _rng.randi_range(int(tier["skill_range"][0]), int(tier["skill_range"][1]))
+	var level: int = generator.randi_range(int(tier["skill_range"][0]), int(tier["skill_range"][1]))
 	employee.skills[role["primary_skill"]] = float(level)
 	var ratio: Array = _rules["secondary_skill_ratio"]
 	for skill_id: String in role["secondary_skills"]:
-		employee.skills[skill_id] = roundf(level * _rng.randf_range(float(ratio[0]), float(ratio[1])))
+		employee.skills[skill_id] = roundf(level * generator.randf_range(float(ratio[0]), float(ratio[1])))
 	employee.monthly_salary = _get_salary(level)
+
+
+## Somebody from data/people.json as a candidate. Skills depend only on who they are, not on luck.
+func create_known_person(person: Dictionary) -> EmployeeData:
+	var employee: EmployeeData = EmployeeData.new()
+	employee.employee_id = person["person_id"]
+	employee.employee_name = person["name"]
+	employee.appearance = (person["appearance"] as Dictionary).duplicate()
+	var generator: RandomNumberGenerator = RandomNumberGenerator.new()
+	generator.seed = hash(employee.employee_id)
+	_give_job(employee, get_role(str(person["role_id"])), get_tier(str(person["tier_id"])), generator)
 	return employee
 
 

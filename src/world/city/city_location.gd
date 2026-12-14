@@ -33,6 +33,9 @@ var visitor: Node3D:
 var _map: CityMap = CityMap.new()
 var _area_id: String = ""
 var _area_wait: float = 0.0
+var _gathering: CityGathering = CityGathering.new()
+## The meeting and the waiting contact the people were last sent to.
+var _posts_key: String = ""
 
 @onready var _cycle: DayNightCycle = $DayNightCycle
 @onready var _ground: CityGround = $Ground
@@ -70,9 +73,12 @@ func _ready() -> void:
 	_crowd.build(_map)
 	_traffic.build(_map)
 	_traffic.get_people = _get_people
+	_gathering.name = "Gathering"
+	add_child(_gathering)
 	var hour: int = GameState.world_clock.hour
 	_crowd.set_hour(hour)
 	_traffic.set_hour(hour, true)
+	update_posts()
 
 
 func _process(delta: float) -> void:
@@ -80,6 +86,7 @@ func _process(delta: float) -> void:
 	if visitor == null or _area_wait > 0.0:
 		return
 	_area_wait = AREA_SECONDS
+	update_posts()
 	var area_id: String = CityMap.get_area_id(get_visitor_place())
 	if area_id != _area_id and area_id != CityMap.NO_AREA:
 		_area_id = area_id
@@ -90,6 +97,8 @@ func set_visitor(new_visitor: Node3D) -> void:
 	visitor = new_visitor
 	_fader.visitor = new_visitor
 	_traffic.visitor = new_visitor
+	_crowd.visitor = new_visitor
+	_crowd.look_after_residents()
 
 
 ## Position of the founder on the plan.
@@ -109,8 +118,42 @@ func get_crowd() -> CityCrowd:
 	return _crowd
 
 
+func get_gathering() -> CityGathering:
+	return _gathering
+
+
+## Residents can be talked to like everybody else.
+func get_npc_actor(npc_id: String) -> BaseActor3D:
+	var walker: CityWalker = _crowd.get_resident(npc_id)
+	return walker.actor if walker != null else super(npc_id)
+
+
 func get_fader() -> CityFader:
 	return _fader
+
+
+## Sends residents to the meeting that is on, and a contact to the place where they agreed to wait.
+func update_posts() -> void:
+	var session: GameSession = GameSession.current
+	if session == null:
+		return
+	var event: Dictionary = session.communities.get_current_event()
+	var waiting_id: String = session.people.get_waiting_id()
+	var key: String = "%s|%s" % [event.get("event_id", ""), waiting_id]
+	if key == _posts_key:
+		return
+	_posts_key = key
+	_gathering.show_event(event)
+	var guest_ids: Array[String] = []
+	if not event.is_empty():
+		guest_ids = session.communities.get_guest_ids(event)
+	var posts: Dictionary[String, Dictionary] = _gathering.get_posts(event, guest_ids)
+	_fader.sight_reach = float(session.communities.get_rules()["sight_reach"])
+	_fader.sights = _gathering.get_sights(event)
+	if not waiting_id.is_empty():
+		var place: Vector2 = CityMap.to_place(session.people.get_rules()["meeting_place"]["at"])
+		posts[waiting_id] = {"place": place, "center": place, "animation": "phone"}
+	_crowd.set_posts(posts)
 
 
 func _get_people() -> PackedVector2Array:

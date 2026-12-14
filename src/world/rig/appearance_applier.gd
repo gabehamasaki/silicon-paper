@@ -21,6 +21,15 @@ static func apply(rig: Node2D, appearance: Dictionary) -> void:
 		hair.modulate = _get_color(_find_part(resolved, "hair_color"))
 
 
+## Puts something else into the hand. Without an id the appearance decides.
+static func set_prop(rig: Node2D, appearance: Dictionary, prop_id: String = "") -> void:
+	var resolved: Dictionary = DataLoader.get_section(CATALOG_NAME, "default_appearance").duplicate()
+	resolved.merge(appearance, true)
+	if not prop_id.is_empty():
+		resolved["prop"] = prop_id
+	_swap_texture(rig, RigContract.PROP_SPRITE, _find_part(resolved, "prop"))
+
+
 static func _find_part(appearance: Dictionary, slot_id: String) -> Dictionary:
 	var part_id: String = str(appearance.get(slot_id, ""))
 	var parts: Array = DataLoader.get_section(CATALOG_NAME, "slots").get(slot_id, [])

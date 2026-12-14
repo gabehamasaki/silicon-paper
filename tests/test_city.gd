@@ -78,11 +78,25 @@ func test_every_place_can_be_walked_to() -> bool:
 			var seat: Vector2 = place + Vector2(use_point.position.x, use_point.position.z)
 			check(_is_reached(reached, seat, 0.0), "The spot in front of %s is free" % interactable.name)
 	city.free()
+	for event: Dictionary in DataLoader.get_entries(CommunityEngine.CATALOG, "events"):
+		var gathering: CityGathering = CityGathering.new()
+		tree.root.add_child(gathering)
+		gathering.show_event(event)
+		var guests: Array[String] = GameSession.current.communities.get_guest_ids(event)
+		var posts: Dictionary[String, Dictionary] = gathering.get_posts(event, guests)
+		for person_id: String in posts:
+			check(_is_reached(reached, posts[person_id]["place"], 0.3), "%s: the spot at %s is free" % [event["event_id"], posts[person_id]["place"]])
+		gathering.free()
 	for route: Dictionary in _map.get_data()["crowd"]["routes"]:
 		var path: CityPath = CityPath.from_points(route["points"], bool(route["is_loop"]))
 		var steps: int = int(path.length)
 		for step: int in range(steps):
 			check(_is_reached(reached, path.get_place(float(step)), 0.6), "Nobody walks through things at %s" % path.get_place(float(step)))
+			for solid: Dictionary in _map.get_solids():
+				var local: Vector2 = (path.get_place(float(step)) - (solid["place"] as Vector2)).rotated(deg_to_rad(float(solid["yaw"])))
+				var size: Vector3 = solid["size"]
+				var is_inside: bool = absf(local.x) < size.x * 0.5 and absf(local.y) < size.z * 0.5
+				check(not is_inside, "Nobody walks through the %s at %s" % [solid["model"], solid["place"]])
 	var bounds: Rect2 = CityMap.to_rect(_map.get_data()["bounds"]).grow(0.5)
 	for cell: Vector2i in reached:
 		if not bounds.has_point(Vector2(cell) * CELL):
