@@ -48,6 +48,7 @@ var _session: GameSession
 var _rules: Dictionary
 var _group_rules: Dictionary
 var _days_per_month: int = 0
+var _hours_per_day: int = 0
 var _nominees_day: int = 0
 var _next_company_number: int = 1
 var _managed_company_id: String = ""
@@ -60,6 +61,7 @@ func _init(session: GameSession, random_seed: int) -> void:
 	var clock_config: Dictionary = DataLoader.get_section("simulation_config", "clock")
 	var rival_catalog: Dictionary = DataLoader.get_catalog("rival_products")
 	_days_per_month = int(clock_config["days_per_month"])
+	_hours_per_day = int(clock_config["hours_per_day"])
 	real_estate = RealEstateEngine.new(
 		GameState.real_estate, DataLoader.get_entries("real_estate", "districts"), _rules["real_estate"],
 		_group_rules["property"], random_seed + 5
@@ -209,12 +211,21 @@ func can_company_afford(amount: float, target: CompanyData = company) -> bool:
 
 ## Rent, salaries, engine licenses and electricity due at the end of a full month.
 func get_monthly_costs(target: CompanyData = company) -> float:
-	if target == null:
-		return 0.0
-	return (
-		real_estate.get_total_rent(target.company_id) + staff.get_total_salaries(target) + group.get_ceo_salary(target)
-		+ projects.get_monthly_license_cost(target) + infrastructure.get_power_bill(target)
-	)
+	var total: float = 0.0
+	if target != null:
+		for cost: float in get_monthly_bills(target).values():
+			total += cost
+	return total
+
+
+## The same by cash reason.
+func get_monthly_bills(target: CompanyData) -> Dictionary:
+	return {
+		"rent": real_estate.get_total_rent(target.company_id),
+		"salaries": staff.get_total_salaries(target) + group.get_ceo_salary(target),
+		"engine_licenses": projects.get_monthly_license_cost(target),
+		"electricity": infrastructure.get_power_bill(target),
+	}
 
 
 ## Everything that changes how well a company works: perks, technology, headquarters, synergies.
@@ -706,7 +717,7 @@ func start_project(draft: Dictionary, target: CompanyData = company) -> bool:
 	var project: ProjectData = projects.start_project(target, draft)
 	if cost > 0.0:
 		move_cash(target.company_id, -cost, "project_setup")
-		project.spent_total += cost
+		project.add_cost(cost)
 	EventBus.project_started.emit(target.company_id, project.project_id)
 	_notify(target, GameSession.SEVERITY_INFO, "Project started", project.project_name)
 	return true
@@ -762,7 +773,7 @@ func run_campaign(project_id: String, campaign_id: String, target: CompanyData =
 	if not can_company_afford(cost, target):
 		return false
 	move_cash(target.company_id, -cost, "marketing")
-	project.spent_total += cost
+	project.add_cost(cost)
 	projects.apply_campaign(project, campaign_id)
 	return true
 
@@ -878,11 +889,14 @@ func _receive_award(target: CompanyData, category: Dictionary, project: ProjectD
 
 
 func _on_hour_passed(hour: int, _day: int) -> void:
-	# The hour that just ended is the one that was worked.
+	# The hour that just ended is the one that was worked and sold.
 	if is_office_hour(hour - 1):
 		for target: CompanyData in GameState.holding.companies:
 			_settle_work(target)
 		work_settled.emit(true)
+	for target: CompanyData in GameState.holding.companies:
+		_sell_hour(target, posmod(hour - 1, _hours_per_day))
+		_book_team_costs(target)
 	if is_event_active(awards.get_event_id()) and awards.has_pending_ceremony():
 		var hall: Dictionary = DataLoader.find_entry("locations", "locations", "event_id", awards.get_event_id())
 		if hour == int(hall["open_hour"]):
@@ -915,7 +929,8 @@ func _on_day_passed(day: int, month: int, year: int) -> void:
 
 
 func _tick_company_day(target: CompanyData) -> void:
-	_book_team_costs(target)
+	target.day_team_cost = CompanyData.UNKNOWN
+	target.day_server_capacity = CompanyData.UNKNOWN
 	_tick_products(target)
 	target.market_reach *= 1.0 - float(offices.areas.get_rules("marketing")["reach_decay_per_day"])
 	offices.tick_day(target)
@@ -979,11 +994,22 @@ func _tick_calendar(day: int, month: int, year: int) -> void:
 		_session.post_alert(GameSession.SEVERITY_INFO, "Nominees announced", "The Pixel Awards are on day %d." % awards.get_day())
 
 
-## The running costs of a company belong to whatever it is working on.
+## The running costs of a company belong to whatever it is working on, hour by hour.
 func _book_team_costs(target: CompanyData) -> void:
 	var project: ProjectData = get_active_project(target)
 	if project != null:
-		project.spent_total += get_monthly_costs(target) / _days_per_month
+		if target.day_team_cost == CompanyData.UNKNOWN:
+			target.day_team_cost = get_monthly_costs(target) / _days_per_month
+		project.add_cost(target.day_team_cost / _hours_per_day)
+
+
+func _get_hour_hosting(target: CompanyData, effects: EffectSet) -> float:
+	var demand: float = infrastructure.get_demand(target, get_mult("hosting_mult", effects))
+	if demand <= 0.0:
+		return 0.0
+	if target.day_server_capacity == CompanyData.UNKNOWN:
+		target.day_server_capacity = infrastructure.get_capacity(target, get_mult("compute_mult", effects))
+	return infrastructure.get_rent_for(demand, target.day_server_capacity) / (_days_per_month * _hours_per_day)
 
 
 ## Own servers lower the bill, so every product carries its share of what is left.
@@ -994,7 +1020,7 @@ func _book_hosting(target: CompanyData, bill: float) -> void:
 	if full_cost <= 0.0:
 		return
 	for project: ProjectData in target.launched_products:
-		project.spent_total += bill * projects.get_hosting_cost(project) / full_cost
+		project.add_cost(bill * projects.get_hosting_cost(project) / full_cost)
 
 
 func _tick_products(target: CompanyData) -> void:
@@ -1004,15 +1030,28 @@ func _tick_products(target: CompanyData) -> void:
 			projects.decay_hype(project)
 	if target.launched_products.is_empty():
 		return
-	var effects: EffectSet = get_effects(target)
+	var demand_mult: float = _get_demand_mult(target, get_effects(target))
+	for project: ProjectData in target.launched_products:
+		projects.close_sales_day(project, demand_mult)
+
+
+func _get_demand_mult(target: CompanyData, effects: EffectSet) -> float:
 	var demand_mult: float = get_mult("demand_mult", effects) * (1.0 + get_bonus("demand_pct", effects) / 100.0)
-	demand_mult *= 1.0 + target.market_reach / 100.0
+	return demand_mult * (1.0 + target.market_reach / 100.0)
+
+
+## Products sell around the clock. Rented servers are paid by the hour as well.
+func _sell_hour(target: CompanyData, hour: int) -> void:
+	if target.launched_products.is_empty():
+		return
+	var effects: EffectSet = get_effects(target)
+	var demand_mult: float = _get_demand_mult(target, effects)
 	var revenue_mult: float = 1.0 + get_bonus("revenue_pct", effects) / 100.0
 	var total: float = 0.0
 	for project: ProjectData in target.launched_products:
 		if project.stage != ProjectData.Stage.RETIRED:
-			total += projects.tick_live_day(project, demand_mult, revenue_mult)
-	var hosting: float = get_hosting_bill(target) / _days_per_month
+			total += projects.sell_hour(project, hour, demand_mult, revenue_mult)
+	var hosting: float = _get_hour_hosting(target, effects)
 	if not is_zero_approx(total):
 		move_cash(target.company_id, total, "product_income")
 	if hosting > 0.0:

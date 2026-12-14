@@ -98,10 +98,27 @@ func inject_capital(target: CompanyData, amount: float) -> bool:
 
 ## Rent, directors and research due in a full month.
 func get_monthly_costs() -> float:
-	var total: float = _operations.real_estate.get_total_rent(GameState.HOLDING_ENTITY_ID) + get_rnd_spending()
-	for director: EmployeeData in get_directors():
-		total += director.monthly_salary
+	var total: float = get_rnd_spending()
+	for cost: float in get_monthly_bills().values():
+		total += cost
 	return total
+
+
+## What the group earns from its patents and floors every month, by cash reason.
+func get_monthly_income(entity_id: String) -> Dictionary:
+	var target: CompanyData = GameState.holding.get_company(entity_id)
+	return {
+		"patent_royalties": get_monthly_royalties(target) if target != null else 0.0,
+		"sublease_income": _operations.real_estate.get_total_sublease_income(entity_id),
+	}
+
+
+## What the holding itself pays when a month ends, by cash reason. Research is paid every day.
+func get_monthly_bills() -> Dictionary:
+	var salaries: float = 0.0
+	for director: EmployeeData in get_directors():
+		salaries += director.monthly_salary
+	return {"rent": _operations.real_estate.get_total_rent(GameState.HOLDING_ENTITY_ID), "salaries": salaries}
 
 
 ## Percentage points the Group CFO and the headquarters take off the dividend tax.

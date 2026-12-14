@@ -7,7 +7,7 @@ const BAR_HEIGHT: float = 8.0
 const GAIN_COLOR: Color = Color("#5EEAD4")
 const LOSS_COLOR: Color = Color("#FDA4AF")
 const READY_COLOR: Color = Color("#FBBF24")
-const CHART_HINT: String = "One column per week. Amber still pays for the project, green is profit.\nEarned %s, spent %s."
+const CHART_HINT: String = "One column per %s. Red is what it cost, amber still pays for the project, green is profit.\nToday: sold %s, cost %s, %s.\nYesterday: sold %s, cost %s, %s.\nAll time: earned %s, spent %s."
 const WORK_HINT: String = "Spent so far: %s"
 const CHIP_ICON_SIZE: float = 18.0
 const CHIP_GAP: int = 9
@@ -140,8 +140,15 @@ func _show_sales(project: ProjectData) -> void:
 	if project.stage == ProjectData.Stage.UPDATE:
 		_detail.text = "Update %d%%" % floori(project.progress_pct)
 	else:
-		_detail.text = "%s a day" % UiFactory.money(project.last_day_revenue)
-	tooltip_text = CHART_HINT % [UiFactory.money(project.revenue_total), UiFactory.money(project.spent_total)]
+		_detail.text = "%s today" % UiFactory.money(project.sales_today)
+	tooltip_text = CHART_HINT % [
+		_chart.scale_id,
+		UiFactory.money(project.sales_today), UiFactory.money(project.cost_today),
+		UiFactory.describe_profit(project.sales_today - project.cost_today),
+		UiFactory.money(project.last_day_revenue), UiFactory.money(project.last_day_cost),
+		UiFactory.describe_profit(project.last_day_revenue - project.last_day_cost),
+		UiFactory.money(project.revenue_total), UiFactory.money(project.spent_total),
+	]
 
 
 func _set_result(text: String, color: Color) -> void:

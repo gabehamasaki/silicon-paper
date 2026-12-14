@@ -80,6 +80,17 @@ static func money(amount: float) -> String:
 	return "%s$%s%s" % ["-" if roundi(amount) < 0 else "", digits, grouped]
 
 
+## Money that came or went, e.g. "+$340".
+static func signed_money(amount: float) -> String:
+	return ("+" if roundi(amount) > 0 else "") + money(amount)
+
+
+static func describe_profit(amount: float) -> String:
+	if roundi(amount) == 0:
+		return "break even"
+	return "%s %s" % ["profit" if amount > 0.0 else "loss", money(absf(amount))]
+
+
 ## Money where there is little room, e.g. "$1.2M". Small amounts stay exact.
 static func short_money(amount: float) -> String:
 	for step: Array in [[1000000000.0, "B"], [1000000.0, "M"], [1000.0, "K"]]:

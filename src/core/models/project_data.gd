@@ -6,6 +6,8 @@ extends RefCounted
 ## money while the team improves it, RETIRED has stopped selling.
 enum Stage { DEVELOPMENT, POLISH, LIVE, UPDATE, RETIRED }
 
+const NOT_SELLING: int = -1
+
 var project_id: String = ""
 var project_name: String = ""
 var vertical_id: String = ""
@@ -63,13 +65,27 @@ var remaining_units: float = 0.0
 var units_sold: float = 0.0
 var subscribers: float = 0.0
 var revenue_total: float = 0.0
+## Sales and costs since midnight, and of the whole day before. See DayReportEngine.
+var sales_today: float = 0.0
+var cost_today: float = 0.0
 var last_day_revenue: float = 0.0
+var last_day_cost: float = 0.0
 ## What it cost so far: setup, campaigns, the company while it worked on it, and hosting.
 var spent_total: float = 0.0
-## Income per period of "sales_chart" in data/project_rules.json, oldest first. The last period is still running.
+## Income and costs per week, day and hour, oldest first. The last period is still running.
+## SalesHistory fills them and knows which one a chart shows.
 var sales_history: Array[float] = []
-## Days already counted in the running period.
+var cost_history: Array[float] = []
+var daily_sales: Array[float] = []
+var daily_costs: Array[float] = []
+var hourly_sales: Array[float] = []
+var hourly_costs: Array[float] = []
+## Days already counted in the running week.
 var sales_period_days: int = 0
+## True while the last entry of daily_sales is a finished day.
+var sales_day_closed: bool = false
+## The hour the running day began to sell in, or NOT_SELLING before its first sale.
+var sales_from_hour: int = NOT_SELLING
 var sales_boost_mult: float = 1.0
 var sales_boost_days_left: int = 0
 
@@ -80,6 +96,23 @@ func is_in_production() -> bool:
 
 func get_profit() -> float:
 	return revenue_total - spent_total
+
+
+## Books something the project costs right now.
+func add_cost(amount: float) -> void:
+	spent_total += amount
+	cost_today += amount
+	for costs: Array in [cost_history, daily_costs, hourly_costs]:
+		if not costs.is_empty():
+			costs[-1] += amount
+
+
+## Midnight: what happened today is yesterday now.
+func close_books() -> void:
+	last_day_revenue = sales_today
+	last_day_cost = cost_today
+	sales_today = 0.0
+	cost_today = 0.0
 
 
 func set_bug_points(amount: float) -> void:

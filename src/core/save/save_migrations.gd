@@ -23,6 +23,8 @@ static func migrate(content: Dictionary, from_version: int) -> void:
 		_to_version_5(content)
 	if from_version < 6:
 		_to_version_6(content)
+	if from_version < 7:
+		_to_version_7(content)
 
 
 ## Version 2 knows departments. Companies from before have none, and everybody has a name.
@@ -87,6 +89,15 @@ static func _to_version_6(content: Dictionary) -> void:
 			place["location_id"] = CityMap.get_location_id()
 			place["position"] = Vector3(spot.x, 0.0, spot.y)
 			return
+
+
+## Version 7 sells by the hour and keeps the books of every day. Nobody wrote down what was paid
+## earlier on the day of the save, so its first report says that it is not complete.
+static func _to_version_7(content: Dictionary) -> void:
+	var state: Variant = content.get("state")
+	var engines: Variant = (state as Dictionary).get("engines") if state is Dictionary else null
+	if engines is Dictionary:
+		engines["reports"] = {"is_partial": true}
 
 
 static func _add_points(project: Dictionary) -> void:

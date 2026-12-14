@@ -36,7 +36,7 @@ Consulte `swarm_manifest.yaml` para os caminhos exatos:
 ### 2.1 Estética & UI Dark-Slate
 * **Mundo 2.5D:** Cenário 3D isométrico limpo e estilizado-realista (pisos de madeira/concreto, divisórias de vidro, salas de servidores com LEDs, rua do distrito com tráfego e calçadas).
 * **UI (`Company OS`):** Dark-slate corporativo com `StyleBoxFlat` (`#0B1120`, `#111827`, `#1E293B`, borda `#334155`, acentos `#38BDF8` ciano, `#10B981` esmeralda, `#F59E0B` âmbar, `#F43F5E` coral).
-* **HUD do mundo (`src/ui/hud`):** faixa fina no topo (retrato, vitais, lugar, dinheiro, relógio, velocidade), cartões à direita agrupados por empresa (progresso do que está em produção; gráfico semanal de vendas e lucro do que está à venda), notícias à esquerda, aviso `[E]` sobre a cabeça do jogador e o celular (`[Tab]`) espiando no canto inferior direito. O visual de "computador" fica só para os computadores do jogo.
+* **HUD do mundo (`src/ui/hud`):** faixa fina no topo (retrato, vitais, lugar, dinheiro, relógio, velocidade), cartões à direita agrupados por empresa (progresso do que está em produção; gráfico de vendas e lucro do que está à venda, por hora no começo, ver seção 17), notícias à esquerda, aviso `[E]` sobre a cabeça do jogador e o celular (`[Tab]`) espiando no canto inferior direito. O visual de "computador" fica só para os computadores do jogo.
 * **Celular (`src/ui/phone`):** `[Tab]` ergue o celular à direita, com o mundo visível ao lado. A tela inicial mostra o trabalho atual e um aplicativo por página (cadeado = só leitura). As páginas são as mesmas do `Company OS`; `NarrowLayout` as ajusta à tela estreita.
 * **Computador (`src/ui/computer`):** sentar em qualquer mesa de trabalho (casa, café, escritório, sala da diretoria, banco) mostra um monitor com a área de trabalho: barra com vitais, dinheiro e relógio, um aplicativo por página daquele lugar e uma janela aberta por vez. Contratos são uma tabela com a ficha da oferta ao lado. `[Esc]` levanta da cadeira; o X fecha só a janela.
 * **Modos da Câmera (`CameraController3D`):** `FOLLOW_PLAYER` (exploração), `BUILD_OVERVIEW` (tecla `B` no imóvel), `DIALOGUE_FOCUS` (enquadra jogador + NPC).
@@ -460,3 +460,22 @@ As duas ruas retas deram lugar a uma cidade só, **Silicon Bay**, com cerca de 1
 ### 16.6 Saves e testes
 * O formato continua 6. Saves anteriores abrem sem contatos e com as comunidades no começo.
 * `test_people.gd` e `test_communities.gd`. `test_city.gd` confere se todo lugar de encontro está livre e se nenhuma rota atravessa objetos.
+
+---
+
+## 17. Vendas por Hora e Relatório do Dia
+
+### 17.1 Vendas (`project_rules.json`, `sales_day` e `sales_chart`)
+
+* **Por hora de verdade:** `ProjectEngine.sell_hour` vende a parte de cada hora e o dinheiro entra na empresa na mesma hora. `hour_weights` diz quanto do dia cabe em cada hora. A soma das 24 horas é igual à venda do dia inteiro.
+* **Lançamento no meio do dia:** o dia inteiro de vendas cabe nas horas que restam.
+* **Custos:** hospedagem e custos da equipe também entram por hora no projeto. O custo da equipe e a capacidade dos servidores são medidos uma vez por dia.
+* **Gráfico (`SalesHistory`):** horas nos 3 primeiros dias, dias até o 28º, depois semanas. O vermelho na base da coluna é o custo do período; acima dele, âmbar ainda paga o projeto e verde é lucro. Produtos de saves antigos ficam em semanas, para não esconder o histórico.
+
+### 17.2 Relatório (`DayReportEngine`, `day_report.json`)
+
+* **Fechamento:** à meia-noite, depois de todo o dinheiro do dia. No último dia do mês, só depois das contas mensais.
+* **Resultado x caixa:** o resultado cobra de cada dia 1/30 das contas mensais. O caixa mostra só o que entrou e saiu. Investimentos, dividendos e imóveis (`transfer_reasons`) mudam o caixa, mas não são lucro nem prejuízo.
+* **Na tela:** abre à meia-noite e pausa o jogo, inclusive durante sono e trabalho. Uma rotina de vários dias não é interrompida: os dias aparecem somados no fim. Pode ser desligado no próprio relatório ou nas configurações.
+* **Celular, página Reports:** o dia até agora e os últimos 30 dias.
+* **Novo motivo de dinheiro:** conta como receita ou custo. Se for só transferência, acrescente-o a `transfer_reasons`.

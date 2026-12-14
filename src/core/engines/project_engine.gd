@@ -11,12 +11,16 @@ const FIXED_KEY: String = "fixed"
 
 ## Keeps the points every product is made of.
 var points: PointEngine
+## What the charts of the products show.
+var sales: SalesHistory
 
 var _rules: Dictionary
 var _verticals: Array[Dictionary] = []
 var _platforms: Array[Dictionary] = []
 var _engines: Array[Dictionary] = []
 var _next_project_number: int = 1
+## Weight of every hour of the day together with all hours after it, for _get_hour_share.
+var _weights_left: Array[float] = [0.0]
 
 
 func _init(
@@ -28,6 +32,10 @@ func _init(
 	_platforms = platforms
 	_engines = engines
 	points = PointEngine.new(point_rules, rules["slider_skills"])
+	sales = SalesHistory.new(rules["sales_chart"])
+	var weights: Array = rules["sales_day"]["hour_weights"]
+	for index: int in range(weights.size() - 1, -1, -1):
+		_weights_left.push_front(_weights_left[0] + float(weights[index]))
 
 
 # --- Catalog lookups ---------------------------------------------------------------------------
@@ -450,49 +458,64 @@ func decay_hype(project: ProjectData) -> void:
 	project.hype *= 1.0 - float(_rules["hype"]["decay_per_day_pct"]) / 100.0
 
 
-## Simulates one day on the market and returns the money it made after store fees. Hosting is billed
-## to the company as a whole, because it can run its own servers.
-func tick_live_day(project: ProjectData, demand_mult: float = 1.0, revenue_mult: float = 1.0) -> float:
-	var boost: float = demand_mult
-	boost *= project.sales_boost_mult if project.sales_boost_days_left > 0 else 1.0
-	project.sales_boost_days_left = maxi(project.sales_boost_days_left - 1, 0)
-	var revenue: float = 0.0
-	if _is_sold_per_unit(project):
-		revenue = _tick_unit_sales(project, boost)
-	else:
-		revenue = _tick_subscriptions(project, boost)
+## Sells what belongs to one hour of the day and returns the money it made after store fees. Hosting
+## is billed to the company as a whole, because it can run its own servers.
+func sell_hour(project: ProjectData, hour: int, demand_mult: float = 1.0, revenue_mult: float = 1.0) -> float:
+	var boost: float = _get_boost(project, demand_mult)
+	var is_per_unit: bool = _is_sold_per_unit(project)
+	if project.sales_from_hour == ProjectData.NOT_SELLING:
+		project.sales_from_hour = hour
+		if not is_per_unit:
+			_move_subscribers(project, boost)
+	var share: float = _get_hour_share(hour, project.sales_from_hour)
+	var revenue: float = _sell_units(project, boost, share) if is_per_unit else project.subscribers * project.price / DAYS_PER_MONTH * share
 	revenue *= revenue_mult
 	project.revenue_total += revenue
-	project.last_day_revenue = revenue
-	_record_sales(project, revenue)
+	project.sales_today += revenue
+	sales.record(project, revenue)
 	return revenue
 
 
-func _record_sales(project: ProjectData, revenue: float) -> void:
-	var chart: Dictionary = _rules["sales_chart"]
-	if project.sales_history.is_empty() or project.sales_period_days >= int(chart["days_per_period"]):
-		project.sales_history.append(0.0)
-		project.sales_period_days = 0
-		if project.sales_history.size() > int(chart["periods_kept"]):
-			project.sales_history.pop_front()
-	project.sales_history[-1] += revenue
-	project.sales_period_days += 1
+## Ends a day on the market, after its last hour was sold.
+func close_sales_day(project: ProjectData, demand_mult: float = 1.0) -> void:
+	if project.sales_from_hour == ProjectData.NOT_SELLING:
+		return
+	if _is_sold_per_unit(project) and project.stage == ProjectData.Stage.LIVE:
+		var vertical: Dictionary = get_vertical_rules(project.vertical_id)
+		var kept: float = float(vertical["daily_sales_decay"])
+		var day_units: float = project.remaining_units * (1.0 - kept) / kept * _get_boost(project, demand_mult)
+		if day_units < float(vertical["retire_below_daily_units"]):
+			project.stage = ProjectData.Stage.RETIRED
+	project.sales_boost_days_left = maxi(project.sales_boost_days_left - 1, 0)
+	project.sales_from_hour = ProjectData.NOT_SELLING
+	sales.close_day(project)
 
 
-func _tick_unit_sales(project: ProjectData, boost: float) -> float:
+## Award winners reach people who would never have bought the product otherwise.
+func _get_boost(project: ProjectData, demand_mult: float) -> float:
+	return demand_mult * (project.sales_boost_mult if project.sales_boost_days_left > 0 else 1.0)
+
+
+## Part of the day's sales that falls into this hour. A product that starts to sell in the middle of a
+## day makes its whole day in the hours that are left.
+func _get_hour_share(hour: int, from_hour: int) -> float:
+	return (_weights_left[hour] - _weights_left[hour + 1]) / _weights_left[from_hour]
+
+
+## Every hour takes the same part of what is left as its share of the day, so a whole day always ends
+## at the daily decay.
+func _sell_units(project: ProjectData, boost: float, share: float) -> float:
 	var vertical: Dictionary = get_vertical_rules(project.vertical_id)
-	var units: float = project.remaining_units * (1.0 - float(vertical["daily_sales_decay"]))
+	var units: float = project.remaining_units * (1.0 - pow(float(vertical["daily_sales_decay"]), share))
 	project.remaining_units -= units
-	# Award winners reach people who would never have bought the product otherwise.
 	units *= boost
 	project.units_sold += units
-	if units < float(vertical["retire_below_daily_units"]) and project.stage == ProjectData.Stage.LIVE:
-		project.stage = ProjectData.Stage.RETIRED
 	var royalty_pct: float = float(_find(_engines, "engine_id", project.engine_id).get("royalty_pct", 0.0))
 	return units * project.price * (1.0 - _get_platform_cut_pct(project) / 100.0) * (1.0 - royalty_pct / 100.0)
 
 
-func _tick_subscriptions(project: ProjectData, boost: float) -> float:
+## Once a day customers come and go, and the product gets a little older.
+func _move_subscribers(project: ProjectData, boost: float) -> void:
 	var vertical: Dictionary = get_vertical_rules(project.vertical_id)
 	var scope: Dictionary = get_scope(project.scope)
 	if project.stage == ProjectData.Stage.LIVE:
@@ -501,7 +524,6 @@ func _tick_subscriptions(project: ProjectData, boost: float) -> float:
 	var target: float = float(scope["base_units"]) * float(vertical.get("units_mult", 1.0))
 	target *= get_demand(project.current_score) * project.market_mult * boost
 	project.subscribers = lerpf(project.subscribers, target, float(vertical["subscriber_growth_per_day"]))
-	return project.subscribers * project.price / DAYS_PER_MONTH
 
 
 ## What renting the servers for all current customers costs per month at market prices.

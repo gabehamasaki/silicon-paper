@@ -132,8 +132,9 @@ func _launch(project_id: String) -> void:
 
 
 func _build_launched(column: BoxContainer, operations: CompanyOperations, project: ProjectData) -> void:
-	var details: String = "Critics %d.  %s earned, %s yesterday." % [
-		roundi(project.launch_score), UiFactory.money(project.revenue_total), UiFactory.money(project.last_day_revenue)
+	var details: String = "Critics %d.  %s earned, %s today, %s yesterday." % [
+		roundi(project.launch_score), UiFactory.money(project.revenue_total), UiFactory.money(project.sales_today),
+		UiFactory.money(project.last_day_revenue)
 	]
 	if project.subscribers > 0.0:
 		details += "  %d subscribers, score today %d." % [roundi(project.subscribers), roundi(project.current_score)]

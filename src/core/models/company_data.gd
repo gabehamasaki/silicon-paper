@@ -2,6 +2,8 @@ class_name CompanyData
 extends RefCounted
 ## One independent subsidiary. Nothing here is shared with sibling companies.
 
+const UNKNOWN: float = -1.0
+
 var company_id: String = ""
 var company_name: String = ""
 var logo_id: String = ""
@@ -41,6 +43,9 @@ var trophies: Array[String] = []
 ## Maps a cash reason to its sum for the running and the previous month.
 var month_ledger: Dictionary = {}
 var last_month_ledger: Dictionary = {}
+## Measured once a day, because products are billed every hour. UNKNOWN until somebody asks.
+var day_team_cost: float = UNKNOWN
+var day_server_capacity: float = UNKNOWN
 ## Consecutive days that ended with a negative balance.
 var days_in_debt: int = 0
 ## Day number of the last visit of the founder to an office of this company.

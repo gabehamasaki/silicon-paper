@@ -51,8 +51,12 @@ func get_load_pct(company: CompanyData, hosting_mult: float, compute_mult: float
 
 ## Monthly bill for everything the own servers cannot carry.
 func get_hosting_bill(company: CompanyData, hosting_mult: float, compute_mult: float) -> float:
-	var missing: float = maxf(get_demand(company, hosting_mult) - get_capacity(company, compute_mult), 0.0)
-	return missing * float(_rules["price_per_compute_unit"])
+	return get_rent_for(get_demand(company, hosting_mult), get_capacity(company, compute_mult))
+
+
+## The same for a demand and a capacity that are already known.
+func get_rent_for(demand: float, capacity: float) -> float:
+	return maxf(demand - capacity, 0.0) * float(_rules["price_per_compute_unit"])
 
 
 ## Monthly electricity of every rack of the company.

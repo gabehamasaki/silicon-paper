@@ -105,16 +105,19 @@ func test_projects_remember_their_sales_and_costs() -> bool:
 	SimulationClock.advance_minutes(10 * 1440)
 	var chart: Dictionary = DataLoader.get_section("project_rules", "sales_chart")
 	check_equal(project.sales_history.size(), 2, "Ten days are a full week and a running one")
-	check_equal(project.sales_period_days, 10 - int(chart["days_per_period"]), "Days of the running week")
+	check_equal(project.sales_period_days, 10 - int(chart["days_per_week"]), "Days of the running week")
 	check(is_equal_approx(project.sales_history[0] + project.sales_history[1], project.revenue_total), "The chart adds up to the income")
 	check_equal(project.spent_total, spent_at_launch, "A finished game costs nothing more")
 	var copy: ProjectData = ProjectData.new()
 	SaveCodec.restore(copy, SaveCodec.capture(project))
 	check_equal(copy.sales_history, project.sales_history, "A save keeps the chart")
 	check_equal(copy.get_profit(), project.get_profit(), "And the profit")
-	for _day: int in int(chart["days_per_period"]) * (int(chart["periods_kept"]) + 2):
-		_ops.projects.tick_live_day(project)
-	check_equal(project.sales_history.size(), int(chart["periods_kept"]), "Old weeks leave the chart")
+	var weeks_kept: int = int((chart["scales"] as Array)[-1]["columns"])
+	for _day: int in int(chart["days_per_week"]) * (weeks_kept + 2):
+		_ops.projects.sell_hour(project, 12)
+		_ops.projects.close_sales_day(project)
+	check_equal(project.sales_history.size(), weeks_kept, "Old weeks leave the chart")
+	check_equal(project.cost_history.size(), weeks_kept, "With their costs")
 	return true
 
 

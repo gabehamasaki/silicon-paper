@@ -6,6 +6,7 @@ extends ModalPanel
 
 signal new_project_requested
 signal travel_requested(mode_id: String, destination_id: String)
+signal report_requested(day_number: int)
 
 const TAB_CONTRACTS: String = "Contracts"
 const TAB_SKILLS: String = "Skills"
@@ -25,10 +26,11 @@ const TAB_TRAVEL: String = "Travel"
 const TAB_CHAT: String = "Messages"
 const TAB_CONTACTS: String = "Contacts"
 const TAB_EVENTS: String = "Events"
+const TAB_REPORTS: String = "Reports"
 const TABS: Array[String] = [
 	TAB_CONTRACTS, TAB_SKILLS, TAB_PERKS, TAB_WORKSTATION, TAB_COMPANY, TAB_PROJECTS, TAB_STAFF,
 	TAB_OFFICES, TAB_RESEARCH, TAB_RELEASES, TAB_GROUP, TAB_EXECUTIVES, TAB_FINANCE, TAB_MARKET, TAB_TRAVEL, TAB_CHAT,
-	TAB_CONTACTS, TAB_EVENTS
+	TAB_CONTACTS, TAB_EVENTS, TAB_REPORTS
 ]
 const TAB_ICONS: Dictionary = {
 	TAB_CONTRACTS: "briefcase",
@@ -49,6 +51,7 @@ const TAB_ICONS: Dictionary = {
 	TAB_CHAT: "chat",
 	TAB_CONTACTS: "person_plus",
 	TAB_EVENTS: "megaphone",
+	TAB_REPORTS: "pie_chart",
 }
 const TAB_CAPTIONS: Dictionary = {TAB_WORKSTATION: "My PC"}
 const TAB_COLORS: Dictionary = {
@@ -70,6 +73,7 @@ const TAB_COLORS: Dictionary = {
 	TAB_CHAT: "#D946EF",
 	TAB_CONTACTS: "#0EA5A0",
 	TAB_EVENTS: "#EF5B5B",
+	TAB_REPORTS: "#16A34A",
 }
 ## Pages outside of the company pages that also depend on the chosen company.
 const EXTRA_COMPANY_TABS: Array[String] = [TAB_FINANCE, TAB_EXECUTIVES]
@@ -102,6 +106,7 @@ var _business_tabs: Dictionary = {
 	TAB_TRAVEL: TravelTab.new(),
 	TAB_CONTACTS: ContactsTab.new(),
 	TAB_EVENTS: EventsTab.new(),
+	TAB_REPORTS: ReportsTab.new(),
 }
 
 
@@ -112,6 +117,7 @@ func _ready() -> void:
 		tab.request_new_project = new_project_requested.emit
 	(_business_tabs[TAB_TRAVEL] as TravelTab).request_travel = travel_requested.emit
 	(_business_tabs[TAB_EVENTS] as EventsTab).request_travel = travel_requested.emit
+	(_business_tabs[TAB_REPORTS] as ReportsTab).request_report = report_requested.emit
 	(_business_tabs[TAB_CONTACTS] as ContactsTab).request_chat = _show_contact
 	_phone = PhoneView.new()
 	add_child(_phone)

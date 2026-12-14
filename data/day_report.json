@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "days_kept": 30,
+  "monthly_reasons": ["rent", "salaries", "engine_licenses", "electricity", "patent_royalties", "sublease_income"],
+  "accrued_reasons": ["salaries"],
+  "transfer_reasons": [
+    "investment", "founder_investment", "dividend", "founder_dividend", "group_dividend", "group_investment",
+    "funding_round", "ipo_proceeds", "share_issue", "share_buyback", "stake_purchase", "stake_sale",
+    "acquisition", "company_sale", "asset_liquidation", "floor_purchase", "floor_sale", "building_purchase", "debug"
+  ]
+}

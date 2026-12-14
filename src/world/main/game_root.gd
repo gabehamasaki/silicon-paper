@@ -32,6 +32,7 @@ var _orb_layer: OrbLayer = OrbLayer.new()
 var _orbs: OrbDirector = OrbDirector.new()
 var _social: SocialDirector = SocialDirector.new()
 var _community_panel: CommunityPanel = CommunityPanel.new()
+var _report_panel: DayReportPanel = DayReportPanel.new()
 
 @onready var _scene_manager: SceneManager = $SceneManager
 @onready var _player: PlayerActor3D = $Player
@@ -70,11 +71,16 @@ func _ready() -> void:
 	_setup_presentation()
 	_setup_orbs()
 	_setup_social()
+	_report_panel.name = "DayReportPanel"
+	_report_panel.theme = _shop_panel.theme
+	$Ui.add_child(_report_panel)
+	$Ui.move_child(_report_panel, _shop_panel.get_index())
 	_hud.company_os_requested.connect(_toggle_company_os)
 	_hud.travel_requested.connect(_open_travel)
 	_hud.chat_requested.connect(_open_chat)
 	_hud.get_prompt_anchor = _get_prompt_anchor
 	_company_os.travel_requested.connect(_on_travel_requested)
+	_company_os.report_requested.connect(_on_report_requested)
 	_founder_creator.founder_confirmed.connect(_on_founder_confirmed)
 	EventBus.interaction_requested.connect(_on_interaction_requested)
 	EventBus.scene_transition_requested.connect(_on_scene_transition_requested)
@@ -116,6 +122,8 @@ func _process(delta: float) -> void:
 		return
 	if _is_autosave_due and not _is_transitioning and session.dialogue == null:
 		_write_autosave()
+	if _is_report_due(session) and _can_open_panel():
+		_report_panel.open_unseen()
 	var is_interrupted: bool = _is_transitioning or _get_open_panel() != null or session.dialogue != null or is_building()
 	var is_free: bool = not is_interrupted and session.activity == null
 	if is_free != SimulationClock.is_running:
@@ -164,6 +172,9 @@ func _input(event: InputEvent) -> void:
 	elif OS.is_debug_build() and _is_key(event, DEBUG_KEY):
 		get_viewport().set_input_as_handled()
 		_toggle_debug_panel()
+	elif _report_panel.visible and event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		_report_panel.close()
 	elif event.is_action_pressed("ui_cancel"):
 		if _get_open_panel() != null:
 			get_viewport().set_input_as_handled()
@@ -225,7 +236,7 @@ func enter_location(
 func _get_open_panel() -> ModalPanel:
 	for panel: ModalPanel in [
 		_review_panel, _awards_panel, _company_os, _shop_panel, _activity_menu, _building_panel, _new_project_panel,
-		_community_panel,
+		_community_panel, _report_panel,
 		_debug_panel, _pause_menu
 	] as Array[ModalPanel]:
 		if panel.visible:
@@ -286,6 +297,21 @@ func _update_story(session: GameSession) -> void:
 		_sound.play("info")
 
 
+## A routine of several days is not stopped every midnight. Its days are told together when it ends.
+func _is_report_due(session: GameSession) -> bool:
+	if not session.reports.has_unseen():
+		return false
+	if not GameSettings.is_on(DayReportPanel.SETTING):
+		session.reports.mark_seen()
+		return false
+	return session.activity == null or session.activity.kind != ActivityData.ROUTINE
+
+
+func _on_report_requested(day_number: int) -> void:
+	_company_os.close()
+	_report_panel.open_day(day_number)
+
+
 func _on_travel_requested(mode_id: String, destination_id: String) -> void:
 	_company_os.close()
 	_sound.play("travel")
@@ -332,7 +358,7 @@ func _advance_activity(delta: float, session: GameSession) -> void:
 		return
 	var is_routine: bool = session.activity.kind == ActivityData.ROUTINE
 	_accumulated_activity_minutes += delta * (_routine_minutes_per_second if is_routine else _activity_minutes_per_second)
-	while _accumulated_activity_minutes >= 1.0 and session.activity != null:
+	while _accumulated_activity_minutes >= 1.0 and session.activity != null and not _is_report_due(session):
 		_accumulated_activity_minutes -= 1.0
 		SimulationClock.advance_minutes(1)
 	if session.activity == null:

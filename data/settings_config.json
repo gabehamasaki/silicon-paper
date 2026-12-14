@@ -5,6 +5,7 @@
     { "setting_id": "music_volume", "label": "Music", "kind": "percent", "default": 55 },
     { "setting_id": "sfx_volume", "label": "Sounds", "kind": "percent", "default": 80 },
     { "setting_id": "ambience_volume", "label": "Surroundings", "kind": "percent", "default": 60 },
+    { "setting_id": "day_report", "label": "Day report at midnight", "kind": "toggle", "default": true },
     { "setting_id": "rich_effects", "label": "Glow and soft shadows", "kind": "toggle", "default": true },
     { "setting_id": "fullscreen", "label": "Fullscreen", "kind": "toggle", "default": false }
   ]

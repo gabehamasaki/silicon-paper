@@ -27,6 +27,8 @@ var story: StoryOperations
 var people: PeopleEngine
 ## Meetings of the communities.
 var communities: CommunityEngine
+## The books of every day.
+var reports: DayReportEngine
 ## The conversation in progress, or null.
 var dialogue: DialogueEngine
 ## The activity in progress, or null while the founder is free.
@@ -123,6 +125,7 @@ func _get_saved_engines() -> Dictionary:
 		"executives": operations.group.executives, "autopilot": operations.group.autopilot,
 		"market": operations.market, "stock": operations.market.stock, "rival_ai": operations.market.rival_ai,
 		"story": story, "chat": story.chat, "missions": story.missions, "people": people, "communities": communities,
+		"reports": reports,
 	}
 
 
@@ -157,6 +160,8 @@ func _init(random_seed: int) -> void:
 	operations = CompanyOperations.new(self, random_seed)
 	travel = TravelEngine.new(self)
 	story = StoryOperations.new(self)
+	# Closes the books after everybody else has moved the money of the day.
+	reports = DayReportEngine.new(self)
 
 
 func get_day_number() -> int:
@@ -594,3 +599,4 @@ func _disconnect_clock() -> void:
 	operations.disconnect_clock()
 	story.disconnect_clock()
 	communities.disconnect_clock()
+	reports.disconnect_clock()
